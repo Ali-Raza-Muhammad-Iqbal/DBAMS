@@ -1,0 +1,2385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <!-- ===== PRIMARY SEO META ===== -->
+  <title>IT-507 Module 9: Emerging Trends in Database Systems — Notes | Sir Ali Raza</title>
+  <meta name="description" content="Complete study notes for IT-507 Module 9: Emerging Trends in Database Systems. Covers Big Data and NoSQL databases, cloud databases (DBaaS), in-memory databases, column-oriented databases, graph databases, blockchain and databases, AI/ML in database management, and edge computing and databases — with definitions, types, real-life examples, diagrams, syntax, and simple examples by Sir Ali Raza.">
+  <meta name="keywords" content="IT-507 Module 9, Emerging Trends in Database Systems, Big Data, NoSQL, MongoDB, Cassandra, Redis, Document databases, Key-value databases, Cloud Databases, DBaaS, AWS RDS, Azure SQL, Google Cloud SQL, In-Memory Databases, Redis, Memcached, SAP HANA, Column-Oriented Databases, Redshift, BigQuery, Snowflake, Graph Databases, Neo4j, Cypher, Blockchain Databases, Smart Contracts, AI ML in Databases, Autonomous Databases, Oracle AutoML, Edge Computing, Edge Databases, SQLite, database notes, IT-507 notes, IT-507 PDF, database administration notes, Sir Ali Raza">
+  <meta name="author" content="Sir Ali Raza">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#1e2b4f">
+  <link rel="canonical" href="https://ali-raza-muhammad-iqbal.github.io/it507-module-9.html">
+
+  <!-- ===== OPEN GRAPH ===== -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="IT-507 · Database Administration and Management">
+  <meta property="og:title" content="IT-507 Module 9: Emerging Trends in Database Systems — Notes">
+  <meta property="og:description" content="Complete notes on Big Data, NoSQL, cloud databases (DBaaS), in-memory DBs, column-oriented DBs, graph DBs, blockchain databases, AI/ML in DBs, and edge computing — with definitions, types, real-life examples, diagrams, syntax, and simple examples.">
+  <meta property="og:url" content="https://ali-raza-muhammad-iqbal.github.io/it507-module-9.html">
+  <meta property="og:image" content="https://ali-raza-muhammad-iqbal.github.io/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="IT-507 Module 9 Emerging Trends in Database Systems Notes cover">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:email" content="Mr_Ali_Raza@yahoo.com">
+  <meta property="article:author" content="Sir Ali Raza">
+  <meta property="article:section" content="Database Administration">
+  <meta property="article:tag" content="NoSQL">
+  <meta property="article:tag" content="Cloud Databases">
+  <meta property="article:tag" content="Graph Databases">
+
+  <!-- ===== TWITTER CARD ===== -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="IT-507 Module 9: Emerging Trends in Database Systems — Notes">
+  <meta name="twitter:description" content="Full notes for IT-507 Module 9 — Big Data, NoSQL, DBaaS, in-memory, column-oriented, graph DBs, blockchain databases, AI/ML in DBs, and edge computing. Definitions, types, examples, diagrams, syntax.">
+  <meta name="twitter:image" content="https://ali-raza-muhammad-iqbal.github.io/preview.png">
+  <meta name="twitter:image:alt" content="IT-507 Module 9 Emerging Trends in Database Systems Notes cover">
+  <meta name="twitter:creator" content="@Ali_Raza_Iqbal">
+  <meta name="twitter:site" content="@Ali_Raza_Iqbal">
+
+  <!-- ===== ADDITIONAL SEO ===== -->
+  <meta name="rating" content="general">
+  <meta name="language" content="English">
+  <meta name="revisit-after" content="7 days">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" type="image/x-icon" href="https://ali-raza-muhammad-iqbal.github.io/favicon.ico">
+  <link rel="apple-touch-icon" href="https://ali-raza-muhammad-iqbal.github.io/apple-touch-icon.png">
+
+  <!-- ===== STRUCTURED DATA ===== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    "name": "IT-507 Module 9: Emerging Trends in Database Systems",
+    "description": "Complete study notes for IT-507 Module 9 covering Big Data and NoSQL databases, cloud databases (DBaaS), in-memory databases, column-oriented databases, graph databases, blockchain and databases, AI/ML in database management, and edge computing and databases — with definitions, types, real-life examples, diagrams, syntax, and simple examples.",
+    "url": "https://ali-raza-muhammad-iqbal.github.io/it507-module-9.html",
+    "image": "https://ali-raza-muhammad-iqbal.github.io/preview.png",
+    "inLanguage": "en",
+    "educationalLevel": "Undergraduate",
+    "learningResourceType": "Notes",
+    "isPartOf": {
+      "@type": "Course",
+      "name": "IT-507 Database Administration and Management",
+      "url": "https://ali-raza-muhammad-iqbal.github.io/index.html"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Sir Ali Raza",
+      "url": "https://ali-raza-muhammad-iqbal.github.io",
+      "email": "mailto:Mr_Ali_Raza@yahoo.com",
+      "sameAs": [
+        "https://github.com/Ali-Raza-Muhammad-Iqbal",
+        "https://www.linkedin.com/in/ali-raza-muhammad-iqbal",
+        "https://ali-raza-muhammad-iqbal.github.io",
+        "https://www.tiktok.com/@ali_raza_muhammad_iqbal",
+        "https://www.facebook.com/AliRazaMuhammadIqbal1",
+        "https://www.instagram.com/ali_raza_muhammad_iqbal",
+        "https://x.com/Ali_Raza_Iqbal",
+        "https://www.youtube.com/@Ali_Raza_Muhammad_Iqbal"
+      ]
+    },
+    "about": [
+      { "@type": "Thing", "name": "Big Data and NoSQL" },
+      { "@type": "Thing", "name": "Cloud Databases" },
+      { "@type": "Thing", "name": "Graph Databases" },
+      { "@type": "Thing", "name": "Blockchain Databases" },
+      { "@type": "Thing", "name": "Edge Computing" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ali-raza-muhammad-iqbal.github.io" },
+      { "@type": "ListItem", "position": 2, "name": "IT-507 Database Administration and Management", "item": "https://ali-raza-muhammad-iqbal.github.io/index.html" },
+      { "@type": "ListItem", "position": 3, "name": "Module 9: Emerging Trends in Database Systems", "item": "https://ali-raza-muhammad-iqbal.github.io/it507-module-9.html" }
+    ]
+  }
+  </script>
+
+  <!-- ===== BOOTSTRAP + FONTAWESOME ===== -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    /* ===== CSS VARIABLES (Light + Dark) ===== */
+    :root {
+      --bg-body: #f8faff;
+      --bg-card: #ffffff;
+      --bg-subtle: #eef3fc;
+      --bg-code: #1e2b4f;
+      --bg-code-inline: #eef3fc;
+      --text-primary: #1e2b4f;
+      --text-secondary: #4a5a78;
+      --text-muted: #7a8bab;
+      --text-code: #e6edf9;
+      --border-color: #e0e8f5;
+      --border-strong: #bac8e0;
+      --accent-yellow: #ffc107;
+      --accent-blue: #0d6efd;
+      --accent-red: #d9534f;
+      --accent-green: #198754;
+      --accent-gold: #b07d00;
+      --header-from: #1e2b4f;
+      --header-to: #2a3f6e;
+      --footer-bg: #1e2b4f;
+      --footer-text: #cddcff;
+      --shadow-sm: 0 2px 8px rgba(30, 43, 79, 0.05);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 10px 25px rgba(0, 20, 40, 0.2);
+    }
+    [data-theme="dark"] {
+      --bg-body: #0f1729;
+      --bg-card: #1a2338;
+      --bg-subtle: #243155;
+      --bg-code: #0a1120;
+      --bg-code-inline: #243155;
+      --text-primary: #e6edf9;
+      --text-secondary: #b6c4e0;
+      --text-muted: #8a9bbb;
+      --text-code: #e6edf9;
+      --border-color: #2f3f63;
+      --border-strong: #3d4f7a;
+      --header-from: #0d1526;
+      --header-to: #1a2846;
+      --footer-bg: #0d1526;
+      --footer-text: #b8c8f0;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+    [data-theme="dark"] body { background-color: var(--bg-body); color: var(--text-primary); }
+    [data-theme="dark"] .note-card { background: var(--bg-card); border-color: var(--border-color); }
+    [data-theme="dark"] .topic-section h3 { color: var(--text-primary); }
+    [data-theme="dark"] .topic-section h4 { color: var(--accent-yellow); }
+    [data-theme="dark"] code.inline { background: var(--bg-code-inline); color: #6b9eff; }
+    [data-theme="dark"] .example-box { background: var(--bg-subtle); border-left-color: var(--accent-blue); }
+    [data-theme="dark"] .real-life-box { background: rgba(25, 135, 84, 0.12); border-left-color: var(--accent-green); }
+    [data-theme="dark"] .warning-box { background: rgba(217, 83, 79, 0.12); border-left-color: var(--accent-red); }
+    [data-theme="dark"] .info-box { background: rgba(255, 193, 7, 0.1); border-left-color: var(--accent-yellow); }
+    [data-theme="dark"] .diagram-box { background: var(--bg-subtle); border-color: var(--border-color); }
+    [data-theme="dark"] .toc-card { background: var(--bg-card); border-color: var(--border-color); }
+    [data-theme="dark"] .toc-card a { color: var(--text-secondary); }
+    [data-theme="dark"] .toc-card a:hover { color: var(--accent-yellow); }
+    [data-theme="dark"] .theme-toggle { background: var(--bg-card); color: var(--text-primary); border-color: var(--border-color); }
+    [data-theme="dark"] table.notes-table th { background: var(--bg-subtle); color: var(--text-primary); }
+    [data-theme="dark"] table.notes-table td { border-color: var(--border-color); }
+    [data-theme="dark"] .notes-link { color: var(--text-primary); border-bottom-color: #4a5f85; }
+    [data-theme="dark"] .notes-link:hover { color: #6b9eff; border-bottom-color: #6b9eff; }
+
+    /* ===== GLOBAL ===== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      background-color: var(--bg-body);
+      font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.65;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      color: var(--text-primary);
+    }
+    img, svg { max-width: 100%; height: auto; }
+
+    .progress-bar-top {
+      position: fixed; top: 0; left: 0; height: 3px;
+      background: linear-gradient(90deg, #ffc107, #0d6efd);
+      width: 0%; z-index: 9999; transition: width 0.1s linear;
+      box-shadow: 0 0 8px rgba(255, 193, 7, 0.5);
+    }
+
+    .theme-toggle {
+      position: fixed; top: 14px; right: 14px; z-index: 1000;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      color: var(--text-primary); font-size: 1.1rem; cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.2s ease, background 0.2s ease;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .theme-toggle:hover { transform: scale(1.1) rotate(15deg); background: var(--accent-yellow); color: #1e2b4f; }
+    .theme-toggle:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+    .back-to-top {
+      position: fixed; bottom: 24px; right: 24px; z-index: 1000;
+      width: 46px; height: 46px; border-radius: 50%;
+      background: var(--accent-yellow); color: #1e2b4f; border: none;
+      font-size: 1.1rem; cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 193, 7, 0.5);
+      opacity: 0; visibility: hidden; transform: translateY(20px);
+      transition: all 0.3s ease;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    .back-to-top:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(255, 193, 7, 0.7); }
+
+    .header-card {
+      background: linear-gradient(135deg, var(--header-from) 0%, var(--header-to) 100%);
+      color: white; border-radius: 0 0 2rem 2rem;
+      padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1rem, 3vw, 2rem);
+      box-shadow: var(--shadow-lg);
+    }
+    .header-card h1 {
+      font-weight: 700; letter-spacing: -0.5px;
+      font-size: clamp(1.4rem, 4.5vw, 2.6rem);
+    }
+    .header-card .lead { font-weight: 300; color: #d4e2ff; font-size: clamp(0.9rem, 2vw, 1.1rem); }
+    .badge-code {
+      background-color: var(--accent-yellow); color: #1e2b4f;
+      font-weight: 600; font-size: clamp(0.95rem, 2.5vw, 1.3rem);
+      padding: 0.3rem 1rem; border-radius: 3rem; display: inline-block;
+      margin-bottom: 0.75rem; box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .prepared-by {
+      font-size: clamp(0.85rem, 1.8vw, 1.05rem);
+      background: rgba(255,255,255,0.12); display: inline-block;
+      padding: 0.45rem 1.3rem; border-radius: 3rem;
+      backdrop-filter: blur(4px); margin-top: 0.5rem;
+    }
+
+    .social-wrap {
+      margin-top: 1.4rem; padding-top: 1.2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .social-title {
+      font-size: clamp(0.68rem, 1.8vw, 0.78rem);
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: #b9cdf5; font-weight: 600; margin-bottom: 0.85rem;
+    }
+    .social-title i { margin-right: 6px; }
+    .social-links {
+      display: flex; flex-wrap: wrap;
+      gap: clamp(0.4rem, 1.5vw, 0.6rem);
+      justify-content: center; list-style: none;
+      padding-left: 0; margin-bottom: 0;
+    }
+    .social-links a {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: clamp(38px, 8vw, 44px); height: clamp(38px, 8vw, 44px);
+      border-radius: 50%; background: rgba(255, 255, 255, 0.1);
+      color: #ffffff; font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+      text-decoration: none;
+      transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .social-links a:hover, .social-links a:focus-visible {
+      transform: translateY(-4px); background: #ffffff; color: #1e2b4f;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28); outline: none;
+    }
+    .social-links a.gh:hover  { background: #24292e; color: #fff; }
+    .social-links a.li:hover  { background: #0a66c2; color: #fff; }
+    .social-links a.gl:hover  { background: var(--accent-yellow); color: #1e2b4f; }
+    .social-links a.tt:hover  { background: #000000; color: #fff; }
+    .social-links a.fb:hover  { background: #1877f2; color: #fff; }
+    .social-links a.ig:hover  { background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color: #fff; }
+    .social-links a.x:hover   { background: #000000; color: #fff; }
+    .social-links a.yt:hover  { background: #ff0000; color: #fff; }
+    .social-links a.mail:hover{ background: #eab308; color: #1e2b4f; }
+
+    .toc-card {
+      background: var(--bg-card); border-radius: 1.25rem;
+      padding: clamp(1rem, 2.5vw, 1.5rem);
+      margin-top: 1.5rem; margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+      position: sticky; top: 20px;
+    }
+    .toc-card h5 {
+      color: var(--text-primary); font-weight: 700; font-size: 0.95rem;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      margin-bottom: 0.85rem; padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--accent-yellow);
+    }
+    .toc-card ol { padding-left: 1.2rem; margin-bottom: 0; }
+    .toc-card li { margin-bottom: 0.45rem; font-size: 0.88rem; }
+    .toc-card a { color: var(--text-secondary); text-decoration: none; transition: color 0.15s; }
+    .toc-card a:hover { color: var(--accent-blue); }
+
+    .note-card {
+      background: var(--bg-card); border-radius: 1.25rem;
+      padding: clamp(1rem, 3vw, 2rem);
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-color);
+      transition: background 0.3s ease;
+    }
+    .topic-section { scroll-margin-top: 90px; }
+    .topic-section h3 {
+      color: var(--text-primary); font-weight: 700;
+      font-size: clamp(1.15rem, 3vw, 1.5rem);
+      margin-bottom: 1rem; padding-bottom: 0.6rem;
+      border-bottom: 3px solid var(--accent-yellow);
+      display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+    }
+    .topic-number {
+      background: var(--accent-yellow); color: #1e2b4f;
+      font-weight: 700; font-size: 0.85em;
+      padding: 0.15rem 0.7rem; border-radius: 0.5rem;
+      display: inline-block; flex-shrink: 0;
+    }
+    .topic-section h4 {
+      color: var(--accent-blue); font-weight: 700;
+      font-size: clamp(0.98rem, 2.3vw, 1.1rem);
+      margin-top: 1.5rem; margin-bottom: 0.65rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .topic-section h4 i { color: var(--accent-yellow); }
+    .topic-section p {
+      color: var(--text-secondary); margin-bottom: 0.85rem;
+      font-size: clamp(0.9rem, 2vw, 0.98rem);
+    }
+    .topic-section ul, .topic-section ol {
+      color: var(--text-secondary);
+      font-size: clamp(0.9rem, 2vw, 0.98rem);
+      margin-bottom: 0.85rem; padding-left: 1.4rem;
+    }
+    .topic-section li { margin-bottom: 0.4rem; }
+    .topic-section strong { color: var(--text-primary); }
+
+    code.inline {
+      background: var(--bg-code-inline); color: var(--accent-blue);
+      padding: 0.12rem 0.45rem; border-radius: 0.3rem;
+      font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+      font-size: 0.88em; font-weight: 600; word-break: break-word;
+    }
+
+    .code-block {
+      position: relative; background: var(--bg-code);
+      border-radius: 0.75rem; margin: 1rem 0; overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .code-block-header {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 0.5rem 0.85rem;
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .code-block-lang {
+      color: #b9cdf5; font-size: 0.72rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .code-copy-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #e6edf9; font-size: 0.72rem;
+      padding: 0.3rem 0.7rem; border-radius: 0.35rem;
+      cursor: pointer; transition: 0.18s;
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 500;
+    }
+    .code-copy-btn:hover { background: var(--accent-yellow); color: #1e2b4f; border-color: var(--accent-yellow); }
+    .code-copy-btn.copied { background: var(--accent-green); color: #fff; border-color: var(--accent-green); }
+    .code-block pre {
+      margin: 0; padding: 1rem 1.1rem; color: var(--text-code);
+      font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+      font-size: clamp(0.78rem, 1.9vw, 0.88rem);
+      line-height: 1.55; overflow-x: auto; white-space: pre;
+      scrollbar-width: thin;
+    }
+    .code-block pre::-webkit-scrollbar { height: 6px; }
+    .code-block pre::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 3px; }
+    .code-block pre code { color: inherit; background: none; padding: 0; font-size: inherit; }
+
+    .example-box, .real-life-box, .info-box, .warning-box {
+      padding: 0.85rem 1rem; border-radius: 0.6rem;
+      margin: 0.85rem 0; border-left: 4px solid;
+      font-size: clamp(0.88rem, 2vw, 0.95rem);
+    }
+    .example-box { background: var(--bg-subtle); border-left-color: var(--accent-blue); color: var(--text-secondary); }
+    .real-life-box { background: rgba(25, 135, 84, 0.08); border-left-color: var(--accent-green); color: var(--text-secondary); }
+    .info-box { background: rgba(255, 193, 7, 0.08); border-left-color: var(--accent-yellow); color: var(--text-secondary); }
+    .warning-box { background: rgba(217, 83, 79, 0.08); border-left-color: var(--accent-red); color: var(--text-secondary); }
+    .example-box strong, .real-life-box strong, .info-box strong, .warning-box strong {
+      color: var(--text-primary); display: block; margin-bottom: 0.35rem;
+      font-size: 0.88em; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .example-box strong i, .real-life-box strong i, .info-box strong i, .warning-box strong i {
+      margin-right: 0.35rem;
+    }
+
+    .diagram-box {
+      background: var(--bg-subtle);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 0.75rem; padding: 1.2rem 0.85rem;
+      margin: 1rem 0; text-align: center; overflow-x: auto;
+    }
+    .diagram-box svg { max-width: 100%; height: auto; display: inline-block; }
+    .diagram-caption {
+      font-size: 0.8rem; color: var(--text-muted);
+      margin-top: 0.6rem; font-style: italic;
+    }
+
+    .notes-table {
+      width: 100%; border-collapse: separate; border-spacing: 0;
+      margin: 1rem 0; font-size: clamp(0.82rem, 1.9vw, 0.92rem);
+      border-radius: 0.6rem; overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .notes-table th {
+      background: var(--bg-subtle); color: var(--text-primary);
+      font-weight: 700; padding: 0.7rem 0.85rem;
+      text-align: left; border-bottom: 2px solid var(--border-strong);
+      font-size: 0.82em; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .notes-table td {
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-secondary); vertical-align: top;
+    }
+    .notes-table tr:last-child td { border-bottom: none; }
+    .notes-table tr:hover td { background: var(--bg-subtle); }
+
+    .notes-link {
+      color: var(--text-primary); text-decoration: none; font-weight: 600;
+      border-bottom: 1px dashed #8aa3cc; font-size: 0.9rem;
+      transition: 0.15s; display: inline-flex;
+      align-items: center; gap: 0.35rem; padding: 0.15rem 0;
+    }
+    .notes-link i { color: var(--accent-red); font-size: 0.85rem; }
+    .notes-link:hover { color: var(--accent-blue); border-bottom-color: var(--accent-blue); }
+
+    .footer {
+      background-color: var(--footer-bg); color: var(--footer-text);
+      border-radius: 2rem 2rem 0 0;
+      padding: clamp(1.5rem, 4vw, 2rem) clamp(1rem, 3vw, 1.8rem);
+      margin-top: 2rem; font-size: clamp(0.85rem, 2vw, 0.95rem);
+      transition: background 0.3s ease;
+    }
+    .footer a { color: var(--accent-yellow); text-decoration: none; font-weight: 500; word-break: break-word; }
+    .footer a:hover { text-decoration: underline; color: #ffe08a; }
+    .footer .footer-social {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 4px;
+    }
+    .footer .footer-social a {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: clamp(30px, 7vw, 36px); height: clamp(30px, 7vw, 36px);
+      border-radius: 50%; background: rgba(255, 255, 255, 0.1);
+      color: var(--footer-text); font-size: clamp(0.75rem, 1.8vw, 0.88rem);
+      transition: 0.18s;
+    }
+    .footer .footer-social a:hover {
+      background: var(--accent-yellow); color: #1e2b4f;
+      text-decoration: none; transform: translateY(-2px);
+    }
+
+    @media (max-width: 992px) {
+      .toc-card { position: static; margin-bottom: 1rem; }
+      .toc-card ol { columns: 2; column-gap: 1rem; }
+    }
+    @media (max-width: 768px) {
+      .header-card { border-radius: 0 0 1.25rem 1.25rem; }
+      .note-card { border-radius: 1rem; }
+      .theme-toggle { width: 40px; height: 40px; top: 10px; right: 10px; font-size: 1rem; }
+      .back-to-top { width: 42px; height: 42px; bottom: 18px; right: 18px; font-size: 1rem; }
+      .toc-card ol { columns: 1; }
+      .code-block pre { font-size: 0.78rem; padding: 0.85rem; }
+    }
+    @media (max-width: 400px) {
+      .badge-code { font-size: 0.85rem; padding: 0.28rem 0.8rem; }
+      .prepared-by { font-size: 0.8rem; padding: 0.35rem 1rem; }
+      .social-links a { width: 36px; height: 36px; font-size: 0.9rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important; animation: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    @media print {
+      .social-wrap, .footer-social, .badge-code, .theme-toggle, .back-to-top,
+      .progress-bar-top, .toc-card, .code-copy-btn { display: none !important; }
+      .header-card { background: #1e2b4f !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .note-card { box-shadow: none; page-break-inside: avoid; }
+      .code-block { background: #f4f4f4 !important; }
+      .code-block pre { color: #000 !important; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== READING PROGRESS BAR ===== -->
+<div class="progress-bar-top" id="progressBar" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
+<!-- ===== THEME TOGGLE ===== -->
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+  <i class="fas fa-moon" id="themeIcon" aria-hidden="true"></i>
+</button>
+
+<!-- ===== BACK TO TOP ===== -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
+  <i class="fas fa-arrow-up" aria-hidden="true"></i>
+</button>
+
+<!-- ===== SKIP LINK ===== -->
+<a href="#module-content" class="visually-hidden-focusable">Skip to module content</a>
+
+<!-- ===== HEADER ===== -->
+<header role="banner" aria-label="Module header">
+  <div class="header-card text-center">
+    <div class="badge-code">
+      <i class="fas fa-rocket me-2" aria-hidden="true"></i>IT-507 · Module 9
+    </div>
+    <h1 class="display-6 fw-bold mt-2">Emerging Trends in Database Systems</h1>
+    <p class="lead mt-2 mb-3">Complete study notes · definitions, types, real-life examples, diagrams &amp; syntax</p>
+    <div class="prepared-by">
+      <i class="fas fa-chalkboard-teacher me-2" aria-hidden="true"></i>Prepared by <strong>Sir Ali Raza</strong>
+    </div>
+
+    <!-- ===== SOCIAL MEDIA LINKS ===== -->
+    <div class="social-wrap">
+      <p class="social-title"><i class="fas fa-share-nodes" aria-hidden="true"></i>Connect with Sir Ali Raza</p>
+      <ul class="social-links" aria-label="Social media and contact links">
+        <li><a class="gh" href="https://github.com/Ali-Raza-Muhammad-Iqbal" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub profile"><i class="fab fa-github" aria-hidden="true"></i></a></li>
+        <li><a class="li" href="https://www.linkedin.com/in/ali-raza-muhammad-iqbal" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn profile"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a></li>
+        <li><a class="gl" href="https://ali-raza-muhammad-iqbal.github.io" target="_blank" rel="noopener noreferrer" title="Portfolio / Website" aria-label="Personal website"><i class="fas fa-globe" aria-hidden="true"></i></a></li>
+        <li><a class="tt" href="https://www.tiktok.com/@ali_raza_muhammad_iqbal" target="_blank" rel="noopener noreferrer" title="TikTok" aria-label="TikTok profile"><i class="fab fa-tiktok" aria-hidden="true"></i></a></li>
+        <li><a class="fb" href="https://www.facebook.com/AliRazaMuhammadIqbal1" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook profile"><i class="fab fa-facebook-f" aria-hidden="true"></i></a></li>
+        <li><a class="ig" href="https://www.instagram.com/ali_raza_muhammad_iqbal" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram profile"><i class="fab fa-instagram" aria-hidden="true"></i></a></li>
+        <li><a class="x" href="https://x.com/Ali_Raza_Iqbal" target="_blank" rel="noopener noreferrer" title="X (Twitter)" aria-label="X (Twitter) profile"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+        <li><a class="yt" href="https://www.youtube.com/@Ali_Raza_Muhammad_Iqbal" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube channel"><i class="fab fa-youtube" aria-hidden="true"></i></a></li>
+        <li><a class="mail" href="mailto:Mr_Ali_Raza@yahoo.com" title="Email" aria-label="Send email"><i class="fas fa-envelope" aria-hidden="true"></i></a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main role="main" id="module-content">
+  <div class="container-fluid px-2 px-sm-3 px-md-4" style="max-width: 1280px; margin: 0 auto;">
+    <div class="row g-3 mt-2">
+
+      <!-- ===== TOC SIDEBAR ===== -->
+      <div class="col-lg-3 col-xl-3 order-lg-1 order-2">
+        <nav class="toc-card" aria-label="Table of contents">
+          <h5><i class="fas fa-list-ul me-2" aria-hidden="true"></i>Module Contents</h5>
+          <ol>
+            <li><a href="#topic-9-1">Big Data &amp; NoSQL</a></li>
+            <li><a href="#topic-9-2">Cloud Databases (DBaaS)</a></li>
+            <li><a href="#topic-9-3">In-Memory Databases</a></li>
+            <li><a href="#topic-9-4">Column-Oriented Databases</a></li>
+            <li><a href="#topic-9-5">Graph Databases</a></li>
+            <li><a href="#topic-9-6">Blockchain &amp; Databases</a></li>
+            <li><a href="#topic-9-7">AI/ML in Database Management</a></li>
+            <li><a href="#topic-9-8">Edge Computing &amp; Databases</a></li>
+          </ol>
+        </nav>
+      </div>
+
+      <!-- ===== NOTES CONTENT ===== -->
+      <div class="col-lg-9 col-xl-9 order-lg-2 order-1">
+
+        <!-- ============ TOPIC 9.1 ============ -->
+        <article class="note-card topic-section" id="topic-9-1">
+          <h3><span class="topic-number">9.1</span> Big Data and NoSQL Databases</h3>
+
+          <h4><i class="fas fa-book" aria-hidden="true"></i>Definition</h4>
+          <p><strong>Big Data</strong> refers to datasets so large, fast, or complex that traditional relational databases can't handle them efficiently. It's characterized by the <strong>5 V's</strong>:</p>
+          <ul>
+            <li><strong>Volume</strong> — terabytes to petabytes of data.</li>
+            <li><strong>Velocity</strong> — data arrives fast (real-time streams, IoT sensors).</li>
+            <li><strong>Variety</strong> — structured, semi-structured, and unstructured data mixed together.</li>
+            <li><strong>Veracity</strong> — data quality is inconsistent (need cleaning).</li>
+            <li><strong>Value</strong> — extracting insights from the data justifies the cost.</li>
+          </ul>
+          <p><strong>NoSQL</strong> ("Not Only SQL") databases are designed specifically for Big Data — they trade strict relational schema and ACID for horizontal scalability, flexibility, and speed.</p>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>Types of NoSQL Databases</h4>
+
+          <p><strong>1. Document Stores</strong></p>
+          <ul>
+            <li>Store data as JSON-like documents (flexible schema, nested objects).</li>
+            <li><strong>Examples:</strong> MongoDB, CouchDB, Firestore.</li>
+            <li><strong>Best for:</strong> catalogs, content management, user profiles.</li>
+          </ul>
+
+          <p><strong>2. Key-Value Stores</strong></p>
+          <ul>
+            <li>Simple <code class="inline">key → value</code> mapping (like a giant hash table).</li>
+            <li><strong>Examples:</strong> Redis, DynamoDB, Riak.</li>
+            <li><strong>Best for:</strong> caching, session stores, feature flags.</li>
+          </ul>
+
+          <p><strong>3. Column-Family Stores (Wide-Column)</strong></p>
+          <ul>
+            <li>Rows with dynamic columns; optimized for sparse, wide tables.</li>
+            <li><strong>Examples:</strong> Cassandra, HBase, Google Bigtable.</li>
+            <li><strong>Best for:</strong> time-series, IoT, message logs.</li>
+          </ul>
+
+          <p><strong>4. Graph Databases</strong></p>
+          <ul>
+            <li>Store data as nodes + edges (relationships are first-class).</li>
+            <li><strong>Examples:</strong> Neo4j, Amazon Neptune, JanusGraph.</li>
+            <li><strong>Best for:</strong> social networks, fraud detection, recommendation engines.</li>
+          </ul>
+
+          <h4><i class="fas fa-diagram-project" aria-hidden="true"></i>Diagram — SQL vs NoSQL at a Glance</h4>
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SQL vs NoSQL comparison and NoSQL categories">
+              <!-- SQL side -->
+              <text x="175" y="25" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#0d6efd">SQL (RELATIONAL)</text>
+
+              <rect x="40" y="45" width="270" height="180" rx="8" fill="#eef3fc" stroke="#1e2b4f" stroke-width="1.5"/>
+              <rect x="40" y="45" width="270" height="35" fill="#1e2b4f"/>
+              <text x="100" y="68" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">ID</text>
+              <text x="180" y="68" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">Name</text>
+              <text x="260" y="68" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">Email</text>
+
+              <text x="100" y="105" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">1</text>
+              <text x="180" y="105" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">Ali</text>
+              <text x="260" y="105" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">ali@x</text>
+
+              <text x="100" y="135" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">2</text>
+              <text x="180" y="135" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">Sara</text>
+              <text x="260" y="135" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">sara@x</text>
+
+              <text x="175" y="175" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">Fixed schema · tables · joins</text>
+              <text x="175" y="195" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">ACID · strong consistency</text>
+              <text x="175" y="215" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">Vertical scale (bigger server)</text>
+
+              <!-- Divider -->
+              <line x1="350" y1="20" x2="350" y2="300" stroke="#bac8e0" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+              <!-- NoSQL side -->
+              <text x="525" y="25" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#198754">NoSQL — 4 TYPES</text>
+
+              <!-- Document -->
+              <rect x="380" y="45" width="140" height="65" rx="6" fill="#ffc107" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="450" y="65" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1e2b4f">Document</text>
+              <text x="450" y="82" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">{ "_id": 1,</text>
+              <text x="450" y="95" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">  "name": "Ali" }</text>
+              <text x="450" y="108" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" font-style="italic" fill="#b07d00">MongoDB</text>
+
+              <!-- Key-value -->
+              <rect x="530" y="45" width="140" height="65" rx="6" fill="#ffc107" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="600" y="65" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1e2b4f">Key-Value</text>
+              <text x="600" y="85" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">"user:1" → {...}</text>
+              <text x="600" y="105" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" font-style="italic" fill="#b07d00">Redis</text>
+
+              <!-- Column -->
+              <rect x="380" y="125" width="140" height="65" rx="6" fill="#ffc107" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="450" y="145" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1e2b4f">Column-Family</text>
+              <text x="450" y="163" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">row key + cols</text>
+              <text x="450" y="180" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" font-style="italic" fill="#b07d00">Cassandra</text>
+
+              <!-- Graph -->
+              <rect x="530" y="125" width="140" height="65" rx="6" fill="#ffc107" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="600" y="145" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1e2b4f">Graph</text>
+              <text x="600" y="163" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">nodes + edges</text>
+              <text x="600" y="180" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" font-style="italic" fill="#b07d00">Neo4j</text>
+
+              <text x="525" y="215" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">Flexible schema · denormalized</text>
+              <text x="525" y="235" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">BASE · eventual consistency</text>
+              <text x="525" y="255" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">Horizontal scale (add nodes)</text>
+
+              <text x="350" y="290" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-style="italic" fill="#7a8bab">SQL = structured + strict; NoSQL = flexible + scalable (at the cost of some guarantees)</text>
+            </svg>
+            <div class="diagram-caption">Figure 9.1 — SQL vs NoSQL: four NoSQL categories and their trade-offs</div>
+          </div>
+
+          <h4><i class="fas fa-code" aria-hidden="true"></i>Syntax — The same data in SQL vs NoSQL</h4>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-database" aria-hidden="true"></i> SQL — Relational</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy SQL code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code>-- SQL: fixed schema, separate tables
+CREATE TABLE Users (
+    UserID INT PRIMARY KEY,
+    Name   VARCHAR(100),
+    Email  VARCHAR(150)
+);
+
+CREATE TABLE Addresses (
+    AddressID INT PRIMARY KEY,
+    UserID    INT,
+    Street    VARCHAR(200),
+    City      VARCHAR(50),
+    FOREIGN KEY (UserID) REFERENCES Users(UserID)
+);
+
+INSERT INTO Users VALUES (1, 'Ali', 'ali@x.com');
+INSERT INTO Addresses VALUES (100, 1, 'Mall Road', 'Lahore');
+
+-- Fetch user + address
+SELECT u.Name, u.Email, a.Street, a.City
+FROM Users u JOIN Addresses a ON u.UserID = a.UserID
+WHERE u.UserID = 1;</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-code" aria-hidden="true"></i> MongoDB — Document store</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy MongoDB code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code>// MongoDB: everything in one nested document, no joins needed
+db.users.insertOne({
+  _id: 1,
+  name: "Ali",
+  email: "ali@x.com",
+  addresses: [
+    { street: "Mall Road", city: "Lahore" }
+  ]
+});
+
+// Fetch — one read, no joins
+db.users.findOne({ _id: 1 });
+
+// Search by nested field
+db.users.find({ "addresses.city": "Lahore" });
+
+// Update nested object
+db.users.updateOne(
+  { _id: 1 },
+  { $set: { "addresses.0.street": "Main Boulevard" } }
+);</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-code" aria-hidden="true"></i> Redis — Key-value store</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy Redis commands"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code># Redis: simple key → value (super fast, in-memory)
+SET user:1:name "Ali"
+SET user:1:email "ali@x.com"
+
+GET user:1:name
+# → "Ali"
+
+# Store a JSON document as a string
+SET user:1:profile '{"name":"Ali","city":"Lahore"}'
+GET user:1:profile
+
+# Hash: group fields under one key
+HSET user:1 name "Ali" email "ali@x.com"
+HGETALL user:1
+# → 1) "name" 2) "Ali" 3) "email" 4) "ali@x.com"
+
+# Set expiration (useful for session storage)
+SETEX session:abc123 3600 "userdata"
+# → expires in 1 hour</code></pre>
+          </div>
+
+          <div class="example-box">
+            <strong><i class="fas fa-lightbulb" aria-hidden="true"></i>Simple Example</strong>
+            <p class="mb-1"><strong>SQL:</strong> a user's profile is split across Users + Addresses + Orders + PaymentMethods tables; fetching the full profile requires JOINs.</p>
+            <p class="mb-0"><strong>NoSQL:</strong> the entire profile (user + addresses + orders + payments) is one nested document — one query returns everything.</p>
+          </div>
+
+          <div class="real-life-box">
+            <strong><i class="fas fa-briefcase" aria-hidden="true"></i>Real-Life Use Case</strong>
+            <p class="mb-0"><strong>Instagram</strong> stores posts and comments in Cassandra (time-series, huge volume). <strong>Facebook</strong> uses HBase for messaging. <strong>Uber</strong> uses DynamoDB for real-time location data. <strong>eBay</strong> uses MongoDB for catalogs. The choice depends on the access pattern — SQL for complex joins/transactions, NoSQL for scale/speed.</p>
+          </div>
+
+          <div class="warning-box">
+            <strong><i class="fas fa-exclamation-triangle" aria-hidden="true"></i>NoSQL isn't "better than SQL"</strong>
+            <p class="mb-0">NoSQL databases trade ACID for scalability. A banking system still needs SQL. A social feed benefits from NoSQL. Often, production systems use <strong>both</strong> (polyglot persistence) — SQL for transactions, NoSQL for feeds/caches/analytics.</p>
+          </div>
+        </article>
+
+        <!-- ============ TOPIC 9.2 ============ -->
+        <article class="note-card topic-section" id="topic-9-2">
+          <h3><span class="topic-number">9.2</span> Cloud Databases (DBaaS)</h3>
+
+          <h4><i class="fas fa-book" aria-hidden="true"></i>Definition</h4>
+          <p><strong>Cloud databases</strong> (also called <strong>DBaaS — Database as a Service</strong>) are databases hosted and managed by a cloud provider. You don't install, patch, back up, or tune the server yourself — the provider handles infrastructure and maintenance; you just create a database and connect to it.</p>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>Types of Cloud Database Services</h4>
+
+          <p><strong>1. IaaS-based (you manage the DB)</strong></p>
+          <ul>
+            <li>Rent a VM (EC2, Azure VM) and install PostgreSQL/MySQL yourself.</li>
+            <li>Full control, but you handle backups, patching, tuning.</li>
+          </ul>
+
+          <p><strong>2. DBaaS (managed service)</strong></p>
+          <ul>
+            <li>Provider handles setup, scaling, backups, patching, failover.</li>
+            <li>You configure the schema and queries.</li>
+            <li><strong>Examples:</strong> AWS RDS, Azure SQL Database, Google Cloud SQL, Amazon Aurora.</li>
+          </ul>
+
+          <p><strong>3. Serverless databases</strong></p>
+          <ul>
+            <li>No server to pick; scale to zero when idle; pay per request.</li>
+            <li><strong>Examples:</strong> Aurora Serverless, Neon, PlanetScale, FaunaDB, DynamoDB On-Demand.</li>
+          </ul>
+
+          <p><strong>4. Cloud-native distributed DBs</strong></p>
+          <ul>
+            <li>Designed for the cloud from day one (multi-region, elastic).</li>
+            <li><strong>Examples:</strong> Google Spanner, CockroachDB Cloud, YugabyteDB.</li>
+          </ul>
+
+          <h4><i class="fas fa-star" aria-hidden="true"></i>Advantages of DBaaS</h4>
+          <ul>
+            <li><strong>No infrastructure management</strong> — no OS patching, no hardware.</li>
+            <li><strong>Automatic backups</strong> — point-in-time recovery built in.</li>
+            <li><strong>Elastic scaling</strong> — add read replicas / storage in minutes.</li>
+            <li><strong>High availability</strong> — multi-AZ failover built in.</li>
+            <li><strong>Global reach</strong> — deploy in any region.</li>
+            <li><strong>Pay-as-you-go</strong> — no upfront hardware cost.</li>
+          </ul>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>Trade-offs</h4>
+          <ul>
+            <li><strong>Vendor lock-in</strong> — AWS RDS-specific features don't port to Azure easily.</li>
+            <li><strong>Ongoing cost</strong> — monthly bills can exceed on-prem hardware over time.</li>
+            <li><strong>Less low-level control</strong> — you can't tweak every kernel parameter.</li>
+            <li><strong>Data egress fees</strong> — moving data out can be expensive.</li>
+            <li><strong>Compliance</strong> — some industries require on-prem or specific regions.</li>
+          </ul>
+
+          <h4><i class="fas fa-diagram-project" aria-hidden="true"></i>Diagram — DBaaS Architecture</h4>
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DBaaS architecture with app, cloud provider, managed services, and replicas">
+              <!-- App layer -->
+              <rect x="230" y="20" width="240" height="50" rx="8" fill="#1e2b4f" stroke="#ffc107" stroke-width="2"/>
+              <text x="350" y="42" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#fff">Your Application</text>
+              <text x="350" y="58" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#b9cdf5">connects via TLS</text>
+
+              <line x1="350" y1="70" x2="350" y2="90" stroke="#0d6efd" stroke-width="2"/>
+
+              <!-- Cloud boundary -->
+              <rect x="40" y="90" width="620" height="220" rx="12" fill="#eef3fc" stroke="#0d6efd" stroke-width="2" stroke-dasharray="6 4"/>
+              <text x="350" y="112" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#0d6efd">CLOUD PROVIDER (you pay for what you use)</text>
+
+              <!-- Provider services (managed) -->
+              <rect x="60" y="125" width="130" height="70" rx="6" fill="#ffc107" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="125" y="148" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1e2b4f">Auto Backups</text>
+              <text x="125" y="167" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">daily + point-in-time</text>
+              <text x="125" y="181" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" font-style="italic" fill="#b07d00">(you never see it)</text>
+
+              <rect x="205" y="125" width="130" height="70" rx="6" fill="#ffc107" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="270" y="148" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1e2b4f">Patching</text>
+              <text x="270" y="167" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">OS + DBMS updates</text>
+              <text x="270" y="181" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" font-style="italic" fill="#b07d00">(scheduled)</text>
+
+              <rect x="350" y="125" width="130" height="70" rx="6" fill="#ffc107" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="415" y="148" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1e2b4f">Monitoring</text>
+              <text x="415" y="167" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">metrics + alerts</text>
+              <text x="415" y="181" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" font-style="italic" fill="#b07d00">(built-in dashboard)</text>
+
+              <rect x="495" y="125" width="145" height="70" rx="6" fill="#ffc107" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="567" y="148" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1e2b4f">Scaling</text>
+              <text x="567" y="167" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">vertical + read replicas</text>
+              <text x="567" y="181" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" font-style="italic" fill="#b07d00">(one-click)</text>
+
+              <!-- Primary DB -->
+              <rect x="230" y="215" width="120" height="60" rx="8" fill="#198754" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="290" y="238" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#fff">Primary DB</text>
+              <text x="290" y="255" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">(writes)</text>
+
+              <rect x="370" y="215" width="120" height="60" rx="8" fill="#0d6efd" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="430" y="238" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#fff">Read Replica 1</text>
+              <text x="430" y="255" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">(in Region A)</text>
+
+              <rect x="510" y="215" width="120" height="60" rx="8" fill="#0d6efd" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="570" y="238" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#fff">Read Replica 2</text>
+              <text x="570" y="255" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">(in Region B)</text>
+
+              <line x1="350" y1="245" x2="370" y2="245" stroke="#0d6efd" stroke-width="2"/>
+              <line x1="490" y1="245" x2="510" y2="245" stroke="#0d6efd" stroke-width="2"/>
+            </svg>
+            <div class="diagram-caption">Figure 9.2 — DBaaS: the provider handles operations; you focus on schema and queries</div>
+          </div>
+
+          <h4><i class="fas fa-code" aria-hidden="true"></i>Syntax — Creating cloud database instances</h4>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-cloud" aria-hidden="true"></i> AWS CLI — RDS (managed)</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy AWS commands"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code># Create a managed PostgreSQL database on AWS RDS
+aws rds create-db-instance \
+    --db-instance-identifier company-db \
+    --db-instance-class db.t3.medium \
+    --engine postgres \
+    --engine-version 15.4 \
+    --master-username admin \
+    --master-user-password 'Str0ngP@ss!' \
+    --allocated-storage 100 \
+    --multi-az \
+    --backup-retention-period 7 \
+    --publicly-accessible false
+
+# Get the endpoint to connect to
+aws rds describe-db-instances \
+    --db-instance-identifier company-db \
+    --query 'DBInstances[0].Endpoint'
+
+# Add a read replica
+aws rds create-db-instance-read-replica \
+    --db-instance-identifier company-db-replica \
+    --source-db-instance-identifier company-db \
+    --db-instance-class db.t3.medium
+
+# Take a manual snapshot (in addition to automatic backups)
+aws rds create-db-snapshot \
+    --db-instance-identifier company-db \
+    --db-snapshot-identifier company-db-2025-01-15</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-code" aria-hidden="true"></i> Terraform — Infrastructure as Code</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy Terraform"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code># Terraform: define the whole cloud DB declaratively
+resource "aws_db_instance" "company" {
+  identifier             = "company-db"
+  engine                 = "postgres"
+  engine_version         = "15.4"
+  instance_class         = "db.t3.medium"
+  allocated_storage      = 100
+  storage_type           = "gp3"
+  storage_encrypted      = true
+
+  db_name                = "company"
+  username               = "admin"
+  password               = var.db_password
+
+  multi_az               = true
+  backup_retention_period = 7
+  backup_window          = "03:00-04:00"
+  maintenance_window     = "sun:04:00-sun:05:00"
+
+  skip_final_snapshot    = false
+  final_snapshot_identifier = "company-db-final"
+}
+
+# Apply: `terraform apply` — creates the DB in ~10 minutes.</code></pre>
+          </div>
+
+          <div class="example-box">
+            <strong><i class="fas fa-lightbulb" aria-hidden="true"></i>Simple Example</strong>
+            <p class="mb-1"><strong>On-prem:</strong> you buy a physical server, install Linux, install PostgreSQL, configure backups, monitor it, replace disks when they fail. Two weeks of work.</p>
+            <p class="mb-0"><strong>DBaaS:</strong> run one command (or click "Create Database" in the console). Working PostgreSQL in 10 minutes, with backups and monitoring already configured.</p>
+          </div>
+
+          <div class="real-life-box">
+            <strong><i class="fas fa-briefcase" aria-hidden="true"></i>Real-Life Use Case</strong>
+            <p class="mb-0"><strong>Most startups</strong> use AWS RDS or Google Cloud SQL from day one — no infrastructure team needed. <strong>Netflix</strong> runs on AWS RDS + DynamoDB. <strong>Airbnb</strong> uses AWS Aurora. <strong>Shopify</strong> uses Google Cloud SQL. Cloud databases let small teams run apps at global scale.</p>
+          </div>
+
+          <div class="info-box">
+            <strong><i class="fas fa-info-circle" aria-hidden="true"></i>Cost Awareness</strong>
+            <p class="mb-0">Cloud databases are convenient but can be expensive at scale. A poorly-sized RDS instance with 1 TB of io1 storage can cost $1,000+/month. Rightsizing, storage autoscaling, and Reserved Instances (1–3 year commitments) typically save 30–60%.</p>
+          </div>
+        </article>
+
+        <!-- ============ TOPIC 9.3 ============ -->
+        <article class="note-card topic-section" id="topic-9-3">
+          <h3><span class="topic-number">9.3</span> In-Memory Databases</h3>
+
+          <h4><i class="fas fa-book" aria-hidden="true"></i>Definition</h4>
+          <p>An <strong>in-memory database (IMDB)</strong> stores all (or most) of its data in <strong>RAM</strong> instead of disk. RAM is 100–1000× faster than SSD and 10,000× faster than HDD — so IMDBs can respond in microseconds instead of milliseconds. The trade-off: RAM is volatile (lost on power loss) and more expensive per GB.</p>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>Types of In-Memory Databases</h4>
+
+          <p><strong>1. Pure in-memory (volatile)</strong></p>
+          <ul>
+            <li>All data in RAM; lost on restart unless persistence is enabled.</li>
+            <li><strong>Examples:</strong> Redis (with optional AOF/RDB), Memcached.</li>
+            <li><strong>Best for:</strong> caching, session stores, real-time leaderboards.</li>
+          </ul>
+
+          <p><strong>2. In-memory with persistence</strong></p>
+          <ul>
+            <li>Data in RAM, but persisted to disk via periodic snapshots or WAL.</li>
+            <li><strong>Examples:</strong> Redis with AOF, MemSQL/SingleStore, VoltDB.</li>
+            <li><strong>Best for:</strong> real-time analytics with durability.</li>
+          </ul>
+
+          <p><strong>3. Hybrid (HTAP)</strong></p>
+          <ul>
+            <li>In-memory row store for transactions + in-memory column store for analytics.</li>
+            <li><strong>Examples:</strong> SAP HANA, Oracle Database In-Memory, SQL Server In-Memory OLTP.</li>
+            <li><strong>Best for:</strong> fast OLTP + real-time OLAP on the same data.</li>
+          </ul>
+
+          <h4><i class="fas fa-star" aria-hidden="true"></i>Common Use Cases</h4>
+          <ul>
+            <li><strong>Caching</strong> — store hot query results in Redis, avoid hitting the disk DB.</li>
+            <li><strong>Session storage</strong> — millions of web sessions in a shared in-memory store.</li>
+            <li><strong>Real-time leaderboards</strong> — Redis sorted sets keep rankings in O(log n).</li>
+            <li><strong>Message queues / streaming</strong> — Kafka uses page cache; Redis Streams for lightweight queues.</li>
+            <li><strong>Real-time analytics</strong> — dashboards from in-memory column stores.</li>
+            <li><strong>Feature flags / configs</strong> — read by all app servers, changed rarely.</li>
+          </ul>
+
+          <h4><i class="fas fa-diagram-project" aria-hidden="true"></i>Diagram — Disk vs In-Memory vs Hybrid (Cache-Aside)</h4>
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Disk-based vs in-memory vs cache-aside hybrid architecture">
+              <!-- Disk-based -->
+              <text x="115" y="25" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1e2b4f">DISK-BASED DB</text>
+
+              <rect x="40" y="45" width="150" height="40" rx="6" fill="#1e2b4f" stroke="#ffc107" stroke-width="2"/>
+              <text x="115" y="70" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">App</text>
+
+              <line x1="115" y1="85" x2="115" y2="115" stroke="#0d6efd" stroke-width="2"/>
+              <text x="140" y="105" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#0d6efd">query (ms)</text>
+
+              <rect x="40" y="115" width="150" height="40" rx="6" fill="#198754" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="115" y="140" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">Disk DB</text>
+
+              <text x="115" y="175" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">Latency: 1–10 ms</text>
+              <text x="115" y="190" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">Durable, cheap/GB</text>
+
+              <!-- In-memory -->
+              <text x="350" y="25" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1e2b4f">IN-MEMORY DB</text>
+
+              <rect x="280" y="45" width="140" height="40" rx="6" fill="#1e2b4f" stroke="#ffc107" stroke-width="2"/>
+              <text x="350" y="70" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">App</text>
+
+              <line x1="350" y1="85" x2="350" y2="115" stroke="#0d6efd" stroke-width="2"/>
+              <text x="375" y="105" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#0d6efd">query (μs)</text>
+
+              <rect x="280" y="115" width="140" height="40" rx="6" fill="#ffc107" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="350" y="140" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">RAM DB</text>
+
+              <text x="350" y="175" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">Latency: 10–100 μs</text>
+              <text x="350" y="190" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">Volatile, expensive/GB</text>
+
+              <!-- Hybrid -->
+              <text x="585" y="25" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1e2b4f">HYBRID (cache-aside)</text>
+
+              <rect x="520" y="45" width="130" height="40" rx="6" fill="#1e2b4f" stroke="#ffc107" stroke-width="2"/>
+              <text x="585" y="70" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">App</text>
+
+              <line x1="585" y1="85" x2="585" y2="115" stroke="#0d6efd" stroke-width="2"/>
+
+              <rect x="520" y="115" width="130" height="40" rx="6" fill="#ffc107" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="585" y="140" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">Redis cache</text>
+
+              <!-- Fallback to disk -->
+              <line x1="650" y1="135" x2="680" y2="135" stroke="#d9534f" stroke-width="2" stroke-dasharray="4 3"/>
+              <line x1="680" y1="135" x2="680" y2="195" stroke="#d9534f" stroke-width="2" stroke-dasharray="4 3"/>
+              <line x1="680" y1="195" x2="595" y2="195" stroke="#d9534f" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="690" y="170" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" fill="#d9534f">miss</text>
+
+              <rect x="520" y="180" width="130" height="40" rx="6" fill="#198754" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="585" y="205" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">Disk DB</text>
+
+              <text x="585" y="240" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">Hit: μs · Miss: ms</text>
+              <text x="585" y="255" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">Best of both worlds</text>
+
+              <!-- Bottom summary -->
+              <rect x="40" y="280" width="620" height="30" rx="6" fill="#eef3fc" stroke="#1e2b4f" stroke-width="1" stroke-dasharray="4 3"/>
+              <text x="350" y="300" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-style="italic" fill="#4a5a78">Most production systems use the hybrid pattern: Redis in front of a durable disk database</text>
+            </svg>
+            <div class="diagram-caption">Figure 9.3 — Disk vs in-memory vs hybrid (cache-aside) architectures</div>
+          </div>
+
+          <h4><i class="fas fa-code" aria-hidden="true"></i>Syntax — Redis in action</h4>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-code" aria-hidden="true"></i> Redis commands</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy Redis commands"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code># ---------- Caching a query result ----------
+# On cache miss:
+SET product:42 '{"id":42,"name":"Laptop","price":1200}'
+EXPIRE product:42 300    # cache for 5 minutes
+
+# On cache hit:
+GET product:42
+
+# ---------- Session storage ----------
+SETEX session:abc123 3600 '{"userId":1,"role":"admin"}'
+GET session:abc123
+
+# ---------- Real-time leaderboard ----------
+# Add player scores to a sorted set
+ZADD leaderboard 1500 "ali"
+ZADD leaderboard 2300 "sara"
+ZADD leaderboard 1800 "bob"
+
+# Top 3 players (highest score first)
+ZREVRANGE leaderboard 0 2 WITHSCORES
+# → "sara" 2300, "bob" 1800, "ali" 1500
+
+# Get Ali's rank (0 = top)
+ZREVRANK leaderboard "ali"
+
+# ---------- Counters / rate limiting ----------
+INCR page:views:42           # atomic counter
+INCRBY rate:user:1:minute 1
+EXPIRE rate:user:1:minute 60  # expires after 1 minute
+
+# ---------- Pub/Sub messaging ----------
+SUBSCRIBE notifications
+PUBLISH notifications "New order placed"
+
+# ---------- Persistence ----------
+# Save a snapshot to disk (RDB format)
+SAVE
+
+# Enable AOF (append-only file) for durability
+CONFIG SET appendonly yes</code></pre>
+          </div>
+
+          <div class="example-box">
+            <strong><i class="fas fa-lightbulb" aria-hidden="true"></i>Simple Example</strong>
+            <p class="mb-1"><strong>Without Redis:</strong> every page load hits the database: <code class="inline">SELECT * FROM products WHERE id = 42</code> — 5ms.</p>
+            <p class="mb-0"><strong>With Redis cache:</strong> first hit → 5ms, then cached for 5 minutes → subsequent hits 50μs. 100× faster for hot items, and the database handles far fewer queries.</p>
+          </div>
+
+          <div class="real-life-box">
+            <strong><i class="fas fa-briefcase" aria-hidden="true"></i>Real-Life Use Case</strong>
+            <p class="mb-0"><strong>Twitter's timeline cache</strong> uses Redis/Memcached to store pre-computed timelines — retrieving a user's feed from cache takes microseconds. <strong>SAP HANA</strong> runs entire enterprise data in RAM for real-time analytics. <strong>Discord</strong> uses Redis heavily for real-time message routing.</p>
+          </div>
+
+          <div class="warning-box">
+            <strong><i class="fas fa-exclamation-triangle" aria-hidden="true"></i>Data Loss Risk</strong>
+            <p class="mb-0">Pure in-memory databases lose everything on crash. Never use them as the <em>only</em> store for critical data. Use them as caches (with a durable DB behind them), or enable persistence (AOF/RDB for Redis, WAL for others).</p>
+          </div>
+        </article>
+
+        <!-- ============ TOPIC 9.4 ============ -->
+        <article class="note-card topic-section" id="topic-9-4">
+          <h3><span class="topic-number">9.4</span> Column-Oriented Databases</h3>
+
+          <h4><i class="fas fa-book" aria-hidden="true"></i>Definition</h4>
+          <p>A <strong>column-oriented database</strong> stores data <em>column by column</em> rather than row by row. This layout is dramatically faster for analytical queries (aggregations, scans over a few columns) — but slower for transactional writes. It's the workhorse of modern data warehouses.</p>
+
+          <h4><i class="fas fa-scale-balanced" aria-hidden="true"></i>Row vs Column Storage</h4>
+          <table class="notes-table">
+            <thead>
+              <tr><th>Aspect</th><th>Row-Oriented (OLTP)</th><th>Column-Oriented (OLAP)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Storage layout</strong></td><td>All columns of one row are together</td><td>All rows of one column are together</td></tr>
+              <tr><td><strong>Best for</strong></td><td>Point lookups, single-row inserts/updates</td><td>Aggregations, scans, analytics</td></tr>
+              <tr><td><strong>Reading 1 row</strong></td><td>Fast (one disk seek)</td><td>Slow (must read from every column file)</td></tr>
+              <tr><td><strong>Scanning 1 column across 1M rows</strong></td><td>Slow (reads all columns of every row)</td><td>Fast (reads only that column)</td></tr>
+              <tr><td><strong>Compression</strong></td><td>Hard (mixed data per row)</td><td>Excellent (same type per column → dictionary encoding, RLE)</td></tr>
+              <tr><td><strong>Examples</strong></td><td>PostgreSQL, MySQL, Oracle</td><td>Redshift, BigQuery, Snowflake, ClickHouse, Parquet files</td></tr>
+            </tbody>
+          </table>
+
+          <h4><i class="fas fa-star" aria-hidden="true"></i>Why Column Stores Are So Fast for Analytics</h4>
+          <ul>
+            <li><strong>Only read needed columns</strong> — <code class="inline">SELECT SUM(salary) FROM employees</code> reads just the <code class="inline">salary</code> column, not the whole table.</li>
+            <li><strong>Better compression</strong> — values in a column have the same type and often repeat → 5–10× compression.</li>
+            <li><strong>Vectorized execution</strong> — process data in SIMD batches → 10× CPU speedup.</li>
+            <li><strong>Late materialization</strong> — assemble full rows only after filtering (saves work).</li>
+          </ul>
+
+          <h4><i class="fas fa-diagram-project" aria-hidden="true"></i>Diagram — Row vs Column Layout</h4>
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Row-oriented vs column-oriented storage layout">
+              <!-- Original table -->
+              <text x="350" y="25" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#1e2b4f">LOGICAL TABLE</text>
+
+              <rect x="120" y="40" width="460" height="30" rx="4" fill="#1e2b4f"/>
+              <text x="180" y="62" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">ID</text>
+              <text x="280" y="62" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">Name</text>
+              <text x="380" y="62" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">City</text>
+              <text x="490" y="62" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">Salary</text>
+
+              <rect x="120" y="70" width="460" height="25" fill="#eef3fc" stroke="#bac8e0" stroke-width="1"/>
+              <text x="180" y="87" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">1</text>
+              <text x="280" y="87" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">Ali</text>
+              <text x="380" y="87" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">Lahore</text>
+              <text x="490" y="87" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">50K</text>
+
+              <rect x="120" y="95" width="460" height="25" fill="#fff" stroke="#bac8e0" stroke-width="1"/>
+              <text x="180" y="112" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">2</text>
+              <text x="280" y="112" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">Sara</text>
+              <text x="380" y="112" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">Karachi</text>
+              <text x="490" y="112" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">60K</text>
+
+              <rect x="120" y="120" width="460" height="25" fill="#eef3fc" stroke="#bac8e0" stroke-width="1"/>
+              <text x="180" y="137" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">3</text>
+              <text x="280" y="137" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">Bob</text>
+              <text x="380" y="137" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">Lahore</text>
+              <text x="490" y="137" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">55K</text>
+
+              <!-- Row-oriented layout -->
+              <text x="175" y="185" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#0d6efd">ROW-ORIENTED (on disk)</text>
+
+              <rect x="40" y="200" width="270" height="80" rx="6" fill="#eef3fc" stroke="#0d6efd" stroke-width="2"/>
+              <text x="175" y="222" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">[1, Ali, Lahore, 50K]</text>
+              <text x="175" y="240" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">[2, Sara, Karachi, 60K]</text>
+              <text x="175" y="258" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">[3, Bob, Lahore, 55K]</text>
+
+              <text x="175" y="290" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">SELECT SUM(salary) must read ALL columns</text>
+
+              <!-- Column-oriented layout -->
+              <text x="525" y="185" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#198754">COLUMN-ORIENTED (on disk)</text>
+
+              <rect x="380" y="200" width="290" height="80" rx="6" fill="#eef3fc" stroke="#198754" stroke-width="2"/>
+              <text x="525" y="222" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">ID:      [1, 2, 3]</text>
+              <text x="525" y="240" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">Name:    [Ali, Sara, Bob]</text>
+              <text x="525" y="258" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">City:    [Lahore, Karachi, Lahore]</text>
+              <text x="525" y="276" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">Salary:  [50K, 60K, 55K]</text>
+
+              <text x="525" y="295" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">SELECT SUM(salary) reads ONLY the Salary column → 5× faster</text>
+            </svg>
+            <div class="diagram-caption">Figure 9.4 — Row store reads all columns per row; column store reads only the needed column</div>
+          </div>
+
+          <h4><i class="fas fa-code" aria-hidden="true"></i>Syntax — Column-store databases in action</h4>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-database" aria-hidden="true"></i> SQL — Amazon Redshift (column store)</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy SQL code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code>-- Redshift: create a column-store table (default)
+CREATE TABLE sales (
+    sale_id     BIGINT,
+    sale_date   DATE,
+    customer_id INT,
+    product_id  INT,
+    quantity    INT,
+    amount      DECIMAL(10,2)
+)
+DISTSTYLE AUTO
+SORTKEY (sale_date);   -- physical sort → fast range scans
+
+-- Analytical query — reads only 2 columns (amount, sale_date)
+-- → very fast even on billions of rows
+SELECT sale_date, SUM(amount) AS daily_revenue
+FROM sales
+WHERE sale_date >= '2025-01-01'
+GROUP BY sale_date
+ORDER BY sale_date;
+
+-- With column compression, this scans 5–10× less data
+-- → 10–100× faster than the same query on a row-store
+
+-- BigQuery (Google) — columnar, serverless
+-- Same query works, with no indexes or tuning
+SELECT DATE(created_at) AS day, COUNT(*) AS orders
+FROM `project.dataset.orders`
+WHERE created_at >= '2025-01-01'
+GROUP BY day
+ORDER BY day;</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-code" aria-hidden="true"></i> Parquet — columnar file format</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy Python code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code># Parquet is a columnar FILE FORMAT (not a database)
+# Data lakes use it because it's compact and analytically fast.
+
+import pandas as pd
+
+# Write a DataFrame to a Parquet file (columnar on disk)
+df = pd.DataFrame({
+    'id':       [1, 2, 3],
+    'name':     ['Ali', 'Sara', 'Bob'],
+    'salary':   [50000, 60000, 55000],
+    'city':     ['Lahore', 'Karachi', 'Lahore']
+})
+df.to_parquet('employees.parquet', compression='snappy')
+
+# Read only ONE column — only that column's bytes are read from disk
+salaries = pd.read_parquet('employees.parquet', columns=['salary'])
+
+# Spark (distributed columnar processing)
+# spark.read.parquet('s3://bucket/data/').groupBy("city").sum("salary")</code></pre>
+          </div>
+
+          <div class="example-box">
+            <strong><i class="fas fa-lightbulb" aria-hidden="true"></i>Simple Example</strong>
+            <p class="mb-1">Table has 100 million rows and 50 columns (5 GB total). Query: <code class="inline">SELECT SUM(amount) FROM sales</code>.</p>
+            <p class="mb-1"><strong>Row store:</strong> reads all 50 columns × 100M rows = 5 GB → 30 seconds.</p>
+            <p class="mb-0"><strong>Column store:</strong> reads only the 100 MB <code class="inline">amount</code> column, compressed to ~10 MB → 1 second.</p>
+          </div>
+
+          <div class="real-life-box">
+            <strong><i class="fas fa-briefcase" aria-hidden="true"></i>Real-Life Use Case</strong>
+            <p class="mb-0"><strong>Amazon Redshift</strong>, <strong>Google BigQuery</strong>, <strong>Snowflake</strong>, and <strong>ClickHouse</strong> power most modern analytics platforms. A BI dashboard querying 1 billion events can return in 2–3 seconds because column stores read only the needed columns. Row-oriented databases (PostgreSQL) would take minutes for the same query.</p>
+          </div>
+
+          <div class="info-box">
+            <strong><i class="fas fa-info-circle" aria-hidden="true"></i>HTAP — Best of Both Worlds</strong>
+            <p class="mb-0"><strong>HTAP (Hybrid Transactional/Analytical Processing)</strong> databases like SAP HANA, Oracle In-Memory, and SingleStore keep both a row store (for OLTP) and a column store (for OLAP) in memory, syncing them in real time. You get fast transactions AND fast analytics on the same data.</p>
+          </div>
+        </article>
+
+        <!-- ============ TOPIC 9.5 ============ -->
+        <article class="note-card topic-section" id="topic-9-5">
+          <h3><span class="topic-number">9.5</span> Graph Databases</h3>
+
+          <h4><i class="fas fa-book" aria-hidden="true"></i>Definition</h4>
+          <p>A <strong>graph database</strong> stores data as <strong>nodes</strong> (entities) and <strong>edges</strong> (relationships), where relationships are first-class citizens. Instead of using JOINs to connect tables, graph databases follow pointers directly — so traversing millions of relationships is fast (index-free adjacency).</p>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>Key Concepts</h4>
+          <ul>
+            <li><strong>Node (vertex)</strong> — an entity (Person, Product, Place).</li>
+            <li><strong>Edge (relationship)</strong> — a typed connection (KNOWS, BOUGHT, LOCATED_IN). Edges have direction and properties.</li>
+            <li><strong>Property</strong> — key-value data on nodes and edges.</li>
+            <li><strong>Label</strong> — a category for nodes (e.g., <code class="inline">:Person</code>).</li>
+            <li><strong>Index-free adjacency</strong> — each node stores direct pointers to its neighbors; traversing a relationship is O(1), not a JOIN.</li>
+          </ul>
+
+          <h4><i class="fas fa-star" aria-hidden="true"></i>Why Graph DBs Beat Relational for Deep Relationships</h4>
+          <ul>
+            <li><strong>Relational</strong>: each hop is a JOIN → cost grows with table size. A "friend of a friend of a friend" query on 1B users can take seconds.</li>
+            <li><strong>Graph</strong>: each hop follows a pointer → constant-time per hop. Same query takes milliseconds.</li>
+            <li><strong>Traversals stay fast</strong> as the graph grows (only the explored path matters).</li>
+          </ul>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>Common Use Cases</h4>
+          <ul>
+            <li><strong>Social networks</strong> — friends, followers, mutual connections.</li>
+            <li><strong>Recommendation engines</strong> — "users who bought X also bought Y."</li>
+            <li><strong>Fraud detection</strong> — detect suspicious patterns across accounts and transactions.</li>
+            <li><strong>Knowledge graphs</strong> — Google's Knowledge Graph, Wikidata.</li>
+            <li><strong>Network / IT operations</strong> — service dependency maps.</li>
+            <li><strong>Identity &amp; access management</strong> — who can access what, via what path.</li>
+          </ul>
+
+          <h4><i class="fas fa-diagram-project" aria-hidden="true"></i>Diagram — Graph vs Relational Traversal</h4>
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Graph traversal vs relational JOIN comparison">
+              <!-- Graph side -->
+              <text x="175" y="25" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#1e2b4f">GRAPH DB — direct pointers</text>
+
+              <!-- Nodes -->
+              <circle cx="80" cy="80" r="22" fill="#0d6efd" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="80" y="85" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">Ali</text>
+
+              <circle cx="180" cy="80" r="22" fill="#198754" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="180" y="85" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">Sara</text>
+
+              <circle cx="280" cy="80" r="22" fill="#ffc107" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="280" y="85" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">Bob</text>
+
+              <circle cx="180" cy="180" r="22" fill="#d9534f" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="180" y="185" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">Kamran</text>
+
+              <circle cx="80" cy="180" r="22" fill="#8a2be2" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="80" y="185" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">Hina</text>
+
+              <circle cx="280" cy="180" r="22" fill="#b07d00" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="280" y="185" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">Jamil</text>
+
+              <!-- Edges -->
+              <line x1="100" y1="75" x2="158" y2="75" stroke="#0d6efd" stroke-width="2"/>
+              <text x="130" y="68" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" fill="#0d6efd">knows</text>
+
+              <line x1="200" y1="75" x2="258" y2="75" stroke="#0d6efd" stroke-width="2"/>
+              <text x="230" y="68" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" fill="#0d6efd">knows</text>
+
+              <line x1="190" y1="100" x2="180" y2="158" stroke="#0d6efd" stroke-width="2"/>
+              <text x="200" y="130" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" fill="#0d6efd">knows</text>
+
+              <line x1="162" y1="95" x2="100" y2="163" stroke="#0d6efd" stroke-width="2"/>
+              <text x="115" y="130" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" fill="#0d6efd">knows</text>
+
+              <line x1="198" y1="95" x2="260" y2="163" stroke="#0d6efd" stroke-width="2"/>
+              <text x="240" y="130" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" fill="#0d6efd">knows</text>
+
+              <text x="175" y="230" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">Query: "friends of friends of Ali"</text>
+              <text x="175" y="248" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#198754">→ follow pointers: Ali → Sara → Kamran</text>
+              <text x="175" y="266" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#198754">Constant time per hop, ~0.5 ms total</text>
+
+              <!-- Divider -->
+              <line x1="350" y1="20" x2="350" y2="320" stroke="#bac8e0" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+              <!-- Relational side -->
+              <text x="525" y="25" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#1e2b4f">RELATIONAL — JOINs</text>
+
+              <rect x="380" y="50" width="130" height="55" rx="4" fill="#eef3fc" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="445" y="70" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">Users</text>
+              <text x="445" y="85" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">id, name</text>
+
+              <rect x="540" y="50" width="130" height="55" rx="4" fill="#ffc107" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="605" y="70" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">Friendships</text>
+              <text x="605" y="85" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">user1_id, user2_id</text>
+
+              <!-- Arrows indicating joins -->
+              <path d="M 445 110 Q 350 145 445 175" fill="none" stroke="#d9534f" stroke-width="2" marker-end="url(#jg-arrow)"/>
+              <text x="360" y="145" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#d9534f">JOIN 1</text>
+
+              <path d="M 445 180 Q 400 210 445 240" fill="none" stroke="#d9534f" stroke-width="2" marker-end="url(#jg-arrow)"/>
+              <text x="380" y="220" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#d9534f">JOIN 2</text>
+
+              <path d="M 445 245 Q 420 275 445 305" fill="none" stroke="#d9534f" stroke-width="2" marker-end="url(#jg-arrow)"/>
+              <text x="380" y="285" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#d9534f">JOIN 3</text>
+
+              <defs>
+                <marker id="jg-arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+                  <path d="M0,0 L0,6 L9,3 z" fill="#d9534f"/>
+                </marker>
+              </defs>
+
+              <text x="525" y="315" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#d9534f">Each JOIN scans/indexes millions of rows → slow</text>
+            </svg>
+            <div class="diagram-caption">Figure 9.5 — Graph traversal follows pointers (fast); relational traversal requires chained JOINs (slow)</div>
+          </div>
+
+          <h4><i class="fas fa-code" aria-hidden="true"></i>Syntax — Neo4j (Cypher)</h4>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-code" aria-hidden="true"></i> Cypher — Neo4j graph query language</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy Cypher code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code>// ----- Create nodes and relationships -----
+CREATE (ali:Person {name: 'Ali', age: 28})
+CREATE (sara:Person {name: 'Sara', age: 30})
+CREATE (bob:Person {name: 'Bob', age: 25})
+
+CREATE (ali)-[:KNOWS {since: 2018}]->(sara)
+CREATE (sara)-[:KNOWS {since: 2019}]->(bob)
+
+// ----- Find Ali's friends -----
+MATCH (ali:Person {name: 'Ali'})-[:KNOWS]->(friend)
+RETURN friend.name
+// → Sara
+
+// ----- Find friends of friends (multi-hop traversal) -----
+MATCH (ali:Person {name: 'Ali'})-[:KNOWS]->(:Person)-[:KNOWS]->(fof)
+RETURN fof.name
+// → Bob
+
+// ----- Shortest path between two people -----
+MATCH p = shortestPath(
+  (a:Person {name: 'Ali'})-[*..5]-(b:Person {name: 'Bob'})
+)
+RETURN p
+// → Ali → Sara → Bob (length 2)
+
+// ----- Recommendation: "friends of friends, but not my friends" -----
+MATCH (me:Person {name: 'Ali'})-[:KNOWS]->(:Person)-[:KNOWS]->(reco)
+WHERE NOT (me)-[:KNOWS]->(reco) AND reco <> me
+RETURN DISTINCT reco.name
+// → Bob (Sara's friend, not Ali's friend yet)
+
+// ----- Fraud detection: circular money flow -----
+MATCH path = (a:Account)-[:TRANSFERS*3..5]->(a)
+WHERE ALL(r IN relationships(path) WHERE r.amount > 10000)
+RETURN path
+// → accounts sending money in a cycle (money laundering pattern)</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-database" aria-hidden="true"></i> SQL — The equivalent in relational</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy SQL code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code>-- Same "friends of friends of Ali" query — but with JOINs
+
+SELECT fof.name
+FROM Users ali
+JOIN Friendships f1 ON ali.id = f1.user1_id
+JOIN Users friend ON f1.user2_id = friend.id
+JOIN Friendships f2 ON friend.id = f2.user1_id
+JOIN Users fof ON f2.user2_id = fof.id
+WHERE ali.name = 'Ali';
+
+-- Each JOIN requires index lookups or scans.
+-- With 100M+ users and 1B+ friendships, this takes seconds — or longer.
+-- The graph version takes milliseconds because it follows pointers.</code></pre>
+          </div>
+
+          <div class="example-box">
+            <strong><i class="fas fa-lightbulb" aria-hidden="true"></i>Simple Example</strong>
+            <p class="mb-1"><strong>Relational (JOINs):</strong> "friends of friends of Ali" needs 3–4 JOINs, each scanning millions of rows — ~2–5 seconds on a large dataset.</p>
+            <p class="mb-0"><strong>Graph (traversal):</strong> starting at Ali's node, follow <code class="inline">[:KNOWS]</code> edges twice — ~0.5ms, regardless of total graph size.</p>
+          </div>
+
+          <div class="real-life-box">
+            <strong><i class="fas fa-briefcase" aria-hidden="true"></i>Real-Life Use Case</strong>
+            <p class="mb-0"><strong>LinkedIn</strong> uses a graph database to find "2nd and 3rd degree connections" in milliseconds. <strong>Twitter</strong> uses graph traversal for "who to follow" recommendations. <strong>PayPal</strong> and <strong>American Express</strong> use graph DBs for fraud detection — finding patterns across thousands of accounts and transactions. <strong>Google's Knowledge Graph</strong> powers the info panels in search results.</p>
+          </div>
+        </article>
+
+        <!-- ============ TOPIC 9.6 ============ -->
+        <article class="note-card topic-section" id="topic-9-6">
+          <h3><span class="topic-number">9.6</span> Blockchain and Databases</h3>
+
+          <h4><i class="fas fa-book" aria-hidden="true"></i>Definition</h4>
+          <p><strong>Blockchain</strong> is a distributed, immutable ledger — data is stored in blocks, each cryptographically linked to the previous one. Once a block is committed, it cannot be changed without breaking the chain. This makes blockchain fundamentally different from traditional databases: it's designed for <em>tamper-evident, trustless</em> record-keeping across organizations that don't trust each other.</p>
+
+          <h4><i class="fas fa-scale-balanced" aria-hidden="true"></i>Blockchain vs Traditional DB</h4>
+          <table class="notes-table">
+            <thead>
+              <tr><th>Aspect</th><th>Traditional DB</th><th>Blockchain</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Control</strong></td><td>Single owner</td><td>Distributed / shared across orgs</td></tr>
+              <tr><td><strong>Mutability</strong></td><td>Rows can be updated/deleted</td><td>Immutable — append-only</td></tr>
+              <tr><td><strong>Trust model</strong></td><td>Trust the operator</td><td>Trustless — verified by consensus</td></tr>
+              <tr><td><strong>Speed</strong></td><td>Fast (ms)</td><td>Slow (seconds to minutes)</td></tr>
+              <tr><td><strong>Cost</strong></td><td>Cheap</td><td>Expensive (energy, fees)</td></tr>
+              <tr><td><strong>Use case</strong></td><td>General data storage</td><td>Ledgers, provenance, contracts</td></tr>
+            </tbody>
+          </table>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>Types of Blockchains</h4>
+
+          <p><strong>1. Public (permissionless)</strong></p>
+          <ul>
+            <li>Anyone can read/write; consensus via PoW/PoS.</li>
+            <li><strong>Examples:</strong> Bitcoin, Ethereum, Solana.</li>
+            <li>Slow, expensive, but no trusted central party.</li>
+          </ul>
+
+          <p><strong>2. Private (permissioned)</strong></p>
+          <ul>
+            <li>Only approved participants can read/write; faster.</li>
+            <li><strong>Examples:</strong> Hyperledger Fabric, R3 Corda, Quorum.</li>
+            <li>Used by enterprises (banking consortia, supply chains).</li>
+          </ul>
+
+          <p><strong>3. Consortium</strong></p>
+          <ul>
+            <li>Controlled by a group of organizations (not one, not the public).</li>
+            <li>Common in industry alliances (e.g., trade finance).</li>
+          </ul>
+
+          <h4><i class="fas fa-star" aria-hidden="true"></i>Blockchain + Database Integration Patterns</h4>
+          <ul>
+            <li><strong>Blockchain as the source of truth</strong> — data lives on-chain (small, critical records).</li>
+            <li><strong>Blockchain as an audit trail</strong> — the DB holds data; the blockchain stores hashes (tamper-evidence for audits).</li>
+            <li><strong>Hybrid: off-chain + on-chain</strong> — big data off-chain; hash/ownership on-chain.</li>
+            <li><strong>On-chain databases</strong> — smart contracts act as small tables (Ethereum storage).</li>
+          </ul>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>Smart Contracts</h4>
+          <p>A <strong>smart contract</strong> is code deployed on a blockchain that runs automatically when conditions are met. It's like a stored procedure — but distributed, immutable, and verifiable by anyone.</p>
+
+          <h4><i class="fas fa-diagram-project" aria-hidden="true"></i>Diagram — Blockchain Structure</h4>
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Blockchain block structure with cryptographic hashes linking blocks">
+              <!-- Block 1 -->
+              <rect x="30" y="60" width="180" height="140" rx="8" fill="#eef3fc" stroke="#1e2b4f" stroke-width="2"/>
+              <rect x="30" y="60" width="180" height="35" rx="8" fill="#1e2b4f"/>
+              <text x="120" y="83" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#fff">BLOCK 1</text>
+
+              <text x="40" y="115" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">prev_hash: 0x00</text>
+              <text x="40" y="135" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">timestamp: T1</text>
+              <text x="40" y="155" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">data: tx_001, tx_002</text>
+              <text x="40" y="175" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#0d6efd">hash: 0xabc1...</text>
+
+              <!-- Arrow with hash label -->
+              <line x1="210" y1="130" x2="240" y2="130" stroke="#1e2b4f" stroke-width="2"/>
+              <polygon points="240,125 250,130 240,135" fill="#1e2b4f"/>
+              <text x="225" y="123" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" fill="#d9534f">0xabc1</text>
+
+              <!-- Block 2 -->
+              <rect x="255" y="60" width="180" height="140" rx="8" fill="#eef3fc" stroke="#1e2b4f" stroke-width="2"/>
+              <rect x="255" y="60" width="180" height="35" rx="8" fill="#1e2b4f"/>
+              <text x="345" y="83" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#fff">BLOCK 2</text>
+
+              <text x="265" y="115" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">prev_hash: 0xabc1</text>
+              <text x="265" y="135" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">timestamp: T2</text>
+              <text x="265" y="155" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">data: tx_003, tx_004</text>
+              <text x="265" y="175" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#0d6efd">hash: 0xdef2...</text>
+
+              <line x1="435" y1="130" x2="465" y2="130" stroke="#1e2b4f" stroke-width="2"/>
+              <polygon points="465,125 475,130 465,135" fill="#1e2b4f"/>
+              <text x="450" y="123" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" fill="#d9534f">0xdef2</text>
+
+              <!-- Block 3 -->
+              <rect x="480" y="60" width="180" height="140" rx="8" fill="#eef3fc" stroke="#1e2b4f" stroke-width="2"/>
+              <rect x="480" y="60" width="180" height="35" rx="8" fill="#1e2b4f"/>
+              <text x="570" y="83" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#fff">BLOCK 3</text>
+
+              <text x="490" y="115" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">prev_hash: 0xdef2</text>
+              <text x="490" y="135" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">timestamp: T3</text>
+              <text x="490" y="155" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">data: tx_005</text>
+              <text x="490" y="175" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#0d6efd">hash: 0xfee3...</text>
+
+              <!-- Bottom notes -->
+              <rect x="30" y="230" width="640" height="90" rx="8" fill="#eef3fc" stroke="#1e2b4f" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="350" y="255" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1e2b4f">WHY IT'S TAMPER-EVIDENT</text>
+              <text x="60" y="275" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">• Each block contains the hash of the previous block.</text>
+              <text x="60" y="293" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">• Changing data in Block 1 changes its hash → breaks Block 2's prev_hash → breaks Block 3 → …</text>
+              <text x="60" y="311" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">• Attackers would need to re-mine every subsequent block and beat the network consensus.</text>
+            </svg>
+            <div class="diagram-caption">Figure 9.6 — Blockchain: each block links to the previous via a cryptographic hash</div>
+          </div>
+
+          <h4><i class="fas fa-code" aria-hidden="true"></i>Syntax — Smart contract + off-chain DB integration</h4>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-code" aria-hidden="true"></i> Solidity — Smart Contract (Ethereum)</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy Solidity"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code>// A smart contract that acts like a small database table on the blockchain
+// (useful for land titles, supply chain provenance, voting, etc.)
+
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract LandRegistry {
+    struct Property {
+        uint256 id;
+        string  location;
+        address owner;
+        uint256 registeredAt;
+    }
+
+    mapping(uint256 => Property) public properties;
+
+    event PropertyRegistered(uint256 id, string location, address owner);
+
+    function registerProperty(uint256 _id, string memory _location) public {
+        require(properties[_id].owner == address(0), "Already registered");
+        properties[_id] = Property({
+            id: _id,
+            location: _location,
+            owner: msg.sender,
+            registeredAt: block.timestamp
+        });
+        emit PropertyRegistered(_id, _location, msg.sender);
+    }
+
+    function transferProperty(uint256 _id, address _newOwner) public {
+        require(properties[_id].owner == msg.sender, "Not the owner");
+        properties[_id].owner = _newOwner;
+    }
+}</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-database" aria-hidden="true"></i> SQL + Blockchain — Off-chain audit trail</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy SQL code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code>-- Common pattern: DB holds the data, blockchain holds the hash (proof)
+CREATE TABLE Invoices (
+    InvoiceID   INT PRIMARY KEY,
+    CustomerID  INT,
+    Amount      DECIMAL(10,2),
+    IssuedAt    DATE,
+    DataHash    CHAR(64),       -- SHA-256 of the invoice JSON
+    TxHash      CHAR(66)        -- blockchain transaction hash
+);
+
+-- Workflow:
+-- 1. Serialize the invoice → JSON
+-- 2. Compute SHA-256 hash → e.g., 'a3f5c8...'
+-- 3. Send hash to a smart contract (transaction)
+-- 4. Store the invoice row in the DB along with its hash + tx hash
+
+INSERT INTO Invoices VALUES (
+    1001, 42, 1500.00, '2025-01-15',
+    'a3f5c8b1d9e2f4...',   -- hash stored on-chain
+    '0x9b1c2e4f...'        -- tx that wrote the hash
+);
+
+-- Later: verify the invoice hasn't been tampered with
+-- 1. Recompute the invoice JSON hash
+-- 2. Query the smart contract for the stored hash
+-- 3. If they match → invoice is unaltered since it was registered
+-- → tamper-evident audit trail with fast, cheap off-chain storage</code></pre>
+          </div>
+
+          <div class="example-box">
+            <strong><i class="fas fa-lightbulb" aria-hidden="true"></i>Simple Example</strong>
+            <p class="mb-1"><strong>Traditional DB:</strong> a company records a land title in its own database. If the company's DBA changes it, no one can prove it.</p>
+            <p class="mb-0"><strong>Blockchain:</strong> the title is recorded on a public ledger. Every change is a new transaction; the history is transparent, and no single party can secretly alter it.</p>
+          </div>
+
+          <div class="real-life-box">
+            <strong><i class="fas fa-briefcase" aria-hidden="true"></i>Real-Life Use Case</strong>
+            <p class="mb-0"><strong>Walmart</strong> uses IBM Food Trust (Hyperledger Fabric) to trace food from farm to store — a recall that used to take 7 days now takes 2.2 seconds. <strong>De Beers</strong> tracks diamonds from mine to retail on a blockchain (Tracr). <strong>Maersk</strong> uses TradeLens to track shipping containers across customs and ports. All these are <em>permissioned</em> blockchains, not public ones.</p>
+          </div>
+
+          <div class="warning-box">
+            <strong><i class="fas fa-exclamation-triangle" aria-hidden="true"></i>Blockchain Isn't a "Better Database"</strong>
+            <p class="mb-0">Blockchain is slow, expensive, and immutable — terrible for normal apps. Only use it when <strong>multiple parties that don't fully trust each other</strong> need a shared, auditable record. If you're the only owner of the data, a normal database is better in every way.</p>
+          </div>
+        </article>
+
+        <!-- ============ TOPIC 9.7 ============ -->
+        <article class="note-card topic-section" id="topic-9-7">
+          <h3><span class="topic-number">9.7</span> AI/ML in Database Management</h3>
+
+          <h4><i class="fas fa-book" aria-hidden="true"></i>Definition</h4>
+          <p><strong>AI/ML in database management</strong> means using machine learning inside or alongside the DBMS to make it smarter — automatically tuning queries, predicting workloads, optimizing indexes, detecting anomalies, and even querying data in natural language. It's the trend toward <em>autonomous databases</em>.</p>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>Key Applications</h4>
+
+          <p><strong>1. Autonomous / Self-Driving Databases</strong></p>
+          <ul>
+            <li>Self-tuning (buffer pool, indexes), self-healing (detect and recover from problems), self-securing (detect attacks).</li>
+            <li><strong>Examples:</strong> Oracle Autonomous Database, AWS Aurora (auto-scaling), Azure SQL Intelligent Insights, Google AlloyDB.</li>
+          </ul>
+
+          <p><strong>2. Learned Query Optimizers</strong></p>
+          <ul>
+            <li>Replace or augment the cost model with an ML model trained on past query executions.</li>
+            <li>Predicts actual latency better than fixed heuristics.</li>
+            <li><strong>Examples:</strong> Bao (learned query optimization), Neo (learned query plans), commercial equivalents in Aurora/AlloyDB.</li>
+          </ul>
+
+          <p><strong>3. Automatic Index Recommendation</strong></p>
+          <ul>
+            <li>ML models analyze workloads and suggest indexes.</li>
+            <li><strong>Examples:</strong> SQL Server Database Advisor, AWS Performance Insights, Azure Index Advisor.</li>
+          </ul>
+
+          <p><strong>4. Anomaly Detection &amp; Security</strong></p>
+          <ul>
+            <li>Detect unusual query patterns (potential SQL injection, data exfiltration).</li>
+            <li>Detect performance anomalies (sudden slowdowns, deadlock spikes).</li>
+          </ul>
+
+          <p><strong>5. Natural Language to SQL (Text-to-SQL)</strong></p>
+          <ul>
+            <li>Users ask questions in plain English; LLMs generate SQL.</li>
+            <li><strong>Examples:</strong> Databricks Assistant, Snowflake Cortex, Amazon Q, Google Duet AI.</li>
+          </ul>
+
+          <p><strong>6. ML Inside the Database</strong></p>
+          <ul>
+            <li>Run ML models on data without exporting it.</li>
+            <li><strong>Examples:</strong> PostgreSQL + MADlib, Oracle Machine Learning, SQL Server ML Services.</li>
+          </ul>
+
+          <p><strong>7. Vector Databases (for LLM / RAG apps)</strong></p>
+          <ul>
+            <li>Store and search high-dimensional embeddings for semantic search.</li>
+            <li><strong>Examples:</strong> Pinecone, Weaviate, Milvus, pgvector (PostgreSQL extension).</li>
+          </ul>
+
+          <h4><i class="fas fa-diagram-project" aria-hidden="true"></i>Diagram — AI/ML in Database Systems</h4>
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI/ML integrations across the database lifecycle">
+              <!-- Core DB in center -->
+              <circle cx="350" cy="160" r="60" fill="#1e2b4f" stroke="#ffc107" stroke-width="3"/>
+              <text x="350" y="155" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#fff">DBMS</text>
+              <text x="350" y="175" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#ffc107">AI-augmented</text>
+
+              <!-- 6 satellite boxes -->
+              <rect x="30" y="30" width="160" height="55" rx="6" fill="#ffc107" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="110" y="52" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1e2b4f">Auto-Tuning</text>
+              <text x="110" y="70" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">indexes, buffer pool</text>
+
+              <rect x="510" y="30" width="160" height="55" rx="6" fill="#ffc107" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="590" y="52" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1e2b4f">Learned Optimizer</text>
+              <text x="590" y="70" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">better query plans</text>
+
+              <rect x="30" y="130" width="160" height="55" rx="6" fill="#ffc107" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="110" y="152" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1e2b4f">Anomaly Detection</text>
+              <text x="110" y="170" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">security · performance</text>
+
+              <rect x="510" y="130" width="160" height="55" rx="6" fill="#ffc107" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="590" y="152" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1e2b4f">NL → SQL</text>
+              <text x="590" y="170" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">LLM-generated queries</text>
+
+              <rect x="30" y="230" width="160" height="55" rx="6" fill="#198754" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="110" y="252" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#fff">ML in DB</text>
+              <text x="110" y="270" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">train without export</text>
+
+              <rect x="510" y="230" width="160" height="55" rx="6" fill="#0d6efd" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="590" y="252" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#fff">Vector DB</text>
+              <text x="590" y="270" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">embeddings · RAG</text>
+
+              <!-- Connecting lines -->
+              <line x1="190" y1="58" x2="295" y2="125" stroke="#0d6efd" stroke-width="1.5"/>
+              <line x1="510" y1="58" x2="405" y2="125" stroke="#0d6efd" stroke-width="1.5"/>
+              <line x1="190" y1="158" x2="290" y2="158" stroke="#0d6efd" stroke-width="1.5"/>
+              <line x1="510" y1="158" x2="410" y2="158" stroke="#0d6efd" stroke-width="1.5"/>
+              <line x1="190" y1="258" x2="295" y2="195" stroke="#0d6efd" stroke-width="1.5"/>
+              <line x1="510" y1="258" x2="405" y2="195" stroke="#0d6efd" stroke-width="1.5"/>
+
+              <text x="350" y="295" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-style="italic" fill="#7a8bab">AI/ML now touches every layer of the modern database stack</text>
+            </svg>
+            <div class="diagram-caption">Figure 9.7 — AI/ML integration across database tuning, optimization, security, and querying</div>
+          </div>
+
+          <h4><i class="fas fa-code" aria-hidden="true"></i>Syntax — AI/ML in databases</h4>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-database" aria-hidden="true"></i> SQL — pgvector (semantic search in PostgreSQL)</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy SQL code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code>-- pgvector: add vector (embedding) search to PostgreSQL
+CREATE EXTENSION vector;
+
+-- Table stores documents alongside their embedding vector
+CREATE TABLE documents (
+    id        SERIAL PRIMARY KEY,
+    content   TEXT,
+    embedding vector(1536)   -- OpenAI ada-002 produces 1536-dim vectors
+);
+
+-- Create an index for fast similarity search
+CREATE INDEX ON documents
+USING ivfflat (embedding vector_cosine_ops)
+WITH (lists = 100);
+
+-- Find the 5 most similar documents to a query embedding
+-- (the query embedding would come from an embedding model in your app)
+SELECT id, content,
+       1 - (embedding <=> '[0.12, 0.45, ...]') AS similarity
+FROM documents
+ORDER BY embedding <=> '[0.12, 0.45, ...]'
+LIMIT 5;
+
+-- → This is the backbone of "chat with your documents" (RAG)
+-- → Combine with an LLM: retrieve docs → send context to LLM → answer.</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-database" aria-hidden="true"></i> SQL — ML in DB (PostgreSQL + MADlib)</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy SQL code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code>-- MADlib: run ML directly inside PostgreSQL (no data export)
+CREATE EXTENSION madlib;
+
+-- Train a linear regression model on customer data
+DROP TABLE IF EXISTS linreg_model, linreg_summary;
+
+SELECT madlib.linregr_train(
+    'customers',                 -- input table
+    'linreg_model',              -- output model table
+    'spend',                     -- target column
+    'ARRAY[1, age, income]',     -- features
+    NULL,                        -- grouping (none)
+    2                            -- num iterations
+);
+
+-- Predict on new data using the trained model
+SELECT madlib.linregr_predict(
+    m.coef,
+    ARRAY[1, c.age, c.income]
+) AS predicted_spend
+FROM customers c, linreg_model m;
+
+-- → The ML model lives in the DB, runs on all data, no export needed
+-- → Data privacy preserved (never leaves the DB), faster (parallel)</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-code" aria-hidden="true"></i> Python — Text-to-SQL (conceptual LLM flow)</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy Python code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code># A typical Text-to-SQL pipeline using an LLM
+
+from openai import OpenAI
+import psycopg2
+
+client = OpenAI()
+
+# Schema context sent to the LLM so it knows what tables exist
+SCHEMA = """
+Tables:
+- customers (id, name, email, signup_date)
+- orders (id, customer_id, total, order_date)
+"""
+
+def ask_in_english(question: str) -> str:
+    """Translate a natural-language question into SQL."""
+    response = client.chat.completions.create(
+        model="gpt-4",
+        messages=[
+            {"role": "system",
+             "content": f"You are a SQL assistant. Schema:\n{SCHEMA}\n"
+                        f"Return ONLY a valid PostgreSQL SELECT statement."},
+            {"role": "user", "content": question},
+        ],
+    )
+    return response.choices[0].message.content.strip()
+
+# Example
+sql = ask_in_english("How many customers signed up last month?")
+# → SELECT COUNT(*) FROM customers
+#   WHERE signup_date >= date_trunc('month', CURRENT_DATE - INTERVAL '1 month');
+
+# Execute against the database
+conn = psycopg2.connect("dbname=company")
+cur = conn.cursor()
+cur.execute(sql)
+print(cur.fetchall())
+
+# ⚠ SECURITY: ALWAYS validate that the LLM returns only SELECTs,
+#   and enforce DB-level permissions — never let the LLM user drop tables!</code></pre>
+          </div>
+
+          <div class="example-box">
+            <strong><i class="fas fa-lightbulb" aria-hidden="true"></i>Simple Example</strong>
+            <p class="mb-1"><strong>Auto-tuning:</strong> an analytics dashboard suddenly slows down. The database's ML system notices (missing index on a new filter column), creates it automatically, and the query speeds up — without a human DBA.</p>
+            <p class="mb-0"><strong>Text-to-SQL:</strong> a business analyst types "show monthly revenue for 2024" into a chat. The system translates it into SQL, runs it, and returns a chart — no SQL knowledge needed.</p>
+          </div>
+
+          <div class="real-life-box">
+            <strong><i class="fas fa-briefcase" aria-hidden="true"></i>Real-Life Use Case</strong>
+            <p class="mb-0"><strong>Oracle Autonomous Database</strong> tunes, patches, and secures itself — reducing DBA manual work by 90%. <strong>Azure SQL Database</strong> uses Intelligent Insights to detect and alert on performance anomalies. <strong>Databricks Assistant</strong> uses LLMs to help data scientists write SQL. <strong>ChatGPT plugins</strong> use vector databases to give the model long-term memory via retrieval.</p>
+          </div>
+
+          <div class="warning-box">
+            <strong><i class="fas fa-exclamation-triangle" aria-hidden="true"></i>AI/ML in DBs — Hype vs Reality</strong>
+            <p class="mb-0">Not every "AI database" is meaningfully different. Some vendors slap "AI-powered" on normal optimization. Verify claims by checking whether the system actually learns from workloads or just applies standard rules. Also: LLM-generated SQL must always be validated — never execute untrusted SQL against production.</p>
+          </div>
+        </article>
+
+        <!-- ============ TOPIC 9.8 ============ -->
+        <article class="note-card topic-section" id="topic-9-8">
+          <h3><span class="topic-number">9.8</span> Edge Computing and Databases</h3>
+
+          <h4><i class="fas fa-book" aria-hidden="true"></i>Definition</h4>
+          <p><strong>Edge computing</strong> means processing data closer to where it's generated — on devices, sensors, or local mini data centers — instead of sending everything to a centralized cloud. <strong>Edge databases</strong> are small, embedded, or distributed databases that run at the edge, syncing with the cloud when connectivity allows.</p>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>Why Edge Computing Matters</h4>
+          <ul>
+            <li><strong>Low latency</strong> — millisecond response needed (self-driving cars, AR, industrial robots).</li>
+            <li><strong>Bandwidth</strong> — sending terabytes of raw sensor data to the cloud is expensive.</li>
+            <li><strong>Reliability</strong> — the edge must work even when the network is down.</li>
+            <li><strong>Privacy</strong> — sensitive data can stay local (e.g., hospital cameras).</li>
+            <li><strong>Compliance</strong> — some countries require data to stay within borders.</li>
+          </ul>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>Types of Edge Databases</h4>
+
+          <p><strong>1. Embedded Databases</strong></p>
+          <ul>
+            <li>Run inside the application process, no separate server.</li>
+            <li><strong>Examples:</strong> SQLite (billions of devices), Realm, LiteDB, DuckDB.</li>
+            <li><strong>Best for:</strong> mobile apps, IoT devices, kiosks.</li>
+          </ul>
+
+          <p><strong>2. Sync-capable databases</strong></p>
+          <ul>
+            <li>Store data locally, sync with cloud when online, resolve conflicts.</li>
+            <li><strong>Examples:</strong> CouchDB/PouchDB, Firebase Firestore (offline mode), ElectricSQL, PowerSync, Realm Sync.</li>
+            <li><strong>Best for:</strong> field apps, retail POS, offline-first mobile.</li>
+          </ul>
+
+          <p><strong>3. Edge cloud databases</strong></p>
+          <ul>
+            <li>Cloud-managed databases running on edge nodes (5G base stations, regional PoPs).</li>
+            <li><strong>Examples:</strong> AWS Outposts, Azure Edge Zones, Cloudflare D1 (at edge), Fly.io Postgres.</li>
+            <li><strong>Best for:</strong> regional low-latency apps.</li>
+          </ul>
+
+          <p><strong>4. Time-series databases for IoT</strong></p>
+          <ul>
+            <li>Optimized for sensor data (high write rate, time-based queries).</li>
+            <li><strong>Examples:</strong> InfluxDB, TimescaleDB, QuestDB.</li>
+            <li><strong>Best for:</strong> smart factories, energy grids, telemetry.</li>
+          </ul>
+
+          <h4><i class="fas fa-star" aria-hidden="true"></i>Challenges</h4>
+          <ul>
+            <li><strong>Sync &amp; conflict resolution</strong> — what if a device changes data while offline?</li>
+            <li><strong>Limited resources</strong> — small CPU, RAM, storage on devices.</li>
+            <li><strong>Security</strong> — edge devices are physically accessible to attackers.</li>
+            <li><strong>Consistency</strong> — eventual consistency is usually required (see CAP theorem, Module 8).</li>
+            <li><strong>Management</strong> — thousands of devices to update and monitor.</li>
+          </ul>
+
+          <h4><i class="fas fa-diagram-project" aria-hidden="true"></i>Diagram — Edge-to-Cloud Architecture</h4>
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Edge computing architecture with devices, edge nodes, and cloud">
+              <!-- Edge devices -->
+              <text x="120" y="25" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1e2b4f">EDGE DEVICES</text>
+
+              <rect x="30" y="50" width="180" height="60" rx="6" fill="#0d6efd" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="120" y="72" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">Phone / Tablet</text>
+              <text x="120" y="90" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">SQLite local DB</text>
+
+              <rect x="30" y="130" width="180" height="60" rx="6" fill="#0d6efd" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="120" y="152" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">IoT Sensor</text>
+              <text x="120" y="170" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">Time-series buffer</text>
+
+              <rect x="30" y="210" width="180" height="60" rx="6" fill="#0d6efd" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="120" y="232" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">Retail POS</text>
+              <text x="120" y="250" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">Local transactions DB</text>
+
+              <!-- Edge node layer -->
+              <text x="350" y="25" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1e2b4f">EDGE NODE</text>
+
+              <rect x="260" y="50" width="180" height="220" rx="8" fill="#ffc107" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="350" y="80" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1e2b4f">Regional Aggregator</text>
+              <text x="350" y="100" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">(5G base station /</text>
+              <text x="350" y="115" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">mini data center)</text>
+
+              <rect x="280" y="135" width="140" height="55" rx="6" fill="#fff" stroke="#1e2b4f" stroke-width="1"/>
+              <text x="350" y="155" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">Local Cache DB</text>
+              <text x="350" y="173" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">millisecond reads</text>
+
+              <rect x="280" y="200" width="140" height="55" rx="6" fill="#fff" stroke="#1e2b4f" stroke-width="1"/>
+              <text x="350" y="220" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">Sync Agent</text>
+              <text x="350" y="238" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">batches + retries</text>
+
+              <!-- Arrow to cloud -->
+              <line x1="440" y1="160" x2="480" y2="160" stroke="#0d6efd" stroke-width="3"/>
+              <text x="460" y="152" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#0d6efd">sync</text>
+
+              <!-- Cloud -->
+              <text x="590" y="25" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1e2b4f">CLOUD</text>
+
+              <rect x="490" y="50" width="180" height="220" rx="8" fill="#198754" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="580" y="80" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#fff">Central Database</text>
+              <text x="580" y="100" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#e6edf9">(source of truth)</text>
+
+              <rect x="510" y="135" width="140" height="55" rx="6" fill="#fff" stroke="#1e2b4f" stroke-width="1"/>
+              <text x="580" y="155" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">Data Warehouse</text>
+              <text x="580" y="173" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">analytics + ML</text>
+
+              <rect x="510" y="200" width="140" height="55" rx="6" fill="#fff" stroke="#1e2b4f" stroke-width="1"/>
+              <text x="580" y="220" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">Backups + HA</text>
+              <text x="580" y="238" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">durability, replicas</text>
+
+              <!-- Connection lines -->
+              <line x1="210" y1="80" x2="260" y2="120" stroke="#0d6efd" stroke-width="2"/>
+              <line x1="210" y1="160" x2="260" y2="160" stroke="#0d6efd" stroke-width="2"/>
+              <line x1="210" y1="240" x2="260" y2="210" stroke="#0d6efd" stroke-width="2"/>
+
+              <text x="350" y="310" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-style="italic" fill="#7a8bab">Devices work offline; edge nodes aggregate; cloud holds the source of truth</text>
+            </svg>
+            <div class="diagram-caption">Figure 9.8 — Edge-to-cloud: devices use local DBs; edge nodes aggregate; cloud is the source of truth</div>
+          </div>
+
+          <h4><i class="fas fa-code" aria-hidden="true"></i>Syntax — Edge databases in action</h4>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-database" aria-hidden="true"></i> SQLite — Embedded DB (mobile/IoT)</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy SQL code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code>-- SQLite runs inside your app — no server process
+-- Used in every iPhone and Android device (billions of them)
+
+-- Create a local table
+CREATE TABLE notes (
+    id        INTEGER PRIMARY KEY AUTOINCREMENT,
+    title     TEXT NOT NULL,
+    body      TEXT,
+    synced    INTEGER DEFAULT 0,     -- 0 = not yet synced to cloud
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Insert a note while offline
+INSERT INTO notes (title, body) VALUES
+    ('Meeting notes', 'Discussed Q1 roadmap');
+
+-- The app can query instantly — no network needed
+SELECT * FROM notes WHERE synced = 0;
+
+-- On next sync, upload unsynced rows and mark them synced
+UPDATE notes SET synced = 1 WHERE id = 1;</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-code" aria-hidden="true"></i> Python — CouchDB/PouchDB sync (offline-first)</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy Python code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code># CouchDB (cloud) + PouchDB (browser/edge) sync automatically
+# Both speak the same replication protocol
+
+import couchdb  # pip install couchdb
+import requests
+
+# Cloud CouchDB (source of truth)
+server = couchdb.Server('http://admin:pass@cloud.couchdb:5984/')
+db = server['orders']
+
+# Each edge device runs a local CouchDB/PouchDB and syncs like this:
+device_local = couchdb.Server('http://localhost:5984/')['orders']
+device_local.replicate(source=db, target=device_local)   # pull
+device_local.replicate(source=device_local, target=db)   # push
+
+# CouchDB's replication protocol:
+# · syncs only documents that changed (uses _rev field)
+# · detects conflicts (leaves a "conflict" version for the app to resolve)
+# · works over an intermittent connection
+# · can run both ways (bidirectional)
+
+# Conflict handling (application-level):
+for doc_id in device_local.view('_all_docs', include_docs=True):
+    doc = doc_id.doc
+    if '_conflicts' in doc:
+        # pick a winner, or merge — app-level logic
+        print(f"Conflict on {doc['_id']}: {doc['_conflicts']}")</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-database" aria-hidden="true"></i> SQL — TimescaleDB (time-series for IoT edge)</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy SQL code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code>-- TimescaleDB: PostgreSQL extension for time-series (IoT, edge)
+CREATE EXTENSION IF NOT EXISTS timescaledb;
+
+-- Create a hypertable (auto-partitioned by time)
+CREATE TABLE sensor_readings (
+    time        TIMESTAMPTZ NOT NULL,
+    sensor_id   INT NOT NULL,
+    temperature DOUBLE PRECISION,
+    humidity    DOUBLE PRECISION
+);
+
+SELECT create_hypertable('sensor_readings', 'time');
+
+-- Insert sensor data — same speed as regular PostgreSQL, better compression
+INSERT INTO sensor_readings VALUES
+    (NOW(), 1, 22.5, 45.0),
+    (NOW(), 2, 24.1, 42.3);
+
+-- Fast queries over huge time ranges
+SELECT time_bucket('1 hour', time) AS hour,
+       sensor_id,
+       AVG(temperature) AS avg_temp,
+       MAX(temperature) AS max_temp
+FROM sensor_readings
+WHERE time > NOW() - INTERVAL '24 hours'
+GROUP BY hour, sensor_id
+ORDER BY hour DESC;
+
+-- Downsample + retain old data automatically (great for edge)
+SELECT add_retention_policy('sensor_readings', INTERVAL '90 days');
+SELECT add_continuous_aggregate_policy('sensor_hourly',
+    start_offset => INTERVAL '3 days',
+    end_offset   => INTERVAL '1 hour',
+    schedule_interval => INTERVAL '1 hour');</code></pre>
+          </div>
+
+          <div class="example-box">
+            <strong><i class="fas fa-lightbulb" aria-hidden="true"></i>Simple Example</strong>
+            <p class="mb-1"><strong>Mobile note app:</strong> notes are saved locally in SQLite, so they work offline. When you get online, the app syncs with the cloud — merges changes, resolves conflicts, shows your notes on all devices.</p>
+            <p class="mb-0"><strong>Factory sensor:</strong> hundreds of temperature sensors write to a local TimescaleDB on the factory edge node. The cloud only receives hourly aggregates (much less bandwidth), while local operators get instant alerts if a sensor exceeds a threshold.</p>
+          </div>
+
+          <div class="real-life-box">
+            <strong><i class="fas fa-briefcase" aria-hidden="true"></i>Real-Life Use Case</strong>
+            <p class="mb-0"><strong>Tesla</strong> uses edge databases in its cars to buffer sensor data before uploading. <strong>Starbucks</strong> uses offline-first POS systems that keep running when a store loses internet. <strong>John Deere</strong> tractors process data locally (crop sensors, GPS) and sync with the cloud for analytics. <strong>Amazon Go</strong> stores track hundreds of items per second locally, only syncing purchases to the cloud.</p>
+          </div>
+
+          <div class="info-box">
+            <strong><i class="fas fa-info-circle" aria-hidden="true"></i>Edge vs Cloud — Not Either/Or</strong>
+            <p class="mb-0">Modern architectures are <strong>hybrid</strong>: edge for low-latency and offline capabilities, cloud for analytics, aggregation, and long-term storage. Data flows up (aggregated) and down (configs, updates). Design decisions depend on which direction dominates your workload.</p>
+          </div>
+        </article>
+
+        <!-- ===== PRACTICAL LABS SUMMARY ===== -->
+        <article class="note-card">
+          <h3 style="border-bottom-color: var(--accent-blue);">
+            <i class="fas fa-flask me-2" style="color: var(--accent-blue);" aria-hidden="true"></i>Practical Labs for Module 9
+          </h3>
+          <p>Apply the concepts from this module with hands-on labs:</p>
+          <ul>
+            <li><strong>Lab 9.1:</strong> Exploring a NoSQL Database (e.g., MongoDB — CRUD operations, indexes, aggregation).</li>
+            <li><strong>Lab 9.2:</strong> Creating a Simple Cloud Database Instance (e.g., AWS RDS or MongoDB Atlas free tier).</li>
+            <li><strong>Lab 9.3:</strong> Comparing Relational vs. NoSQL Querying (same dataset in PostgreSQL and MongoDB).</li>
+          </ul>
+          <p class="mb-0"><a href="IT507_Practical_Module_9_Emerging_Trends_in_Database_Systems_CPP.pdf" target="_blank" rel="noopener" class="notes-link"><i class="fas fa-file-pdf" aria-hidden="true"></i> Download Module 9 Practical Lab Guide (PDF)</a></p>
+        </article>
+
+        <!-- ===== QUICK REVISION ===== -->
+        <article class="note-card">
+          <h3 style="border-bottom-color: var(--accent-green);">
+            <i class="fas fa-list-check me-2" style="color: var(--accent-green);" aria-hidden="true"></i>Quick Revision — Module 9 in One Glance
+          </h3>
+          <table class="notes-table">
+            <thead>
+              <tr><th>Topic</th><th>Key Takeaway</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>9.1 Big Data &amp; NoSQL</td><td>5 V's define Big Data. NoSQL = document, key-value, column-family, graph — each fits a different workload.</td></tr>
+              <tr><td>9.2 Cloud Databases (DBaaS)</td><td>Provider manages backups, patching, scaling. Pay-as-you-go. AWS RDS, Azure SQL, Cloud SQL, Aurora.</td></tr>
+              <tr><td>9.3 In-Memory DBs</td><td>10–100× faster than disk. Redis, Memcached, SAP HANA. Use for caching, sessions, leaderboards — volatile!</td></tr>
+              <tr><td>9.4 Column-Oriented DBs</td><td>Read only needed columns → 10–100× faster for analytics. Redshift, BigQuery, Snowflake, ClickHouse.</td></tr>
+              <tr><td>9.5 Graph DBs</td><td>Direct pointers → constant-time traversal. Neo4j, Neptune. Best for social networks, fraud detection.</td></tr>
+              <tr><td>9.6 Blockchain &amp; Databases</td><td>Immutable, tamper-evident ledger. Slow and expensive — use only when trust is the problem. Hyperledger, Ethereum.</td></tr>
+              <tr><td>9.7 AI/ML in DBs</td><td>Auto-tuning, learned optimizers, NL-to-SQL, vector DBs, in-DB ML. Oracle Autonomous DB, pgvector, MADlib.</td></tr>
+              <tr><td>9.8 Edge Computing</td><td>Process data near source. SQLite, PouchDB, TimescaleDB. Enables offline-first and low-latency apps.</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <!-- ===== NAVIGATION ===== -->
+        <div class="note-card" style="text-align: center;">
+          <a href="index.html" class="notes-link" style="font-size: 1rem;"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to IT-507 Course Index</a>
+          <span class="mx-3 text-muted">·</span>
+          <a href="it507-module-8.html" class="notes-link" style="font-size: 1rem;"><i class="fas fa-arrow-left" aria-hidden="true"></i> Previous: Module 8</a>
+          <span class="mx-3 text-muted">·</span>
+          <a href="it507-module-10.html" class="notes-link" style="font-size: 1rem;">Next: Module 10 — Storage Structures, User Security &amp; Concurrency Control <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-10 col-xl-8 text-center">
+        <p class="mb-2">
+          <i class="fas fa-crown me-2" style="color:var(--accent-yellow);" aria-hidden="true"></i>
+          <strong>Notes compiled by Sir Ali Raza</strong>
+        </p>
+        <p class="mb-2">
+          <i class="fas fa-globe me-1" aria-hidden="true"></i>
+          <a href="https://ali-raza-muhammad-iqbal.github.io" target="_blank" rel="noopener noreferrer">
+            ali-raza-muhammad-iqbal.github.io
+          </a>
+          <span class="mx-2">·</span>
+          <i class="fas fa-envelope me-1" aria-hidden="true"></i>
+          <a href="mailto:Mr_Ali_Raza@yahoo.com">Mr_Ali_Raza@yahoo.com</a>
+        </p>
+
+        <div class="footer-social mb-2" aria-label="Social media links">
+          <a href="https://github.com/Ali-Raza-Muhammad-Iqbal" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+          <a href="https://www.linkedin.com/in/ali-raza-muhammad-iqbal" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+          <a href="https://www.tiktok.com/@ali_raza_muhammad_iqbal" target="_blank" rel="noopener noreferrer" title="TikTok" aria-label="TikTok"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
+          <a href="https://www.facebook.com/AliRazaMuhammadIqbal1" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/ali_raza_muhammad_iqbal" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="https://x.com/Ali_Raza_Iqbal" target="_blank" rel="noopener noreferrer" title="X (Twitter)" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+          <a href="https://www.youtube.com/@Ali_Raza_Muhammad_Iqbal" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="mailto:Mr_Ali_Raza@yahoo.com" title="Email" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+
+        <p class="small mb-0" style="color:#b8c8f0;">
+          © 2025 · IT-507 Database Administration and Management · Module 8 · All credits to Sir Ali Raza.
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+(function() {
+  'use strict';
+
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+  const root = document.documentElement;
+
+  function applyTheme(theme) {
+    if (theme === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeIcon.classList.remove('fa-moon');
+      themeIcon.classList.add('fa-sun');
+      themeToggle.setAttribute('aria-label', 'Switch to light mode');
+    } else {
+      root.removeAttribute('data-theme');
+      themeIcon.classList.remove('fa-sun');
+      themeIcon.classList.add('fa-moon');
+      themeToggle.setAttribute('aria-label', 'Switch to dark mode');
+    }
+  }
+
+  const savedTheme = localStorage.getItem('it507-theme');
+  if (savedTheme) {
+    applyTheme(savedTheme);
+  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    applyTheme('dark');
+  }
+
+  themeToggle.addEventListener('click', function() {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    const newTheme = isDark ? 'light' : 'dark';
+    applyTheme(newTheme);
+    localStorage.setItem('it507-theme', newTheme);
+  });
+
+  const progressBar = document.getElementById('progressBar');
+  function updateProgress() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = percent + '%';
+    progressBar.setAttribute('aria-valuenow', Math.round(percent));
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
+
+  const backToTop = document.getElementById('backToTop');
+  function toggleBackToTop() {
+    if (window.scrollY > 400) {
+      backToTop.classList.add('visible');
+    } else {
+      backToTop.classList.remove('visible');
+    }
+  }
+  window.addEventListener('scroll', toggleBackToTop, { passive: true });
+  backToTop.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  document.querySelectorAll('.code-copy-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      const codeBlock = btn.closest('.code-block');
+      const code = codeBlock.querySelector('pre code') || codeBlock.querySelector('pre');
+      const text = code ? code.textContent : '';
+      const originalHTML = btn.innerHTML;
+
+      function showCopied() {
+        btn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Copied!';
+        btn.classList.add('copied');
+        setTimeout(function() {
+          btn.innerHTML = originalHTML;
+          btn.classList.remove('copied');
+        }, 1500);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showCopied).catch(function() {
+          fallbackCopy(text, showCopied);
+        });
+      } else {
+        fallbackCopy(text, showCopied);
+      }
+    });
+  });
+
+  function fallbackCopy(text, callback) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      if (callback) callback();
+    } catch (err) {
+      console.warn('Copy failed', err);
+    }
+    document.body.removeChild(ta);
+  }
+
+  function highlightHash() {
+    const hash = window.location.hash;
+    if (!hash) return;
+    const target = document.querySelector(hash);
+    if (!target) return;
+    target.style.transition = 'background 0.4s ease';
+    target.style.background = 'rgba(255, 193, 7, 0.15)';
+    setTimeout(function() {
+      target.style.background = '';
+    }, 2000);
+    setTimeout(function() {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  }
+  window.addEventListener('load', highlightHash);
+  window.addEventListener('hashchange', highlightHash);
+
+  updateProgress();
+  toggleBackToTop();
+
+})();
+</script>
+</body>
+</html>

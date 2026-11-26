@@ -1,0 +1,2126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <!-- ===== PRIMARY SEO META ===== -->
+  <title>IT-507 Module 8: Distributed Database Systems — Notes | Sir Ali Raza</title>
+  <meta name="description" content="Complete study notes for IT-507 Module 8: Distributed Database Systems. Covers distributed DB concepts, DDBMS architecture, data fragmentation, replication, allocation, distributed query processing, distributed transaction management, CAP theorem, consistency models, and distributed concurrency control — with definitions, types, real-life examples, diagrams, syntax, and simple examples by Sir Ali Raza.">
+  <meta name="keywords" content="IT-507 Module 8, Distributed Database Systems, DDBMS, Distributed DBMS Architecture, Data Fragmentation, Horizontal Fragmentation, Vertical Fragmentation, Data Replication, Data Allocation, Distributed Query Processing, Distributed Transaction Management, 2PC, Two-Phase Commit, CAP Theorem, Consistency Models, Strong Consistency, Eventual Consistency, BASE, Distributed Concurrency Control, Lamport Timestamps, Vector Clocks, Quorum, database notes, IT-507 notes, IT-507 PDF, database administration notes, Sir Ali Raza, MySQL cluster, PostgreSQL, Cassandra, MongoDB, CockroachDB">
+  <meta name="author" content="Sir Ali Raza">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#1e2b4f">
+  <link rel="canonical" href="https://ali-raza-muhammad-iqbal.github.io/it507-module-8.html">
+
+  <!-- ===== OPEN GRAPH ===== -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="IT-507 · Database Administration and Management">
+  <meta property="og:title" content="IT-507 Module 8: Distributed Database Systems — Notes">
+  <meta property="og:description" content="Complete notes on distributed DB concepts, DDBMS architecture, fragmentation, replication, distributed query processing, 2PC, CAP theorem, consistency models, and distributed concurrency control — with definitions, types, real-life examples, diagrams, syntax, and simple examples.">
+  <meta property="og:url" content="https://ali-raza-muhammad-iqbal.github.io/it507-module-8.html">
+  <meta property="og:image" content="https://ali-raza-muhammad-iqbal.github.io/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="IT-507 Module 8 Distributed Database Systems Notes cover">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:email" content="Mr_Ali_Raza@yahoo.com">
+  <meta property="article:author" content="Sir Ali Raza">
+  <meta property="article:section" content="Database Administration">
+  <meta property="article:tag" content="Distributed Databases">
+  <meta property="article:tag" content="CAP Theorem">
+  <meta property="article:tag" content="Two-Phase Commit">
+
+  <!-- ===== TWITTER CARD ===== -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="IT-507 Module 8: Distributed Database Systems — Notes">
+  <meta name="twitter:description" content="Full notes for IT-507 Module 8 — distributed DB concepts, architecture, fragmentation, replication, distributed queries, 2PC, CAP theorem, consistency models, and concurrency control. Definitions, types, examples, diagrams, syntax.">
+  <meta name="twitter:image" content="https://ali-raza-muhammad-iqbal.github.io/preview.png">
+  <meta name="twitter:image:alt" content="IT-507 Module 8 Distributed Database Systems Notes cover">
+  <meta name="twitter:creator" content="@Ali_Raza_Iqbal">
+  <meta name="twitter:site" content="@Ali_Raza_Iqbal">
+
+  <!-- ===== ADDITIONAL SEO ===== -->
+  <meta name="rating" content="general">
+  <meta name="language" content="English">
+  <meta name="revisit-after" content="7 days">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" type="image/x-icon" href="https://ali-raza-muhammad-iqbal.github.io/favicon.ico">
+  <link rel="apple-touch-icon" href="https://ali-raza-muhammad-iqbal.github.io/apple-touch-icon.png">
+
+  <!-- ===== STRUCTURED DATA ===== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    "name": "IT-507 Module 8: Distributed Database Systems",
+    "description": "Complete study notes for IT-507 Module 8 covering distributed database concepts, distributed DBMS architecture, data fragmentation, replication, allocation, distributed query processing, distributed transaction management, CAP theorem, consistency models, and distributed concurrency control — with definitions, types, real-life examples, diagrams, syntax, and simple examples.",
+    "url": "https://ali-raza-muhammad-iqbal.github.io/it507-module-8.html",
+    "image": "https://ali-raza-muhammad-iqbal.github.io/preview.png",
+    "inLanguage": "en",
+    "educationalLevel": "Undergraduate",
+    "learningResourceType": "Notes",
+    "isPartOf": {
+      "@type": "Course",
+      "name": "IT-507 Database Administration and Management",
+      "url": "https://ali-raza-muhammad-iqbal.github.io/index.html"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Sir Ali Raza",
+      "url": "https://ali-raza-muhammad-iqbal.github.io",
+      "email": "mailto:Mr_Ali_Raza@yahoo.com",
+      "sameAs": [
+        "https://github.com/Ali-Raza-Muhammad-Iqbal",
+        "https://www.linkedin.com/in/ali-raza-muhammad-iqbal",
+        "https://ali-raza-muhammad-iqbal.github.io",
+        "https://www.tiktok.com/@ali_raza_muhammad_iqbal",
+        "https://www.facebook.com/AliRazaMuhammadIqbal1",
+        "https://www.instagram.com/ali_raza_muhammad_iqbal",
+        "https://x.com/Ali_Raza_Iqbal",
+        "https://www.youtube.com/@Ali_Raza_Muhammad_Iqbal"
+      ]
+    },
+    "about": [
+      { "@type": "Thing", "name": "Distributed Database Systems" },
+      { "@type": "Thing", "name": "Data Replication" },
+      { "@type": "Thing", "name": "CAP Theorem" },
+      { "@type": "Thing", "name": "Two-Phase Commit" },
+      { "@type": "Thing", "name": "Distributed Concurrency Control" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ali-raza-muhammad-iqbal.github.io" },
+      { "@type": "ListItem", "position": 2, "name": "IT-507 Database Administration and Management", "item": "https://ali-raza-muhammad-iqbal.github.io/index.html" },
+      { "@type": "ListItem", "position": 3, "name": "Module 8: Distributed Database Systems", "item": "https://ali-raza-muhammad-iqbal.github.io/it507-module-8.html" }
+    ]
+  }
+  </script>
+
+  <!-- ===== BOOTSTRAP + FONTAWESOME ===== -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    /* ===== CSS VARIABLES (Light + Dark) ===== */
+    :root {
+      --bg-body: #f8faff;
+      --bg-card: #ffffff;
+      --bg-subtle: #eef3fc;
+      --bg-code: #1e2b4f;
+      --bg-code-inline: #eef3fc;
+      --text-primary: #1e2b4f;
+      --text-secondary: #4a5a78;
+      --text-muted: #7a8bab;
+      --text-code: #e6edf9;
+      --border-color: #e0e8f5;
+      --border-strong: #bac8e0;
+      --accent-yellow: #ffc107;
+      --accent-blue: #0d6efd;
+      --accent-red: #d9534f;
+      --accent-green: #198754;
+      --accent-gold: #b07d00;
+      --header-from: #1e2b4f;
+      --header-to: #2a3f6e;
+      --footer-bg: #1e2b4f;
+      --footer-text: #cddcff;
+      --shadow-sm: 0 2px 8px rgba(30, 43, 79, 0.05);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 10px 25px rgba(0, 20, 40, 0.2);
+    }
+    [data-theme="dark"] {
+      --bg-body: #0f1729;
+      --bg-card: #1a2338;
+      --bg-subtle: #243155;
+      --bg-code: #0a1120;
+      --bg-code-inline: #243155;
+      --text-primary: #e6edf9;
+      --text-secondary: #b6c4e0;
+      --text-muted: #8a9bbb;
+      --text-code: #e6edf9;
+      --border-color: #2f3f63;
+      --border-strong: #3d4f7a;
+      --header-from: #0d1526;
+      --header-to: #1a2846;
+      --footer-bg: #0d1526;
+      --footer-text: #b8c8f0;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+    [data-theme="dark"] body { background-color: var(--bg-body); color: var(--text-primary); }
+    [data-theme="dark"] .note-card { background: var(--bg-card); border-color: var(--border-color); }
+    [data-theme="dark"] .topic-section h3 { color: var(--text-primary); }
+    [data-theme="dark"] .topic-section h4 { color: var(--accent-yellow); }
+    [data-theme="dark"] code.inline { background: var(--bg-code-inline); color: #6b9eff; }
+    [data-theme="dark"] .example-box { background: var(--bg-subtle); border-left-color: var(--accent-blue); }
+    [data-theme="dark"] .real-life-box { background: rgba(25, 135, 84, 0.12); border-left-color: var(--accent-green); }
+    [data-theme="dark"] .warning-box { background: rgba(217, 83, 79, 0.12); border-left-color: var(--accent-red); }
+    [data-theme="dark"] .info-box { background: rgba(255, 193, 7, 0.1); border-left-color: var(--accent-yellow); }
+    [data-theme="dark"] .diagram-box { background: var(--bg-subtle); border-color: var(--border-color); }
+    [data-theme="dark"] .toc-card { background: var(--bg-card); border-color: var(--border-color); }
+    [data-theme="dark"] .toc-card a { color: var(--text-secondary); }
+    [data-theme="dark"] .toc-card a:hover { color: var(--accent-yellow); }
+    [data-theme="dark"] .theme-toggle { background: var(--bg-card); color: var(--text-primary); border-color: var(--border-color); }
+    [data-theme="dark"] table.notes-table th { background: var(--bg-subtle); color: var(--text-primary); }
+    [data-theme="dark"] table.notes-table td { border-color: var(--border-color); }
+    [data-theme="dark"] .notes-link { color: var(--text-primary); border-bottom-color: #4a5f85; }
+    [data-theme="dark"] .notes-link:hover { color: #6b9eff; border-bottom-color: #6b9eff; }
+
+    /* ===== GLOBAL ===== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      background-color: var(--bg-body);
+      font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.65;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      color: var(--text-primary);
+    }
+    img, svg { max-width: 100%; height: auto; }
+
+    .progress-bar-top {
+      position: fixed; top: 0; left: 0; height: 3px;
+      background: linear-gradient(90deg, #ffc107, #0d6efd);
+      width: 0%; z-index: 9999; transition: width 0.1s linear;
+      box-shadow: 0 0 8px rgba(255, 193, 7, 0.5);
+    }
+
+    .theme-toggle {
+      position: fixed; top: 14px; right: 14px; z-index: 1000;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      color: var(--text-primary); font-size: 1.1rem; cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.2s ease, background 0.2s ease;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .theme-toggle:hover { transform: scale(1.1) rotate(15deg); background: var(--accent-yellow); color: #1e2b4f; }
+    .theme-toggle:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+    .back-to-top {
+      position: fixed; bottom: 24px; right: 24px; z-index: 1000;
+      width: 46px; height: 46px; border-radius: 50%;
+      background: var(--accent-yellow); color: #1e2b4f; border: none;
+      font-size: 1.1rem; cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 193, 7, 0.5);
+      opacity: 0; visibility: hidden; transform: translateY(20px);
+      transition: all 0.3s ease;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    .back-to-top:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(255, 193, 7, 0.7); }
+
+    .header-card {
+      background: linear-gradient(135deg, var(--header-from) 0%, var(--header-to) 100%);
+      color: white; border-radius: 0 0 2rem 2rem;
+      padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1rem, 3vw, 2rem);
+      box-shadow: var(--shadow-lg);
+    }
+    .header-card h1 {
+      font-weight: 700; letter-spacing: -0.5px;
+      font-size: clamp(1.4rem, 4.5vw, 2.6rem);
+    }
+    .header-card .lead { font-weight: 300; color: #d4e2ff; font-size: clamp(0.9rem, 2vw, 1.1rem); }
+    .badge-code {
+      background-color: var(--accent-yellow); color: #1e2b4f;
+      font-weight: 600; font-size: clamp(0.95rem, 2.5vw, 1.3rem);
+      padding: 0.3rem 1rem; border-radius: 3rem; display: inline-block;
+      margin-bottom: 0.75rem; box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .prepared-by {
+      font-size: clamp(0.85rem, 1.8vw, 1.05rem);
+      background: rgba(255,255,255,0.12); display: inline-block;
+      padding: 0.45rem 1.3rem; border-radius: 3rem;
+      backdrop-filter: blur(4px); margin-top: 0.5rem;
+    }
+
+    .social-wrap {
+      margin-top: 1.4rem; padding-top: 1.2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .social-title {
+      font-size: clamp(0.68rem, 1.8vw, 0.78rem);
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: #b9cdf5; font-weight: 600; margin-bottom: 0.85rem;
+    }
+    .social-title i { margin-right: 6px; }
+    .social-links {
+      display: flex; flex-wrap: wrap;
+      gap: clamp(0.4rem, 1.5vw, 0.6rem);
+      justify-content: center; list-style: none;
+      padding-left: 0; margin-bottom: 0;
+    }
+    .social-links a {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: clamp(38px, 8vw, 44px); height: clamp(38px, 8vw, 44px);
+      border-radius: 50%; background: rgba(255, 255, 255, 0.1);
+      color: #ffffff; font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+      text-decoration: none;
+      transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .social-links a:hover, .social-links a:focus-visible {
+      transform: translateY(-4px); background: #ffffff; color: #1e2b4f;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28); outline: none;
+    }
+    .social-links a.gh:hover  { background: #24292e; color: #fff; }
+    .social-links a.li:hover  { background: #0a66c2; color: #fff; }
+    .social-links a.gl:hover  { background: var(--accent-yellow); color: #1e2b4f; }
+    .social-links a.tt:hover  { background: #000000; color: #fff; }
+    .social-links a.fb:hover  { background: #1877f2; color: #fff; }
+    .social-links a.ig:hover  { background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color: #fff; }
+    .social-links a.x:hover   { background: #000000; color: #fff; }
+    .social-links a.yt:hover  { background: #ff0000; color: #fff; }
+    .social-links a.mail:hover{ background: #eab308; color: #1e2b4f; }
+
+    .toc-card {
+      background: var(--bg-card); border-radius: 1.25rem;
+      padding: clamp(1rem, 2.5vw, 1.5rem);
+      margin-top: 1.5rem; margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+      position: sticky; top: 20px;
+    }
+    .toc-card h5 {
+      color: var(--text-primary); font-weight: 700; font-size: 0.95rem;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      margin-bottom: 0.85rem; padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--accent-yellow);
+    }
+    .toc-card ol { padding-left: 1.2rem; margin-bottom: 0; }
+    .toc-card li { margin-bottom: 0.45rem; font-size: 0.88rem; }
+    .toc-card a { color: var(--text-secondary); text-decoration: none; transition: color 0.15s; }
+    .toc-card a:hover { color: var(--accent-blue); }
+
+    .note-card {
+      background: var(--bg-card); border-radius: 1.25rem;
+      padding: clamp(1rem, 3vw, 2rem);
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-color);
+      transition: background 0.3s ease;
+    }
+    .topic-section { scroll-margin-top: 90px; }
+    .topic-section h3 {
+      color: var(--text-primary); font-weight: 700;
+      font-size: clamp(1.15rem, 3vw, 1.5rem);
+      margin-bottom: 1rem; padding-bottom: 0.6rem;
+      border-bottom: 3px solid var(--accent-yellow);
+      display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+    }
+    .topic-number {
+      background: var(--accent-yellow); color: #1e2b4f;
+      font-weight: 700; font-size: 0.85em;
+      padding: 0.15rem 0.7rem; border-radius: 0.5rem;
+      display: inline-block; flex-shrink: 0;
+    }
+    .topic-section h4 {
+      color: var(--accent-blue); font-weight: 700;
+      font-size: clamp(0.98rem, 2.3vw, 1.1rem);
+      margin-top: 1.5rem; margin-bottom: 0.65rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .topic-section h4 i { color: var(--accent-yellow); }
+    .topic-section p {
+      color: var(--text-secondary); margin-bottom: 0.85rem;
+      font-size: clamp(0.9rem, 2vw, 0.98rem);
+    }
+    .topic-section ul, .topic-section ol {
+      color: var(--text-secondary);
+      font-size: clamp(0.9rem, 2vw, 0.98rem);
+      margin-bottom: 0.85rem; padding-left: 1.4rem;
+    }
+    .topic-section li { margin-bottom: 0.4rem; }
+    .topic-section strong { color: var(--text-primary); }
+
+    code.inline {
+      background: var(--bg-code-inline); color: var(--accent-blue);
+      padding: 0.12rem 0.45rem; border-radius: 0.3rem;
+      font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+      font-size: 0.88em; font-weight: 600; word-break: break-word;
+    }
+
+    .code-block {
+      position: relative; background: var(--bg-code);
+      border-radius: 0.75rem; margin: 1rem 0; overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .code-block-header {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 0.5rem 0.85rem;
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .code-block-lang {
+      color: #b9cdf5; font-size: 0.72rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .code-copy-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #e6edf9; font-size: 0.72rem;
+      padding: 0.3rem 0.7rem; border-radius: 0.35rem;
+      cursor: pointer; transition: 0.18s;
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 500;
+    }
+    .code-copy-btn:hover { background: var(--accent-yellow); color: #1e2b4f; border-color: var(--accent-yellow); }
+    .code-copy-btn.copied { background: var(--accent-green); color: #fff; border-color: var(--accent-green); }
+    .code-block pre {
+      margin: 0; padding: 1rem 1.1rem; color: var(--text-code);
+      font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+      font-size: clamp(0.78rem, 1.9vw, 0.88rem);
+      line-height: 1.55; overflow-x: auto; white-space: pre;
+      scrollbar-width: thin;
+    }
+    .code-block pre::-webkit-scrollbar { height: 6px; }
+    .code-block pre::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 3px; }
+    .code-block pre code { color: inherit; background: none; padding: 0; font-size: inherit; }
+
+    .example-box, .real-life-box, .info-box, .warning-box {
+      padding: 0.85rem 1rem; border-radius: 0.6rem;
+      margin: 0.85rem 0; border-left: 4px solid;
+      font-size: clamp(0.88rem, 2vw, 0.95rem);
+    }
+    .example-box { background: var(--bg-subtle); border-left-color: var(--accent-blue); color: var(--text-secondary); }
+    .real-life-box { background: rgba(25, 135, 84, 0.08); border-left-color: var(--accent-green); color: var(--text-secondary); }
+    .info-box { background: rgba(255, 193, 7, 0.08); border-left-color: var(--accent-yellow); color: var(--text-secondary); }
+    .warning-box { background: rgba(217, 83, 79, 0.08); border-left-color: var(--accent-red); color: var(--text-secondary); }
+    .example-box strong, .real-life-box strong, .info-box strong, .warning-box strong {
+      color: var(--text-primary); display: block; margin-bottom: 0.35rem;
+      font-size: 0.88em; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .example-box strong i, .real-life-box strong i, .info-box strong i, .warning-box strong i {
+      margin-right: 0.35rem;
+    }
+
+    .diagram-box {
+      background: var(--bg-subtle);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 0.75rem; padding: 1.2rem 0.85rem;
+      margin: 1rem 0; text-align: center; overflow-x: auto;
+    }
+    .diagram-box svg { max-width: 100%; height: auto; display: inline-block; }
+    .diagram-caption {
+      font-size: 0.8rem; color: var(--text-muted);
+      margin-top: 0.6rem; font-style: italic;
+    }
+
+    .notes-table {
+      width: 100%; border-collapse: separate; border-spacing: 0;
+      margin: 1rem 0; font-size: clamp(0.82rem, 1.9vw, 0.92rem);
+      border-radius: 0.6rem; overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .notes-table th {
+      background: var(--bg-subtle); color: var(--text-primary);
+      font-weight: 700; padding: 0.7rem 0.85rem;
+      text-align: left; border-bottom: 2px solid var(--border-strong);
+      font-size: 0.82em; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .notes-table td {
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-secondary); vertical-align: top;
+    }
+    .notes-table tr:last-child td { border-bottom: none; }
+    .notes-table tr:hover td { background: var(--bg-subtle); }
+
+    .notes-link {
+      color: var(--text-primary); text-decoration: none; font-weight: 600;
+      border-bottom: 1px dashed #8aa3cc; font-size: 0.9rem;
+      transition: 0.15s; display: inline-flex;
+      align-items: center; gap: 0.35rem; padding: 0.15rem 0;
+    }
+    .notes-link i { color: var(--accent-red); font-size: 0.85rem; }
+    .notes-link:hover { color: var(--accent-blue); border-bottom-color: var(--accent-blue); }
+
+    .footer {
+      background-color: var(--footer-bg); color: var(--footer-text);
+      border-radius: 2rem 2rem 0 0;
+      padding: clamp(1.5rem, 4vw, 2rem) clamp(1rem, 3vw, 1.8rem);
+      margin-top: 2rem; font-size: clamp(0.85rem, 2vw, 0.95rem);
+      transition: background 0.3s ease;
+    }
+    .footer a { color: var(--accent-yellow); text-decoration: none; font-weight: 500; word-break: break-word; }
+    .footer a:hover { text-decoration: underline; color: #ffe08a; }
+    .footer .footer-social {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 4px;
+    }
+    .footer .footer-social a {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: clamp(30px, 7vw, 36px); height: clamp(30px, 7vw, 36px);
+      border-radius: 50%; background: rgba(255, 255, 255, 0.1);
+      color: var(--footer-text); font-size: clamp(0.75rem, 1.8vw, 0.88rem);
+      transition: 0.18s;
+    }
+    .footer .footer-social a:hover {
+      background: var(--accent-yellow); color: #1e2b4f;
+      text-decoration: none; transform: translateY(-2px);
+    }
+
+    @media (max-width: 992px) {
+      .toc-card { position: static; margin-bottom: 1rem; }
+      .toc-card ol { columns: 2; column-gap: 1rem; }
+    }
+    @media (max-width: 768px) {
+      .header-card { border-radius: 0 0 1.25rem 1.25rem; }
+      .note-card { border-radius: 1rem; }
+      .theme-toggle { width: 40px; height: 40px; top: 10px; right: 10px; font-size: 1rem; }
+      .back-to-top { width: 42px; height: 42px; bottom: 18px; right: 18px; font-size: 1rem; }
+      .toc-card ol { columns: 1; }
+      .code-block pre { font-size: 0.78rem; padding: 0.85rem; }
+    }
+    @media (max-width: 400px) {
+      .badge-code { font-size: 0.85rem; padding: 0.28rem 0.8rem; }
+      .prepared-by { font-size: 0.8rem; padding: 0.35rem 1rem; }
+      .social-links a { width: 36px; height: 36px; font-size: 0.9rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important; animation: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    @media print {
+      .social-wrap, .footer-social, .badge-code, .theme-toggle, .back-to-top,
+      .progress-bar-top, .toc-card, .code-copy-btn { display: none !important; }
+      .header-card { background: #1e2b4f !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .note-card { box-shadow: none; page-break-inside: avoid; }
+      .code-block { background: #f4f4f4 !important; }
+      .code-block pre { color: #000 !important; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== READING PROGRESS BAR ===== -->
+<div class="progress-bar-top" id="progressBar" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
+<!-- ===== THEME TOGGLE ===== -->
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+  <i class="fas fa-moon" id="themeIcon" aria-hidden="true"></i>
+</button>
+
+<!-- ===== BACK TO TOP ===== -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
+  <i class="fas fa-arrow-up" aria-hidden="true"></i>
+</button>
+
+<!-- ===== SKIP LINK ===== -->
+<a href="#module-content" class="visually-hidden-focusable">Skip to module content</a>
+
+<!-- ===== HEADER ===== -->
+<header role="banner" aria-label="Module header">
+  <div class="header-card text-center">
+    <div class="badge-code">
+      <i class="fas fa-network-wired me-2" aria-hidden="true"></i>IT-507 · Module 8
+    </div>
+    <h1 class="display-6 fw-bold mt-2">Distributed Database Systems</h1>
+    <p class="lead mt-2 mb-3">Complete study notes · definitions, types, real-life examples, diagrams &amp; syntax</p>
+    <div class="prepared-by">
+      <i class="fas fa-chalkboard-teacher me-2" aria-hidden="true"></i>Prepared by <strong>Sir Ali Raza</strong>
+    </div>
+
+    <!-- ===== SOCIAL MEDIA LINKS ===== -->
+    <div class="social-wrap">
+      <p class="social-title"><i class="fas fa-share-nodes" aria-hidden="true"></i>Connect with Sir Ali Raza</p>
+      <ul class="social-links" aria-label="Social media and contact links">
+        <li><a class="gh" href="https://github.com/Ali-Raza-Muhammad-Iqbal" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub profile"><i class="fab fa-github" aria-hidden="true"></i></a></li>
+        <li><a class="li" href="https://www.linkedin.com/in/ali-raza-muhammad-iqbal" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn profile"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a></li>
+        <li><a class="gl" href="https://ali-raza-muhammad-iqbal.github.io" target="_blank" rel="noopener noreferrer" title="Portfolio / Website" aria-label="Personal website"><i class="fas fa-globe" aria-hidden="true"></i></a></li>
+        <li><a class="tt" href="https://www.tiktok.com/@ali_raza_muhammad_iqbal" target="_blank" rel="noopener noreferrer" title="TikTok" aria-label="TikTok profile"><i class="fab fa-tiktok" aria-hidden="true"></i></a></li>
+        <li><a class="fb" href="https://www.facebook.com/AliRazaMuhammadIqbal1" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook profile"><i class="fab fa-facebook-f" aria-hidden="true"></i></a></li>
+        <li><a class="ig" href="https://www.instagram.com/ali_raza_muhammad_iqbal" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram profile"><i class="fab fa-instagram" aria-hidden="true"></i></a></li>
+        <li><a class="x" href="https://x.com/Ali_Raza_Iqbal" target="_blank" rel="noopener noreferrer" title="X (Twitter)" aria-label="X (Twitter) profile"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+        <li><a class="yt" href="https://www.youtube.com/@Ali_Raza_Muhammad_Iqbal" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube channel"><i class="fab fa-youtube" aria-hidden="true"></i></a></li>
+        <li><a class="mail" href="mailto:Mr_Ali_Raza@yahoo.com" title="Email" aria-label="Send email"><i class="fas fa-envelope" aria-hidden="true"></i></a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main role="main" id="module-content">
+  <div class="container-fluid px-2 px-sm-3 px-md-4" style="max-width: 1280px; margin: 0 auto;">
+    <div class="row g-3 mt-2">
+
+      <!-- ===== TOC SIDEBAR ===== -->
+      <div class="col-lg-3 col-xl-3 order-lg-1 order-2">
+        <nav class="toc-card" aria-label="Table of contents">
+          <h5><i class="fas fa-list-ul me-2" aria-hidden="true"></i>Module Contents</h5>
+          <ol>
+            <li><a href="#topic-8-1">Distributed DB — Concepts</a></li>
+            <li><a href="#topic-8-2">Distributed DBMS Architecture</a></li>
+            <li><a href="#topic-8-3">Fragmentation, Replication, Allocation</a></li>
+            <li><a href="#topic-8-4">Distributed Query Processing</a></li>
+            <li><a href="#topic-8-5">Distributed Transaction Management</a></li>
+            <li><a href="#topic-8-6">CAP Theorem &amp; Consistency</a></li>
+            <li><a href="#topic-8-7">Distributed Concurrency Control</a></li>
+          </ol>
+        </nav>
+      </div>
+
+      <!-- ===== NOTES CONTENT ===== -->
+      <div class="col-lg-9 col-xl-9 order-lg-2 order-1">
+
+        <!-- ============ TOPIC 8.1 ============ -->
+        <article class="note-card topic-section" id="topic-8-1">
+          <h3><span class="topic-number">8.1</span> Distributed Database Systems — Concepts</h3>
+
+          <h4><i class="fas fa-book" aria-hidden="true"></i>Definition</h4>
+          <p>A <strong>Distributed Database System (DDBS)</strong> is a database whose data is stored across multiple computers (called <em>sites</em> or <em>nodes</em>) connected by a network, yet appears to users as a single, unified database. Users write normal SQL queries; the system handles the distribution, coordination, and replication behind the scenes.</p>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>Types of Distributed Databases</h4>
+
+          <p><strong>1. Homogeneous DDBMS</strong></p>
+          <ul>
+            <li>All sites run the <em>same</em> DBMS (e.g., all MySQL 8.0).</li>
+            <li>Easier to build and administer; consistent behaviour everywhere.</li>
+            <li>Examples: MySQL Cluster, PostgreSQL with Citus, CockroachDB.</li>
+          </ul>
+
+          <p><strong>2. Heterogeneous DDBMS</strong></p>
+          <ul>
+            <li>Different DBMSs at different sites (e.g., Oracle + MySQL + PostgreSQL).</li>
+            <li>Requires a <em>federated</em> or <em>mediator</em> layer for translation.</li>
+            <li>Examples: Oracle GoldenGate, AWS DMS, Presto/Trino (query federation).</li>
+          </ul>
+
+          <p><strong>3. Federated Database</strong></p>
+          <ul>
+            <li>Independent databases that cooperate to answer queries.</li>
+            <li>Each site keeps its autonomy; a middleware layer provides a unified view.</li>
+          </ul>
+
+          <p><strong>4. Replicated vs Partitioned</strong></p>
+          <ul>
+            <li><strong>Replicated</strong> — full copies of the data at each site (high availability, read scalability).</li>
+            <li><strong>Partitioned / Sharded</strong> — different subsets of data at each site (write scalability).</li>
+            <li><strong>Hybrid</strong> — partitioned + some replicas (common in production).</li>
+          </ul>
+
+          <h4><i class="fas fa-star" aria-hidden="true"></i>Advantages</h4>
+          <ul>
+            <li><strong>Scalability</strong> — add more nodes as data grows (horizontal scaling).</li>
+            <li><strong>High availability</strong> — if one node fails, others keep serving.</li>
+            <li><strong>Low latency</strong> — data stored near its users (geo-distribution).</li>
+            <li><strong>Autonomy</strong> — each department/region can own its data.</li>
+          </ul>
+
+          <h4><i class="fas fa-diagram-project" aria-hidden="true"></i>Diagram — Centralized vs Distributed vs Distributed Replicated</h4>
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Centralized, distributed partitioned, and distributed replicated architectures">
+              <!-- Centralized -->
+              <text x="120" y="25" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1e2b4f">CENTRALIZED</text>
+              <rect x="30" y="50" width="180" height="60" rx="6" fill="#eef3fc" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="120" y="75" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1e2b4f">App servers</text>
+              <text x="120" y="92" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">all talk to one DB</text>
+
+              <line x1="120" y1="110" x2="120" y2="140" stroke="#0d6efd" stroke-width="2"/>
+
+              <rect x="50" y="140" width="140" height="60" rx="8" fill="#198754" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="120" y="165" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#fff">Single DB</text>
+              <text x="120" y="183" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">all data here</text>
+
+              <text x="120" y="235" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-style="italic" fill="#7a8bab">Single point of failure</text>
+
+              <!-- Distributed partitioned -->
+              <text x="350" y="25" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1e2b4f">DISTRIBUTED (sharded)</text>
+              <rect x="260" y="50" width="180" height="60" rx="6" fill="#eef3fc" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="350" y="75" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1e2b4f">App + Router</text>
+              <text x="350" y="92" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">chooses where to route</text>
+
+              <line x1="310" y1="110" x2="290" y2="140" stroke="#0d6efd" stroke-width="2"/>
+              <line x1="390" y1="110" x2="410" y2="140" stroke="#0d6efd" stroke-width="2"/>
+
+              <rect x="240" y="140" width="100" height="60" rx="6" fill="#ffc107" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="290" y="165" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1e2b4f">Shard A</text>
+              <text x="290" y="183" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">customers 1-500K</text>
+
+              <rect x="360" y="140" width="100" height="60" rx="6" fill="#ffc107" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="410" y="165" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1e2b4f">Shard B</text>
+              <text x="410" y="183" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">customers 500K+</text>
+
+              <text x="350" y="235" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-style="italic" fill="#7a8bab">Each row lives on exactly one shard</text>
+
+              <!-- Distributed replicated -->
+              <text x="580" y="25" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1e2b4f">DISTRIBUTED (replicated)</text>
+              <rect x="490" y="50" width="180" height="60" rx="6" fill="#eef3fc" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="580" y="75" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1e2b4f">App</text>
+              <text x="580" y="92" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">can read from any replica</text>
+
+              <line x1="530" y1="110" x2="510" y2="140" stroke="#0d6efd" stroke-width="2"/>
+              <line x1="580" y1="110" x2="580" y2="140" stroke="#0d6efd" stroke-width="2"/>
+              <line x1="630" y1="110" x2="650" y2="140" stroke="#0d6efd" stroke-width="2"/>
+
+              <rect x="470" y="140" width="80" height="60" rx="6" fill="#0d6efd" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="510" y="170" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">Replica 1</text>
+
+              <rect x="555" y="140" width="80" height="60" rx="6" fill="#0d6efd" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="595" y="170" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">Replica 2</text>
+
+              <rect x="640" y="140" width="60" height="60" rx="6" fill="#0d6efd" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="670" y="170" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">R3</text>
+
+              <text x="580" y="235" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-style="italic" fill="#7a8bab">Every replica holds the full data</text>
+
+              <!-- Bottom summary -->
+              <rect x="30" y="265" width="640" height="45" rx="8" fill="#eef3fc" stroke="#1e2b4f" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="350" y="290" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" fill="#4a5a78">Distributed systems combine sharding (for scale) + replication (for availability) + routing (for transparency)</text>
+            </svg>
+            <div class="diagram-caption">Figure 8.1 — Centralized vs distributed (partitioned) vs distributed (replicated)</div>
+          </div>
+
+          <h4><i class="fas fa-code" aria-hidden="true"></i>Syntax — Setting up a distributed database (conceptual)</h4>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-database" aria-hidden="true"></i> SQL — CockroachDB (distributed SQL)</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy SQL code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code>-- CockroachDB is a distributed SQL database — the same
+-- SQL works, but data is automatically distributed across nodes.
+
+-- Create a database (replicated across the cluster)
+CREATE DATABASE company;
+
+USE company;
+
+-- Create a table — CockroachDB replicates it across nodes automatically
+CREATE TABLE employees (
+    id    INT PRIMARY KEY DEFAULT unique_rowid(),
+    name  STRING NOT NULL,
+    email STRING UNIQUE,
+    dept  STRING
+);
+
+-- Insert — the system routes the row to whichever node owns the range
+INSERT INTO employees (name, email, dept)
+VALUES ('Ali',  'ali@x.com',  'Engineering'),
+       ('Sara', 'sara@x.com', 'Sales');
+
+-- Query — you write normal SQL; the distributed engine does the rest
+SELECT * FROM employees WHERE dept = 'Engineering';
+
+-- See cluster topology
+SHOW RANGES FROM TABLE employees;
+-- → shows which node holds each range of primary keys
+
+-- See node list
+SELECT node_id, address, locality FROM crdb_internal.gossip_nodes;</code></pre>
+          </div>
+
+          <div class="example-box">
+            <strong><i class="fas fa-lightbulb" aria-hidden="true"></i>Simple Example</strong>
+            <p class="mb-1"><strong>Centralized:</strong> a small shop's data lives on one server.</p>
+            <p class="mb-1"><strong>Distributed (sharded):</strong> a global e-commerce app stores EU customers on EU servers, US customers on US servers — each row on exactly one shard.</p>
+            <p class="mb-0"><strong>Distributed (replicated):</strong> a social media app keeps 3 copies of every post so that if one region's data center goes down, users in that region still see their feed via another region.</p>
+          </div>
+
+          <div class="real-life-box">
+            <strong><i class="fas fa-briefcase" aria-hidden="true"></i>Real-Life Use Case</strong>
+            <p class="mb-0"><strong>Google Spanner</strong> is a globally distributed database that stores Google's data across continents. <strong>Netflix</strong> replicates its user data across AWS regions so that a region outage doesn't affect users elsewhere. <strong>Uber</strong> shards trips by city — trips in Lahore are stored on Lahore shards, New York trips on NY shards.</p>
+          </div>
+        </article>
+
+        <!-- ============ TOPIC 8.2 ============ -->
+        <article class="note-card topic-section" id="topic-8-2">
+          <h3><span class="topic-number">8.2</span> Distributed DBMS Architecture</h3>
+
+          <h4><i class="fas fa-book" aria-hidden="true"></i>Definition</h4>
+          <p>The <strong>architecture of a DDBMS</strong> describes how its components are organized — where the users are, where the data is, and how the pieces communicate. There are several standard architectures depending on how much autonomy each site has.</p>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>Architecture Types (Özsu &amp; Valduriez classification)</h4>
+
+          <p><strong>1. Client-Server Architecture</strong></p>
+          <ul>
+            <li>Clients send queries; servers hold data and process requests.</li>
+            <li>Simplest model — one or a few servers, many clients.</li>
+            <li>Common in traditional enterprise setups.</li>
+          </ul>
+
+          <p><strong>2. Peer-to-Peer (P2P) Architecture</strong></p>
+          <ul>
+            <li>All nodes are equal — each can be both client and server.</li>
+            <li>No central coordinator; data may be replicated across peers.</li>
+            <li>Used in Cassandra, CockroachDB, TiDB, and blockchain systems.</li>
+          </ul>
+
+          <p><strong>3. Multi-Tier (Middleware) Architecture</strong></p>
+          <ul>
+            <li>Client → application / middleware → distributed DBs.</li>
+            <li>Middleware handles routing, translation, and coordination.</li>
+            <li>Common in federated systems (e.g., Presto queries multiple backends).</li>
+          </ul>
+
+          <p><strong>4. Fully Distributed / Shared-Nothing</strong></p>
+          <ul>
+            <li>Every node has its own CPU, memory, and disk.</li>
+            <li>Nodes communicate only via the network — no shared resource.</li>
+            <li>Best scalability (Google Bigtable, Cassandra, CockroachDB).</li>
+          </ul>
+
+          <p><strong>5. Shared-Disk Architecture</strong></p>
+          <ul>
+            <li>Nodes share a common disk array but have their own CPU and memory.</li>
+            <li>Used in Oracle RAC, Microsoft Clusters.</li>
+            <li>Less scalable than shared-nothing, easier failover.</li>
+          </ul>
+
+          <h4><i class="fas fa-star" aria-hidden="true"></i>Components of a DDBMS</h4>
+          <ul>
+            <li><strong>User Interface</strong> — query API / SQL parser.</li>
+            <li><strong>Query Processor</strong> — parses, plans, decomposes into site-specific queries.</li>
+            <li><strong>Distributed Scheduler</strong> — distributes subqueries to sites.</li>
+            <li><strong>Transaction Manager</strong> — coordinates 2PC and recovery.</li>
+            <li><strong>Metadata Manager</strong> — tracks data location, schemas, replication.</li>
+            <li><strong>Replication Manager</strong> — keeps replicas in sync.</li>
+            <li><strong>Communication Manager</strong> — handles inter-node network traffic.</li>
+          </ul>
+
+          <h4><i class="fas fa-diagram-project" aria-hidden="true"></i>Diagram — Client-Server vs P2P vs Shared-Nothing</h4>
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Client-server, peer-to-peer, and shared-nothing architectures">
+              <!-- Client-Server -->
+              <text x="115" y="25" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1e2b4f">CLIENT-SERVER</text>
+              <rect x="40" y="45" width="60" height="40" rx="4" fill="#eef3fc" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="70" y="70" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#1e2b4f">Client 1</text>
+              <rect x="110" y="45" width="60" height="40" rx="4" fill="#eef3fc" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="140" y="70" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#1e2b4f">Client 2</text>
+              <rect x="60" y="100" width="120" height="60" rx="6" fill="#198754" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="120" y="125" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#fff">Server</text>
+              <text x="120" y="143" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">holds data</text>
+              <line x1="70" y1="85" x2="100" y2="100" stroke="#0d6efd" stroke-width="1.5"/>
+              <line x1="140" y1="85" x2="140" y2="100" stroke="#0d6efd" stroke-width="1.5"/>
+
+              <!-- P2P -->
+              <text x="350" y="25" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1e2b4f">PEER-TO-PEER</text>
+              <circle cx="310" cy="80" r="30" fill="#ffc107" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="310" y="85" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">Node</text>
+
+              <circle cx="390" cy="80" r="30" fill="#ffc107" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="390" y="85" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">Node</text>
+
+              <circle cx="310" cy="150" r="30" fill="#ffc107" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="310" y="155" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">Node</text>
+
+              <circle cx="390" cy="150" r="30" fill="#ffc107" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="390" y="155" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">Node</text>
+
+              <line x1="340" y1="80" x2="360" y2="80" stroke="#0d6efd" stroke-width="1.5"/>
+              <line x1="310" y1="110" x2="310" y2="120" stroke="#0d6efd" stroke-width="1.5"/>
+              <line x1="390" y1="110" x2="390" y2="120" stroke="#0d6efd" stroke-width="1.5"/>
+              <line x1="340" y1="150" x2="360" y2="150" stroke="#0d6efd" stroke-width="1.5"/>
+              <line x1="335" y1="100" x2="365" y2="130" stroke="#0d6efd" stroke-width="1.5"/>
+              <line x1="365" y1="100" x2="335" y2="130" stroke="#0d6efd" stroke-width="1.5"/>
+
+              <!-- Shared-nothing -->
+              <text x="575" y="25" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1e2b4f">SHARED-NOTHING</text>
+              <rect x="480" y="45" width="80" height="55" rx="4" fill="#0d6efd" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="520" y="68" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" font-weight="700" fill="#fff">Node 1</text>
+              <text x="520" y="85" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" fill="#e6edf9">CPU+Mem+Disk</text>
+
+              <rect x="580" y="45" width="80" height="55" rx="4" fill="#0d6efd" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="620" y="68" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" font-weight="700" fill="#fff">Node 2</text>
+              <text x="620" y="85" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" fill="#e6edf9">CPU+Mem+Disk</text>
+
+              <rect x="480" y="120" width="80" height="55" rx="4" fill="#0d6efd" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="520" y="143" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" font-weight="700" fill="#fff">Node 3</text>
+              <text x="520" y="160" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" fill="#e6edf9">CPU+Mem+Disk</text>
+
+              <rect x="580" y="120" width="80" height="55" rx="4" fill="#0d6efd" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="620" y="143" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" font-weight="700" fill="#fff">Node 4</text>
+              <text x="620" y="160" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" fill="#e6edf9">CPU+Mem+Disk</text>
+
+              <line x1="520" y1="100" x2="520" y2="120" stroke="#0d6efd" stroke-width="1.5"/>
+              <line x1="620" y1="100" x2="620" y2="120" stroke="#0d6efd" stroke-width="1.5"/>
+              <line x1="560" y1="72" x2="580" y2="72" stroke="#0d6efd" stroke-width="1.5"/>
+              <line x1="560" y1="147" x2="580" y2="147" stroke="#0d6efd" stroke-width="1.5"/>
+
+              <!-- Bottom: comparison -->
+              <rect x="30" y="210" width="640" height="100" rx="10" fill="#eef3fc" stroke="#1e2b4f" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="350" y="235" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1e2b4f">COMPARISON</text>
+              <text x="60" y="260" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78"><tspan font-weight="700">Client-Server:</tspan> simple · limited scale · single point of failure</text>
+              <text x="60" y="280" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78"><tspan font-weight="700">Peer-to-Peer:</tspan> no coordinator · high availability · complex consistency</text>
+              <text x="60" y="300" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78"><tspan font-weight="700">Shared-Nothing:</tspan> best horizontal scale · used by modern distributed DBs</text>
+            </svg>
+            <div class="diagram-caption">Figure 8.2 — Client-server, peer-to-peer, and shared-nothing architectures</div>
+          </div>
+
+          <h4><i class="fas fa-code" aria-hidden="true"></i>Syntax — Cluster setup on a distributed DBMS</h4>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-code" aria-hidden="true"></i> Bash — CockroachDB cluster setup</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy commands"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code># Start 3 nodes on one machine (for testing) — each with its own data dir
+
+# Node 1 — listens on 26257 (SQL) and 8080 (admin UI)
+cockroach start \
+  --insecure \
+  --store=node1 \
+  --listen-addr=localhost:26257 \
+  --http-addr=localhost:8080 \
+  --join=localhost:26257,localhost:26258,localhost:26259 \
+  --background
+
+# Node 2
+cockroach start \
+  --insecure \
+  --store=node2 \
+  --listen-addr=localhost:26258 \
+  --http-addr=localhost:8081 \
+  --join=localhost:26257,localhost:26258,localhost:26259 \
+  --background
+
+# Node 3
+cockroach start \
+  --insecure \
+  --store=node3 \
+  --listen-addr=localhost:26259 \
+  --http-addr=localhost:8082 \
+  --join=localhost:26257,localhost:26258,localhost:26259 \
+  --background
+
+# Initialize the cluster (one-time)
+cockroach init --insecure --host=localhost:26257
+
+# Open SQL shell — talk to any node; the cluster cooperates
+cockroach sql --insecure --host=localhost:26257
+
+# Inside the SQL shell
+CREATE DATABASE company;
+USE company;
+CREATE TABLE users (id INT PRIMARY KEY DEFAULT unique_rowid(), name STRING);
+INSERT INTO users (name) VALUES ('Ali');
+
+# View cluster status
+cockroach node status --insecure --host=localhost:26257
+
+# See which node holds which range
+cockroach node ranges --insecure --host=localhost:26257</code></pre>
+          </div>
+
+          <div class="example-box">
+            <strong><i class="fas fa-lightbulb" aria-hidden="true"></i>Simple Example</strong>
+            <p class="mb-0">If you connect to <strong>Node 1</strong> and query <code class="inline">users</code>, but the row is physically on <strong>Node 3</strong>, Node 1 fetches it from Node 3 — you don't need to know which node holds what. That's the "transparency" that defines a distributed DBMS.</p>
+          </div>
+
+          <div class="real-life-box">
+            <strong><i class="fas fa-briefcase" aria-hidden="true"></i>Real-Life Use Case</strong>
+            <p class="mb-0"><strong>Cassandra</strong> uses a peer-to-peer, shared-nothing architecture across hundreds of nodes in multiple data centers. Each node is equal — there's no master. This is how Instagram and Apple handle millions of writes per second without a single point of failure.</p>
+          </div>
+
+          <div class="info-box">
+            <strong><i class="fas fa-info-circle" aria-hidden="true"></i>Shared-Nothing is the Modern Default</strong>
+            <p class="mb-0">Most modern distributed databases (CockroachDB, TiDB, YugabyteDB, Cassandra, ScyllaDB) use the shared-nothing model — every node is independent, and the network is the only shared resource. This scales cheapest and fails most gracefully.</p>
+          </div>
+        </article>
+
+        <!-- ============ TOPIC 8.3 ============ -->
+        <article class="note-card topic-section" id="topic-8-3">
+          <h3><span class="topic-number">8.3</span> Data Fragmentation, Replication, and Allocation</h3>
+
+          <h4><i class="fas fa-book" aria-hidden="true"></i>Definition</h4>
+          <p>Three techniques determine <em>how</em> data is distributed across sites:</p>
+          <ul>
+            <li><strong>Fragmentation</strong> — split the data into pieces (fragments), each living somewhere.</li>
+            <li><strong>Replication</strong> — keep full or partial copies of fragments at multiple sites.</li>
+            <li><strong>Allocation</strong> — decide which site(s) should host each fragment.</li>
+          </ul>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>Types of Fragmentation</h4>
+
+          <p><strong>1. Horizontal Fragmentation</strong> — split <em>rows</em> (a subset of tuples)</p>
+          <ul>
+            <li>Example: <code class="inline">Customers</code> split into <code class="inline">Customers_Asia</code>, <code class="inline">Customers_Europe</code>, <code class="inline">Customers_Americas</code> by region.</li>
+            <li>Equivalent to SQL <code class="inline">SELECT * FROM Customers WHERE region = 'Asia'</code>.</li>
+            <li>Each fragment has the same schema, different rows.</li>
+          </ul>
+
+          <p><strong>2. Vertical Fragmentation</strong> — split <em>columns</em> (a subset of attributes)</p>
+          <ul>
+            <li>Example: <code class="inline">Employees</code> split into <code class="inline">Emp_Basic(EmpID, Name, DeptID)</code> and <code class="inline">Emp_Payroll(EmpID, Salary, BankAccount)</code>.</li>
+            <li>Equivalent to SQL <code class="inline">SELECT EmpID, Name, DeptID FROM Employees</code>.</li>
+            <li>Each fragment has the same rows, different columns — linked by the primary key.</li>
+          </ul>
+
+          <p><strong>3. Mixed / Hybrid Fragmentation</strong> — horizontal then vertical (or vice versa)</p>
+          <ul>
+            <li>Example: first split by region (horizontal), then split off sensitive columns (vertical).</li>
+          </ul>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>Types of Replication</h4>
+          <ul>
+            <li><strong>Full Replication</strong> — complete copy of the database at every site. Highest availability, highest cost.</li>
+            <li><strong>Partial Replication</strong> — some fragments replicated, others not. Balances cost and availability.</li>
+            <li><strong>No Replication</strong> — each fragment stored at exactly one site. Cheapest, but failure of that site loses the data until recovery.</li>
+            <li><strong>Synchronous Replication</strong> — write waits for all replicas to confirm (strong consistency, higher latency).</li>
+            <li><strong>Asynchronous Replication</strong> — write returns before replicas catch up (lower latency, risk of stale reads).</li>
+          </ul>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>Allocation Strategies</h4>
+          <ul>
+            <li><strong>Centralized</strong> — all data at one site (simple, bad for scale).</li>
+            <li><strong>Partitioned</strong> — each fragment at exactly one site (no redundancy).</li>
+            <li><strong>Replicated</strong> — each fragment at all sites (full redundancy).</li>
+            <li><strong>Selective</strong> — fragments allocated based on access patterns (best for production).</li>
+          </ul>
+
+          <h4><i class="fas fa-diagram-project" aria-hidden="true"></i>Diagram — Horizontal vs Vertical Fragmentation</h4>
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal and vertical fragmentation compared">
+              <!-- Original table -->
+              <text x="175" y="25" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#1e2b4f">ORIGINAL TABLE</text>
+
+              <rect x="40" y="45" width="270" height="35" rx="4" fill="#1e2b4f"/>
+              <text x="90" y="68" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">ID</text>
+              <text x="150" y="68" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">Name</text>
+              <text x="210" y="68" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">Region</text>
+              <text x="270" y="68" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">Salary</text>
+
+              <rect x="40" y="80" width="270" height="30" fill="#eef3fc" stroke="#bac8e0" stroke-width="1"/>
+              <text x="90" y="100" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">1</text>
+              <text x="150" y="100" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">Ali</text>
+              <text x="210" y="100" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">Asia</text>
+              <text x="270" y="100" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">50K</text>
+
+              <rect x="40" y="110" width="270" height="30" fill="#fff" stroke="#bac8e0" stroke-width="1"/>
+              <text x="90" y="130" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">2</text>
+              <text x="150" y="130" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">Sara</text>
+              <text x="210" y="130" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">Europe</text>
+              <text x="270" y="130" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">60K</text>
+
+              <rect x="40" y="140" width="270" height="30" fill="#eef3fc" stroke="#bac8e0" stroke-width="1"/>
+              <text x="90" y="160" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">3</text>
+              <text x="150" y="160" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">Bob</text>
+              <text x="210" y="160" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">Asia</text>
+              <text x="270" y="160" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">55K</text>
+
+              <!-- Arrow to horizontal -->
+              <line x1="175" y1="180" x2="175" y2="200" stroke="#0d6efd" stroke-width="2"/>
+              <text x="175" y="195" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#0d6efd">split rows</text>
+
+              <!-- Horizontal fragments -->
+              <text x="175" y="220" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#198754">HORIZONTAL (by region)</text>
+
+              <rect x="40" y="235" width="130" height="55" rx="6" fill="#198754" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="105" y="253" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">Asia fragment</text>
+              <text x="105" y="270" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">Ali · Bob</text>
+              <text x="105" y="283" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">same columns</text>
+
+              <rect x="180" y="235" width="130" height="55" rx="6" fill="#198754" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="245" y="253" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">Europe fragment</text>
+              <text x="245" y="270" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">Sara</text>
+              <text x="245" y="283" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">same columns</text>
+
+              <!-- Divider -->
+              <line x1="350" y1="20" x2="350" y2="290" stroke="#bac8e0" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+              <!-- Vertical -->
+              <text x="525" y="25" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#1e2b4f">VERTICAL (by column)</text>
+
+              <rect x="380" y="45" width="140" height="125" rx="6" fill="#ffc107" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="450" y="68" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1e2b4f">Employee_Basic</text>
+              <line x1="380" y1="78" x2="520" y2="78" stroke="#7a8bab" stroke-width="1"/>
+              <text x="450" y="98" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">ID | Name | Region</text>
+              <text x="450" y="118" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">1 | Ali | Asia</text>
+              <text x="450" y="136" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">2 | Sara | Europe</text>
+              <text x="450" y="154" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">3 | Bob | Asia</text>
+
+              <rect x="535" y="45" width="140" height="125" rx="6" fill="#198754" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="605" y="68" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#fff">Employee_Payroll</text>
+              <line x1="535" y1="78" x2="675" y2="78" stroke="#b9cdf5" stroke-width="1"/>
+              <text x="605" y="98" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">ID | Salary</text>
+              <text x="605" y="118" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">1 | 50K</text>
+              <text x="605" y="136" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">2 | 60K</text>
+              <text x="605" y="154" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">3 | 55K</text>
+
+              <text x="525" y="195" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-style="italic" fill="#7a8bab">Same rows, different columns</text>
+              <text x="525" y="215" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-style="italic" fill="#7a8bab">Joined by ID to reconstruct</text>
+
+              <text x="350" y="275" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-style="italic" fill="#7a8bab">Fragments can be combined (mixed fragmentation) — split by region, then split off payroll columns</text>
+            </svg>
+            <div class="diagram-caption">Figure 8.3 — Horizontal fragmentation splits rows; vertical fragmentation splits columns</div>
+          </div>
+
+          <h4><i class="fas fa-code" aria-hidden="true"></i>Syntax — Fragmentation &amp; replication in action</h4>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-database" aria-hidden="true"></i> SQL — Horizontal fragmentation (sharding)</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy SQL code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code>-- CockroachDB / PostgreSQL with Citus: automatic hash-based sharding
+-- (you define sharding at the table level)
+
+-- PostgreSQL + Citus: distribute by customer_id
+CREATE TABLE orders (
+    order_id    INT,
+    customer_id INT,
+    order_date  DATE,
+    total       DECIMAL(10,2)
+);
+
+-- Citus: shard the table by customer_id across worker nodes
+SELECT create_distributed_table('orders', 'customer_id');
+
+-- → rows with the same customer_id always land on the same shard
+-- → queries by customer_id are routed to one shard (fast)
+-- → queries without customer_id fan out to all shards (slower)
+
+-- Alternatively, manual horizontal fragments (traditional approach):
+CREATE TABLE orders_asia    (LIKE orders INCLUDING ALL);
+CREATE TABLE orders_europe  (LIKE orders INCLUDING ALL);
+CREATE TABLE orders_americas(LIKE orders INCLUDING ALL);
+
+-- Queries still look uniform thanks to the distributed planner</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-database" aria-hidden="true"></i> SQL — Vertical fragmentation</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy SQL code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code>-- Split Employees into two fragments (linked by EmpID)
+CREATE TABLE Employees_Basic (
+    EmpID  INT PRIMARY KEY,
+    Name   VARCHAR(100) NOT NULL,
+    Email  VARCHAR(150) UNIQUE,
+    DeptID INT
+);
+
+CREATE TABLE Employees_Payroll (
+    EmpID       INT PRIMARY KEY,
+    Salary      DECIMAL(10,2),
+    BankAccount VARCHAR(30),
+    FOREIGN KEY (EmpID) REFERENCES Employees_Basic(EmpID)
+);
+
+-- Employees with access to Basic only — never sees salary
+GRANT SELECT ON Employees_Basic TO 'hr_user'@'localhost';
+
+-- Payroll staff — sees only payroll
+GRANT SELECT ON Employees_Payroll TO 'payroll_user'@'localhost';
+
+-- A privileged user can reconstruct the full view via a join
+CREATE VIEW Employees_Full AS
+SELECT b.EmpID, b.Name, b.Email, b.DeptID, p.Salary, p.BankAccount
+FROM Employees_Basic b
+JOIN Employees_Payroll p ON b.EmpID = p.EmpID;</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-database" aria-hidden="true"></i> SQL — Replication setup</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy SQL code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code>-- CockroachDB: replicate every table across 3 nodes by default
+ALTER DATABASE company CONFIGURE ZONE USING num_replicas = 3;
+
+-- Pin a specific table to a specific region (geo-partitioning)
+ALTER TABLE employees CONFIGURE ZONE USING
+    num_replicas = 3,
+    constraints = '[+region=eu-west-1]';
+
+-- PostgreSQL: streaming replication (on the replica server, in recovery.conf or postgresql.conf)
+-- primary_conninfo = 'host=primary.db port=5432 user=replicator password=secret'
+-- → replica continuously applies WAL from primary
+
+-- MySQL: primary → replica
+-- On primary (my.cnf):
+--   log_bin = mysql-bin
+--   server_id = 1
+-- On replica (my.cnf):
+--   server_id = 2
+-- On replica (SQL):
+CHANGE MASTER TO
+    MASTER_HOST='primary.db',
+    MASTER_USER='repl',
+    MASTER_PASSWORD='secret',
+    MASTER_LOG_FILE='mysql-bin.000001',
+    MASTER_LOG_POS=154;
+START SLAVE;
+
+-- Check replication status
+SHOW SLAVE STATUS\G   -- look for Seconds_Behind_Master</code></pre>
+          </div>
+
+          <div class="example-box">
+            <strong><i class="fas fa-lightbulb" aria-hidden="true"></i>Simple Example</strong>
+            <p class="mb-1"><strong>Horizontal:</strong> a global app stores EU users in Frankfurt, US users in Virginia. Every user row exists in exactly one place.</p>
+            <p class="mb-1"><strong>Vertical:</strong> the payroll table has salary, but HR only sees name and email — salary is in a separate fragment with restricted access.</p>
+            <p class="mb-0"><strong>Replication:</strong> each of those fragments is additionally copied to 2 backup nodes for safety.</p>
+          </div>
+
+          <div class="real-life-box">
+            <strong><i class="fas fa-briefcase" aria-hidden="true"></i>Real-Life Use Case</strong>
+            <p class="mb-0"><strong>Facebook</strong> shards user data by user ID (horizontal). <strong>Financial systems</strong> separate sensitive columns (SSN, salary) into a restricted vertical fragment. <strong>Netflix</strong> replicates everything to at least 3 regions. All three techniques are usually combined — shard for scale, fragment for access control, replicate for availability.</p>
+          </div>
+        </article>
+
+        <!-- ============ TOPIC 8.4 ============ -->
+        <article class="note-card topic-section" id="topic-8-4">
+          <h3><span class="topic-number">8.4</span> Distributed Query Processing</h3>
+
+          <h4><i class="fas fa-book" aria-hidden="true"></i>Definition</h4>
+          <p><strong>Distributed query processing</strong> is how a single SQL query, submitted to any node, is broken down into sub-queries that run on multiple nodes, then combined into a final result. The system hides the complexity — you write normal SQL.</p>
+
+          <h4><i class="fas fa-star" aria-hidden="true"></i>The Steps</h4>
+          <ol>
+            <li><strong>Parse and validate</strong> the incoming SQL.</li>
+            <li><strong>Decompose</strong> into relational algebra operations (select, project, join, aggregate).</li>
+            <li><strong>Localize</strong> — replace logical tables with their physical fragments (which rows are where).</li>
+            <li><strong>Optimize</strong> — choose which sites to execute which operations, and in what order.
+              <ul>
+                <li>Push filters as close to the data as possible (reduce network traffic).</li>
+                <li>Choose the cheapest join order.</li>
+                <li>Decide where to compute joins: at one site, or in parallel across sites.</li>
+              </ul>
+            </li>
+            <li><strong>Generate plan</strong> — a tree of operations with site assignments.</li>
+            <li><strong>Execute</strong> — sub-queries run in parallel; results are merged at a coordinator node.</li>
+          </ol>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>Cost Factors Unique to Distributed Systems</h4>
+          <ul>
+            <li><strong>Network transfer cost</strong> — often the dominant cost. Reduce by pushing filters.</li>
+            <li><strong>Local I/O cost</strong> — same as centralized (disk reads).</li>
+            <li><strong>CPU cost</strong> — same as centralized (computation).</li>
+            <li><strong>Startup cost</strong> — additional coordination overhead.</li>
+            <li><strong>Data freshness</strong> — replicas may be slightly behind; reads may hit a stale replica.</li>
+          </ul>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>Join Strategies in Distributed DBs</h4>
+          <ul>
+            <li><strong>Broadcast Join</strong> — small table broadcast to all sites, joined locally. Good when one table is tiny.</li>
+            <li><strong>Shuffle / Repartition Join</strong> — both tables hash-partitioned by the join key, then joined partition-wise. Used by Spark, Cassandra, CockroachDB.</li>
+            <li><strong>Map-Side / Semi Join</strong> — small table filtered and broadcast to large table's sites to avoid sending all rows.</li>
+            <li><strong>Co-located Join</strong> — if both tables are sharded by the same key, no data movement is needed. Fastest possible.</li>
+          </ul>
+
+          <h4><i class="fas fa-diagram-project" aria-hidden="true"></i>Diagram — Distributed Query Execution</h4>
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Distributed query processing flow from client to multiple nodes">
+              <!-- Client -->
+              <rect x="260" y="20" width="180" height="40" rx="6" fill="#1e2b4f" stroke="#ffc107" stroke-width="2"/>
+              <text x="350" y="46" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#fff">Client: SELECT … JOIN …</text>
+
+              <!-- Coordinator -->
+              <line x1="350" y1="60" x2="350" y2="80" stroke="#0d6efd" stroke-width="2"/>
+              <rect x="240" y="80" width="220" height="55" rx="8" fill="#ffc107" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="350" y="103" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1e2b4f">COORDINATOR / PLANNER</text>
+              <text x="350" y="122" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">decompose · localize · optimize · assign</text>
+
+              <!-- Three sites -->
+              <line x1="290" y1="135" x2="140" y2="175" stroke="#0d6efd" stroke-width="2"/>
+              <line x1="350" y1="135" x2="350" y2="175" stroke="#0d6efd" stroke-width="2"/>
+              <line x1="410" y1="135" x2="560" y2="175" stroke="#0d6efd" stroke-width="2"/>
+
+              <rect x="40" y="175" width="200" height="90" rx="8" fill="#198754" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="140" y="198" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#fff">Site 1 (Asia)</text>
+              <text x="140" y="218" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">Filter Asia rows → local result</text>
+              <text x="140" y="235" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">Rows: 500</text>
+
+              <rect x="250" y="175" width="200" height="90" rx="8" fill="#198754" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="350" y="198" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#fff">Site 2 (Europe)</text>
+              <text x="350" y="218" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">Filter Europe rows → local result</text>
+              <text x="350" y="235" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">Rows: 300</text>
+
+              <rect x="460" y="175" width="200" height="90" rx="8" fill="#198754" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="560" y="198" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#fff">Site 3 (Americas)</text>
+              <text x="560" y="218" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">Filter Americas rows → local result</text>
+              <text x="560" y="235" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">Rows: 200</text>
+
+              <!-- Result back -->
+              <line x1="140" y1="265" x2="280" y2="305" stroke="#ffc107" stroke-width="2"/>
+              <line x1="350" y1="265" x2="350" y2="305" stroke="#ffc107" stroke-width="2"/>
+              <line x1="560" y1="265" x2="420" y2="305" stroke="#ffc107" stroke-width="2"/>
+
+              <rect x="240" y="305" width="220" height="30" rx="6" fill="#1e2b4f" stroke="#ffc107" stroke-width="2"/>
+              <text x="350" y="326" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#fff">Merged result → back to client</text>
+            </svg>
+            <div class="diagram-caption">Figure 8.4 — Client query decomposed, executed in parallel on multiple sites, merged by coordinator</div>
+          </div>
+
+          <h4><i class="fas fa-code" aria-hidden="true"></i>Syntax — Distributed query examples</h4>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-database" aria-hidden="true"></i> SQL — Same query, distributed across shards</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy SQL code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code>-- Co-located join (fastest): both tables sharded by customer_id
+-- The join executes locally on each shard; no data movement.
+SELECT c.Name, o.OrderID, o.Total
+FROM Customers c
+JOIN Orders o ON c.CustomerID = o.CustomerID
+WHERE c.CustomerID = 100;
+-- → runs on 1 shard only (both tables' data for customer 100 lives there)
+
+-- Cross-shard join (slower): tables sharded by different keys
+-- e.g., Orders sharded by customer_id, Products sharded by product_id
+SELECT o.OrderID, p.ProductName
+FROM Orders o JOIN Products p ON o.ProductID = p.ProductID;
+-- → one table must be repartitioned or broadcast → extra network cost
+
+-- Aggregation across shards
+SELECT region, COUNT(*) AS user_count, AVG(salary) AS avg_salary
+FROM Employees
+GROUP BY region;
+-- → each shard computes partial counts/sums
+-- → coordinator merges partials (COUNT: sum, AVG: sum/count)
+
+-- CockroachDB query plan (see what happens under the hood)
+EXPLAIN (VERBOSE)
+SELECT c.Name, SUM(o.Total)
+FROM customers c JOIN orders o ON c.id = o.customer_id
+GROUP BY c.Name;
+
+-- Key info in the plan:
+--  · which nodes will participate
+--  · join strategy (lookup join, hash join, merge join)
+--  · whether the tables are co-located
+--  · number of rows shuffled over the network</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-database" aria-hidden="true"></i> SQL — Citus / PostgreSQL distributed query</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy SQL code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code>-- With Citus, EXPLAIN shows shard-level distribution
+
+EXPLAIN (ANALYZE, VERBOSE)
+SELECT * FROM orders WHERE customer_id = 100;
+-- Custom Scan (Citus Adaptive)
+--   Task Count: 1              ← only 1 shard touched
+--   Tasks Shown: All
+--   → very fast: router query
+
+EXPLAIN (ANALYZE, VERBOSE)
+SELECT COUNT(*) FROM orders;
+-- Custom Scan (Citus Adaptive)
+--   Task Count: 32             ← all 32 shards queried in parallel
+--   → each shard returns its count; coordinator sums
+--   → still fast thanks to parallel execution
+
+EXPLAIN (ANALYZE, VERBOSE)
+SELECT c.name, SUM(o.total)
+FROM customers c JOIN orders o ON c.id = o.customer_id
+WHERE c.region = 'Asia'
+GROUP BY c.name;
+-- Task Count: 32 for both tables
+-- → repartition join: both tables' Asia rows gathered, joined
+-- → network transfer cost is the main expense</code></pre>
+          </div>
+
+          <div class="example-box">
+            <strong><i class="fas fa-lightbulb" aria-hidden="true"></i>Simple Example</strong>
+            <p class="mb-1">Query: <code class="inline">SELECT * FROM Orders WHERE CustomerID = 100</code></p>
+            <p class="mb-1"><strong>Without sharding:</strong> scans the whole Orders table (~10M rows) — slow.</p>
+            <p class="mb-1"><strong>With sharding by CustomerID:</strong> the coordinator routes to the <em>one shard</em> that holds customer 100's rows — milliseconds.</p>
+            <p class="mb-0"><strong>But:</strong> <code class="inline">SELECT COUNT(*) FROM Orders</code> must query all shards — parallelized but inherently distributed.</p>
+          </div>
+
+          <div class="real-life-box">
+            <strong><i class="fas fa-briefcase" aria-hidden="true"></i>Real-Life Use Case</strong>
+            <p class="mb-0"><strong>Uber</strong> shards trips by city — "show my recent trips" is a single-shard query (fast). A **global report** ("total trips this month across all cities") fans out to every city shard and merges the results. The same SQL works everywhere; only the execution plan is different. <strong>Presto / Trino</strong> federates queries across many heterogeneous backends (MySQL + S3 + Cassandra) — the user writes one SQL and gets a unified result.</p>
+          </div>
+        </article>
+
+        <!-- ============ TOPIC 8.5 ============ -->
+        <article class="note-card topic-section" id="topic-8-5">
+          <h3><span class="topic-number">8.5</span> Distributed Transaction Management</h3>
+
+          <h4><i class="fas fa-book" aria-hidden="true"></i>Definition</h4>
+          <p>A <strong>distributed transaction</strong> is a single logical transaction that touches data on multiple sites. Ensuring its ACID properties across sites is one of the hardest problems in distributed systems — because nodes can fail, networks can partition, and messages can be lost.</p>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>Two-Phase Commit (2PC) — The Classic Protocol</h4>
+
+          <p><strong>Phase 1 — Prepare (voting):</strong></p>
+          <ol>
+            <li>Coordinator sends <code class="inline">PREPARE</code> to all participant sites.</li>
+            <li>Each participant does its part of the transaction in a "prepared" state (locks held, changes logged but not committed).</li>
+            <li>Each replies <code class="inline">YES</code> (ready to commit) or <code class="inline">NO</code> (must abort).</li>
+          </ol>
+
+          <p><strong>Phase 2 — Commit / Abort:</strong></p>
+          <ul>
+            <li>If <em>all</em> replied YES → coordinator sends <code class="inline">COMMIT</code> to all → each commits and acks.</li>
+            <li>If <em>any</em> replied NO (or didn't respond in time) → coordinator sends <code class="inline">ABORT</code> to all → each rolls back.</li>
+          </ul>
+
+          <h4><i class="fas fa-star" aria-hidden="true"></i>Variants</h4>
+          <ul>
+            <li><strong>Two-Phase Commit (2PC)</strong> — classic, blocking (coordinator crash can block participants).</li>
+            <li><strong>Three-Phase Commit (3PC)</strong> — adds a "pre-commit" phase, non-blocking under most failures, but more messages.</li>
+            <li><strong>Saga Pattern</strong> — break into local transactions with compensations (used in microservices).</li>
+            <li><strong>Percolator / Spanner (TrueTime)</strong> — Google's approach; uses timestamps or atomic clocks for correctness.</li>
+            <li><strong>Raft / Paxos</strong> — consensus algorithms for replicated state (CockroachDB, etcd, TiKV).</li>
+          </ul>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>Failure Cases in 2PC</h4>
+          <ul>
+            <li><strong>Participant fails before prepare</strong> — coordinator aborts; participant is recovered later.</li>
+            <li><strong>Participant fails after voting YES, before commit</strong> — must wait for coordinator's commit/abort on recovery. This is the <em>blocking problem</em>.</li>
+            <li><strong>Coordinator fails after receiving all YES, before sending COMMIT</strong> — participants are stuck waiting. 3PC avoids this.</li>
+            <li><strong>Network partition</strong> — similar to coordinator failure; must resolve on recovery.</li>
+          </ul>
+
+          <h4><i class="fas fa-diagram-project" aria-hidden="true"></i>Diagram — 2PC Protocol Flow</h4>
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two-phase commit protocol flow">
+              <!-- Coordinator column -->
+              <rect x="30" y="20" width="130" height="40" rx="6" fill="#1e2b4f" stroke="#ffc107" stroke-width="2"/>
+              <text x="95" y="45" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#fff">Coordinator</text>
+
+              <!-- Participants -->
+              <rect x="240" y="20" width="120" height="40" rx="6" fill="#ffc107" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="300" y="45" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1e2b4f">Node A</text>
+
+              <rect x="380" y="20" width="120" height="40" rx="6" fill="#ffc107" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="440" y="45" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1e2b4f">Node B</text>
+
+              <rect x="520" y="20" width="120" height="40" rx="6" fill="#ffc107" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="580" y="45" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1e2b4f">Node C</text>
+
+              <!-- Phase 1 label -->
+              <text x="95" y="100" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#0d6efd">PHASE 1 — PREPARE</text>
+
+              <!-- Phase 1 arrows -->
+              <line x1="160" y1="120" x2="240" y2="120" stroke="#0d6efd" stroke-width="2"/>
+              <text x="200" y="115" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#0d6efd">PREPARE</text>
+
+              <line x1="160" y1="140" x2="380" y2="140" stroke="#0d6efd" stroke-width="2"/>
+              <text x="270" y="135" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#0d6efd">PREPARE</text>
+
+              <line x1="160" y1="160" x2="520" y2="160" stroke="#0d6efd" stroke-width="2"/>
+              <text x="340" y="155" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#0d6efd">PREPARE</text>
+
+              <!-- Phase 1 responses -->
+              <line x1="240" y1="185" x2="160" y2="185" stroke="#198754" stroke-width="2"/>
+              <text x="200" y="200" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#198754">YES</text>
+
+              <line x1="380" y1="200" x2="160" y2="200" stroke="#198754" stroke-width="2"/>
+              <text x="270" y="215" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#198754">YES</text>
+
+              <line x1="520" y1="215" x2="160" y2="215" stroke="#198754" stroke-width="2"/>
+              <text x="340" y="230" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#198754">YES</text>
+
+              <!-- Phase 2 label -->
+              <text x="95" y="255" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#198754">PHASE 2 — COMMIT</text>
+
+              <!-- Phase 2 arrows -->
+              <line x1="160" y1="275" x2="240" y2="275" stroke="#198754" stroke-width="2"/>
+              <text x="200" y="270" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#198754">COMMIT</text>
+
+              <line x1="160" y1="290" x2="380" y2="290" stroke="#198754" stroke-width="2"/>
+              <text x="270" y="285" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#198754">COMMIT</text>
+
+              <line x1="160" y1="305" x2="520" y2="305" stroke="#198754" stroke-width="2"/>
+              <text x="340" y="300" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#198754">COMMIT</text>
+
+              <!-- ACKs -->
+              <text x="350" y="330" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-style="italic" fill="#7a8bab">Each node acks; coordinator completes when all acks received (or aborts if any said NO)</text>
+            </svg>
+            <div class="diagram-caption">Figure 8.5 — 2PC: Prepare phase (vote) → Commit phase (if all YES)</div>
+          </div>
+
+          <h4><i class="fas fa-code" aria-hidden="true"></i>Syntax — Distributed transactions in practice</h4>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-database" aria-hidden="true"></i> SQL — Distributed transaction (PostgreSQL FDW)</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy SQL code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code>-- PostgreSQL: Foreign Data Wrapper for cross-database queries
+-- (two Postgres servers visible as one logical database)
+
+CREATE EXTENSION postgres_fdw;
+
+CREATE SERVER remote_db
+    FOREIGN DATA WRAPPER postgres_fdw
+    OPTIONS (host 'remote.db', port '5432', dbname 'company');
+
+CREATE USER MAPPING FOR CURRENT_USER
+    SERVER remote_db
+    OPTIONS (user 'repl', password 'secret');
+
+CREATE FOREIGN TABLE remote_orders (
+    order_id    INT,
+    customer_id INT,
+    total       DECIMAL(10,2)
+) SERVER remote_db OPTIONS (table_name 'orders');
+
+-- A single transaction touching LOCAL and REMOTE tables
+START TRANSACTION;
+INSERT INTO local_audit (event) VALUES ('starting transfer');
+UPDATE local_accounts SET balance = balance - 100 WHERE id = 1;
+UPDATE remote_orders SET total = total - 100 WHERE order_id = 42;
+COMMIT;
+-- PostgreSQL coordinates 2PC automatically between the two servers
+-- (it prepares the remote side, then commits both).</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-code" aria-hidden="true"></i> Conceptual — Saga pattern (microservices)</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code>// Traditional 2PC doesn't work well across microservices.
+// Saga pattern: break a transaction into local steps, each with a compensation.
+
+Order placed → Step 1: Reserve inventory (InventoryService)
+               Step 2: Charge payment   (PaymentService)
+               Step 3: Ship order       (ShippingService)
+
+Success: all 3 steps succeed → order confirmed.
+Failure: any step fails → compensations run in reverse:
+    If Step 2 fails → undo Step 1 (release inventory).
+    If Step 3 fails → undo Step 2 (refund) and Step 1.
+
+// Each step is a local transaction; the saga coordinator
+// (orchestrator / event-based) manages compensation on failure.
+// Used by Uber, Netflix, Amazon for distributed order flows.</code></pre>
+          </div>
+
+          <div class="example-box">
+            <strong><i class="fas fa-lightbulb" aria-hidden="true"></i>Simple Example</strong>
+            <p class="mb-1"><strong>Bank transfer across two banks:</strong> Bank A debits $100, Bank B credits $100. If Bank B's write fails, Bank A must undo its debit. 2PC handles this: Bank A and Bank B both "prepare" (lock the amount), then both commit, or both abort.</p>
+            <p class="mb-0"><strong>Microservices order:</strong> can't hold locks across services for seconds. Instead, use a saga — each step is committed immediately; failures trigger compensations.</p>
+          </div>
+
+          <div class="real-life-box">
+            <strong><i class="fas fa-briefcase" aria-hidden="true"></i>Real-Life Use Case</strong>
+            <p class="mb-0"><strong>Google Spanner</strong> uses a variant of 2PC with TrueTime (atomic clocks) to provide globally consistent transactions across continents — even for transactions spanning multiple rows on different continents. <strong>CockroachDB</strong> uses a Raft-based approach for the same goal. <strong>Uber's microservices</strong> use the saga pattern to coordinate order placement across dozens of services.</p>
+          </div>
+        </article>
+
+        <!-- ============ TOPIC 8.6 ============ -->
+        <article class="note-card topic-section" id="topic-8-6">
+          <h3><span class="topic-number">8.6</span> CAP Theorem and Consistency Models</h3>
+
+          <h4><i class="fas fa-book" aria-hidden="true"></i>Definition</h4>
+          <p>The <strong>CAP Theorem</strong> (Brewer, 2000) states that a distributed data store can only guarantee <strong>two out of three</strong> of:</p>
+          <ul>
+            <li><strong>Consistency (C)</strong> — every read sees the most recent write (linearizability).</li>
+            <li><strong>Availability (A)</strong> — every request gets a (non-error) response.</li>
+            <li><strong>Partition Tolerance (P)</strong> — the system keeps working when the network drops messages between nodes.</li>
+          </ul>
+          <p>Since network partitions <em>always</em> happen in real distributed systems, P is non-negotiable. So the real choice is: <strong>when a partition occurs, do you sacrifice Consistency or Availability?</strong></p>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>CP vs AP Systems</h4>
+
+          <table class="notes-table">
+            <thead>
+              <tr><th>System type</th><th>During a partition…</th><th>Examples</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>CP (Consistency + Partition)</strong></td>
+                <td>Refuses writes/reads that can't reach quorum — may return errors</td>
+                <td>ZooKeeper, etcd, HBase, MongoDB (with majority read/write), Spanner, CockroachDB</td>
+              </tr>
+              <tr>
+                <td><strong>AP (Availability + Partition)</strong></td>
+                <td>Keeps serving, but replicas may temporarily disagree</td>
+                <td>Cassandra, DynamoDB, Riak, CouchDB</td>
+              </tr>
+              <tr>
+                <td><strong>CA (not really distributed)</strong></td>
+                <td>Only possible in a single-node system — not truly distributed</td>
+                <td>Single PostgreSQL server</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>Consistency Models</h4>
+          <p>Not all "eventual" systems are alike. Common models, from strongest to weakest:</p>
+          <ul>
+            <li><strong>Linearizable (Strong)</strong> — every read sees the most recent write. Slowest, safest. Spanner.</li>
+            <li><strong>Sequential</strong> — operations appear in some total order consistent with each client's order.</li>
+            <li><strong>Causal</strong> — operations with a causal link are ordered; concurrent operations can be in any order.</li>
+            <li><strong>Read-Your-Writes</strong> — a client always sees its own writes (weaker, common in session-scoped apps).</li>
+            <li><strong>Monotonic Reads</strong> — a client never sees older data after seeing newer data.</li>
+            <li><strong>Eventual Consistency</strong> — given no new writes, all replicas eventually converge. Cassandra, DynamoDB.</li>
+          </ul>
+
+          <h4><i class="fas fa-star" aria-hidden="true"></i>BASE — The Alternative to ACID</h4>
+          <ul>
+            <li><strong>B</strong>asically <strong>A</strong>vailable — the system is almost always up.</li>
+            <li><strong>S</strong>oft state — replicas may be inconsistent at any moment.</li>
+            <li><strong>E</strong>ventually consistent — replicas converge given time.</li>
+          </ul>
+          <p>BASE trades strong guarantees for availability and scale — the philosophy behind most NoSQL systems.</p>
+
+          <h4><i class="fas fa-diagram-project" aria-hidden="true"></i>Diagram — CAP Triangle</h4>
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CAP theorem triangle with CP, AP, and CA examples">
+              <!-- Triangle -->
+              <polygon points="350,40 100,280 600,280" fill="#eef3fc" stroke="#1e2b4f" stroke-width="2"/>
+
+              <!-- Vertices -->
+              <circle cx="350" cy="40" r="40" fill="#ffc107" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="350" y="38" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#1e2b4f">C</text>
+              <text x="350" y="56" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">Consistency</text>
+
+              <circle cx="100" cy="280" r="40" fill="#198754" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="100" y="278" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#fff">A</text>
+              <text x="100" y="296" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#fff">Availability</text>
+
+              <circle cx="600" cy="280" r="40" fill="#0d6efd" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="600" y="278" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#fff">P</text>
+              <text x="600" y="296" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#fff">Partition Tolerance</text>
+
+              <!-- Midpoint labels -->
+              <text x="225" y="150" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1e2b4f">CA</text>
+              <text x="225" y="168" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">Only possible</text>
+              <text x="225" y="182" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">without partition</text>
+              <text x="225" y="196" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" font-style="italic" fill="#7a8bab">(single server)</text>
+
+              <text x="475" y="150" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1e2b4f">CP</text>
+              <text x="475" y="168" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">Refuses requests</text>
+              <text x="475" y="182" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">when unsure</text>
+              <text x="475" y="196" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" font-style="italic" fill="#7a8bab">(ZooKeeper, Spanner)</text>
+
+              <text x="350" y="295" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1e2b4f">AP</text>
+              <text x="350" y="313" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">Keeps serving, eventual consistency (Cassandra, DynamoDB)</text>
+
+              <!-- P note -->
+              <text x="350" y="235" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#0d6efd">P is mandatory in distributed systems → real choice is CP vs AP</text>
+            </svg>
+            <div class="diagram-caption">Figure 8.6 — CAP triangle: pick two; in practice P is required, so CP vs AP</div>
+          </div>
+
+          <h4><i class="fas fa-code" aria-hidden="true"></i>Syntax — Tuning consistency in practice</h4>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-database" aria-hidden="true"></i> SQL — Cassandra consistency levels</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy commands"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code>-- Cassandra lets you tune consistency per query.
+-- This is how you choose CP vs AP per operation.
+
+-- Strong consistency (CP-style): reads/writes wait for quorum
+CONSISTENCY QUORUM;
+SELECT * FROM users WHERE id = 100;
+
+-- Very strong: wait for all replicas (slow, but safe)
+CONSISTENCY ALL;
+INSERT INTO users (id, name) VALUES (100, 'Ali');
+
+-- Eventual (AP-style): fast, but may see stale data
+CONSISTENCY ONE;
+SELECT * FROM users WHERE id = 100;
+
+-- Read-your-writes: write at QUORUM, read at QUORUM
+CONSISTENCY QUORUM;
+UPDATE users SET name = 'Ali Khan' WHERE id = 100;
+CONSISTENCY QUORUM;
+SELECT * FROM users WHERE id = 100;
+-- → guaranteed to see the update
+
+-- Typical formula: write CL + read CL > replication factor
+-- replication_factor = 3 → read QUORUM (2) + write QUORUM (2) > 3 ✓
+--   → gives strong consistency (always reads the latest write)
+-- replication_factor = 3 → read ONE (1) + write ONE (1) = 2 < 3
+--   → eventual consistency (faster but stale reads possible)</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-database" aria-hidden="true"></i> SQL — DynamoDB consistency</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy commands"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code>-- DynamoDB (AWS) — per-query consistency
+
+-- Default: eventually consistent read (fast)
+aws dynamodb get-item \
+    --table-name Users \
+    --key '{"id":{"N":"100"}}'
+
+-- Strongly consistent read (slower but guaranteed fresh)
+aws dynamodb get-item \
+    --table-name Users \
+    --key '{"id":{"N":"100"}}' \
+    --consistent-read
+
+-- By default, writes are acknowledged once persisted to leader replica;
+-- reads from a replica may be slightly stale.</code></pre>
+          </div>
+
+          <div class="example-box">
+            <strong><i class="fas fa-lightbulb" aria-hidden="true"></i>Simple Example</strong>
+            <p class="mb-1"><strong>CP (banking):</strong> you transfer $100 to your friend. The system would rather refuse the write ("try again") than show a wrong balance. Banks favor consistency.</p>
+            <p class="mb-0"><strong>AP (social media):</strong> you post a photo. Some friends see it in 1 second, others in 3 seconds. The system never refuses the post. Social apps favor availability.</p>
+          </div>
+
+          <div class="real-life-box">
+            <strong><i class="fas fa-briefcase" aria-hidden="true"></i>Real-Life Use Case</strong>
+            <p class="mb-0"><strong>Banking apps</strong> (transfers, ledgers) use CP systems — they'd rather be temporarily unavailable than show incorrect balances. <strong>Social apps</strong> (Instagram, Twitter feeds) use AP systems — a post appearing slightly late is fine; the app must always respond. <strong>Amazon's shopping cart</strong> famously chose AP — it's better to have an occasionally-stale cart than a customer who can't add items during a partition.</p>
+          </div>
+
+          <div class="warning-box">
+            <strong><i class="fas fa-exclamation-triangle" aria-hidden="true"></i>"CA" Isn't a Real Distributed Option</strong>
+            <p class="mb-0">You'll see databases marketed as "CA" — meaning consistent <em>and</em> available. But that's only true when there's no network partition. In real distributed systems, partitions happen (network hiccups, data center outages). Any truly distributed system must choose CP or AP during a partition.</p>
+          </div>
+        </article>
+
+        <!-- ============ TOPIC 8.7 ============ -->
+        <article class="note-card topic-section" id="topic-8-7">
+          <h3><span class="topic-number">8.7</span> Distributed Concurrency Control</h3>
+
+          <h4><i class="fas fa-book" aria-hidden="true"></i>Definition</h4>
+          <p><strong>Distributed concurrency control</strong> ensures that concurrent transactions across multiple sites produce correct results — the same correctness (serializability) guaranteed in a single-node DBMS, but in a system where nodes can't share locks trivially and clocks may disagree.</p>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>Core Challenges</h4>
+          <ul>
+            <li><strong>No shared memory</strong> — locks must be coordinated via messages (slow).</li>
+            <li><strong>Clock skew</strong> — nodes' clocks aren't perfectly synchronized; ordering events globally is hard.</li>
+            <li><strong>Network partitions</strong> — a node may be isolated and can't participate.</li>
+            <li><strong>Failure detection</strong> — how do you know a node is down vs just slow?</li>
+            <li><strong>Commit protocols</strong> — even after operations succeed, 2PC must coordinate the final commit.</li>
+          </ul>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>Techniques</h4>
+
+          <p><strong>1. Distributed 2PL (Two-Phase Locking)</strong></p>
+          <ul>
+            <li>Each site manages its own locks; a transaction must acquire locks at all relevant sites.</li>
+            <li>If any site can't get a lock → the whole transaction blocks (or is aborted).</li>
+            <li>Guarantees serializability; risks distributed deadlock.</li>
+          </ul>
+
+          <p><strong>2. Distributed Timestamp Ordering</strong></p>
+          <ul>
+            <li>Each transaction gets a globally unique timestamp (using a Lamport clock or hybrid clock).</li>
+            <li>Operations at any site are ordered by timestamp.</li>
+            <li>No blocking — conflicts abort transactions and retry.</li>
+          </ul>
+
+          <p><strong>3. Lamport Timestamps</strong></p>
+          <ul>
+            <li>Each node maintains a logical counter.</li>
+            <li>Every event increments the counter; when receiving a message, take <code class="inline">max(local, message) + 1</code>.</li>
+            <li>Gives a <em>partial order</em> that respects causality — if A causally precedes B, Lamport(A) &lt; Lamport(B).</li>
+          </ul>
+
+          <p><strong>4. Vector Clocks</strong></p>
+          <ul>
+            <li>Each node maintains a vector of counters (one per node).</li>
+            <li>Detects <em>causality</em> AND <em>concurrency</em> — unlike Lamport, you can tell whether two events are concurrent or one precedes the other.</li>
+            <li>Used in DynamoDB, Riak, Cassandra (for conflict detection).</li>
+          </ul>
+
+          <p><strong>5. Quorum-Based Protocols</strong></p>
+          <ul>
+            <li>Read from R replicas, write to W replicas.</li>
+            <li>If <code class="inline">R + W &gt; N</code> (replication factor), reads and writes overlap → guaranteed to see the latest write.</li>
+            <li>Example: N=3, R=2, W=2 → any read touches 2 nodes; any write touches 2; they overlap in at least 1.</li>
+          </ul>
+
+          <h4><i class="fas fa-diagram-project" aria-hidden="true"></i>Diagram — Lamport vs Vector Clocks</h4>
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lamport timestamps vs vector clocks causality tracking">
+              <!-- Lamport clocks -->
+              <text x="175" y="25" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#1e2b4f">LAMPORT CLOCKS</text>
+
+              <!-- Three nodes -->
+              <rect x="30" y="45" width="80" height="40" rx="4" fill="#eef3fc" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="70" y="70" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">Node A</text>
+
+              <rect x="140" y="45" width="80" height="40" rx="4" fill="#eef3fc" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="180" y="70" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">Node B</text>
+
+              <rect x="250" y="45" width="80" height="40" rx="4" fill="#eef3fc" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="290" y="70" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">Node C</text>
+
+              <!-- Events -->
+              <text x="70" y="110" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">L=1</text>
+              <text x="70" y="130" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">L=3</text>
+
+              <text x="180" y="110" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">L=2</text>
+              <text x="180" y="130" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">L=4</text>
+
+              <text x="290" y="110" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">L=3</text>
+              <text x="290" y="130" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#1e2b4f">L=5</text>
+
+              <!-- Arrows (messages) -->
+              <line x1="80" y1="105" x2="170" y2="105" stroke="#0d6efd" stroke-width="2"/>
+              <text x="120" y="98" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" fill="#0d6efd">msg (L=1)</text>
+
+              <line x1="190" y1="125" x2="280" y2="105" stroke="#0d6efd" stroke-width="2"/>
+              <text x="235" y="118" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" fill="#0d6efd">msg (L=4)</text>
+
+              <text x="175" y="175" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">Lamport(A=3) &lt; Lamport(C=5) — but that doesn't</text>
+              <text x="175" y="190" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">necessarily mean A causally precedes C</text>
+
+              <!-- Divider -->
+              <line x1="350" y1="20" x2="350" y2="300" stroke="#bac8e0" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+              <!-- Vector clocks -->
+              <text x="525" y="25" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#1e2b4f">VECTOR CLOCKS</text>
+
+              <!-- Three nodes -->
+              <rect x="380" y="45" width="80" height="40" rx="4" fill="#eef3fc" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="420" y="70" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">Node A</text>
+
+              <rect x="490" y="45" width="80" height="40" rx="4" fill="#eef3fc" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="530" y="70" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">Node B</text>
+
+              <rect x="600" y="45" width="80" height="40" rx="4" fill="#eef3fc" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="640" y="70" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">Node C</text>
+
+              <!-- Events with vectors -->
+              <text x="420" y="110" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#1e2b4f">[1,0,0]</text>
+              <text x="420" y="130" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#1e2b4f">[3,0,0]</text>
+
+              <text x="530" y="110" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#1e2b4f">[0,1,0]</text>
+              <text x="530" y="130" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#1e2b4f">[3,2,0]</text>
+
+              <text x="640" y="110" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#1e2b4f">[0,0,1]</text>
+              <text x="640" y="130" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#1e2b4f">[3,2,2]</text>
+
+              <!-- Message arrows -->
+              <line x1="430" y1="105" x2="520" y2="105" stroke="#0d6efd" stroke-width="2"/>
+              <text x="475" y="98" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" fill="#0d6efd">msg [1,0,0]</text>
+
+              <line x1="540" y1="125" x2="630" y2="105" stroke="#0d6efd" stroke-width="2"/>
+              <text x="585" y="118" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" fill="#0d6efd">msg [3,2,0]</text>
+
+              <text x="525" y="175" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">Vector [3,2,2] dominates [3,0,0] → A precedes C</text>
+              <text x="525" y="190" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">[3,0,0] and [0,2,0] are concurrent (neither dominates)</text>
+
+              <!-- Bottom note -->
+              <rect x="30" y="215" width="640" height="70" rx="8" fill="#eef3fc" stroke="#1e2b4f" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="350" y="240" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1e2b4f">Which to use?</text>
+              <text x="350" y="260" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">Lamport: cheap, gives total order, cannot detect concurrency.</text>
+              <text x="350" y="278" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">Vector: costlier, gives partial order + concurrency detection — used by DynamoDB, Riak, Cassandra.</text>
+            </svg>
+            <div class="diagram-caption">Figure 8.7 — Lamport timestamps give total order; vector clocks also detect concurrency</div>
+          </div>
+
+          <h4><i class="fas fa-code" aria-hidden="true"></i>Syntax — Quorum and conflict resolution</h4>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-database" aria-hidden="true"></i> SQL — Cassandra quorum &amp; conflict resolution</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy SQL code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code>-- Cassandra: define replication factor and consistency
+CREATE KEYSPACE company
+WITH replication = {
+    'class': 'NetworkTopologyStrategy',
+    'datacenter1': 3,             -- 3 replicas in dc1
+    'datacenter2': 3              -- 3 replicas in dc2
+};
+
+-- Read/write at QUORUM (R + W > N → strong consistency)
+CONSISTENCY QUORUM;
+INSERT INTO users (id, name, email) VALUES (100, 'Ali', 'ali@x.com');
+
+CONSISTENCY QUORUM;
+SELECT * FROM users WHERE id = 100;
+
+-- Conflict resolution strategies:
+-- 1. Last-Write-Wins (default) — uses a timestamp column
+ALTER TABLE users ADD last_modified TIMESTAMP;
+
+-- 2. Custom conflict resolution (via application-level merge or CRDTs)
+-- For a counter (e.g., likes), use a CRDT (PN-Counter / G-Counter)
+CREATE TABLE likes (
+    post_id UUID PRIMARY KEY,
+    count counter
+);
+UPDATE likes SET count = count + 1 WHERE post_id = 123;
+-- → counters in Cassandra are conflict-free replicated data types (CRDTs);
+--   concurrent increments are merged correctly even under partition
+
+-- ---------- Vector clock example (Riak-style, conceptual) ----------
+-- Node 1 writes a value:  value="A", vector={"n1": 1}
+-- Node 2 writes a value:  value="B", vector={"n2": 1}
+-- Both propagate; on next read, the system sees two concurrent versions
+-- → application must resolve (or use "siblings" / merge function)
+-- → after resolution, a new version with vector={"n1":2, "n2":2} is stored</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-database" aria-hidden="true"></i> SQL — CockroachDB serializable distributed transactions</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy SQL code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code>-- CockroachDB uses Raft + hybrid logical clocks for serializable
+-- distributed transactions.
+
+-- Standard SQL transaction — serializable by default (no tuning needed)
+BEGIN;
+
+UPDATE accounts SET balance = balance - 100 WHERE id = 1;
+UPDATE accounts SET balance = balance + 100 WHERE id = 2;
+
+COMMIT;
+-- → serializable isolation guaranteed across the cluster
+
+-- If a transaction needs to be retried (due to contention):
+BEGIN;
+-- retry logic in application: catch "40001 serialization_failure",
+-- wait a random backoff, and retry the whole transaction
+
+-- Or use SAVEPOINT (CockroachDB supports it)
+BEGIN;
+SAVEPOINT s1;
+UPDATE accounts SET balance = balance - 100 WHERE id = 1;
+-- if this fails:
+ROLLBACK TO SAVEPOINT s1;
+-- retry with different strategy
+COMMIT;
+
+-- See transaction statistics
+SHOW TRANSACTION ISOLATION LEVEL;  -- SERIALIZABLE</code></pre>
+          </div>
+
+          <div class="example-box">
+            <strong><i class="fas fa-lightbulb" aria-hidden="true"></i>Simple Example</strong>
+            <p class="mb-1"><strong>Quorum:</strong> replication factor N=3. Write to 2 nodes (W=2), read from 2 nodes (R=2). Since W + R = 4 &gt; 3, any read overlaps with any write on at least 1 node — so reads always see the latest write.</p>
+            <p class="mb-0"><strong>Conflict:</strong> Node A writes "value = X", Node B writes "value = Y" during a partition. When they reconnect, both versions exist. Last-Write-Wins uses timestamps to pick one; vector clocks let the app detect and merge them.</p>
+          </div>
+
+          <div class="real-life-box">
+            <strong><i class="fas fa-briefcase" aria-hidden="true"></i>Real-Life Use Case</strong>
+            <p class="mb-0"><strong>Amazon's DynamoDB</strong> uses quorum-based replication with vector clocks (originally) to detect conflicting cart updates. If a customer adds an item on phone and removes one on laptop during a partition, both versions merge when networks reconnect — the cart ends up with the correct result. <strong>CockroachDB</strong> and <strong>Spanner</strong> use Raft + TrueTime to provide serializable consistency across global clusters — the strongest correctness guarantee in distributed systems.</p>
+          </div>
+
+          <div class="info-box">
+            <strong><i class="fas fa-info-circle" aria-hidden="true"></i>Distributed Concurrency: Two Philosophies</strong>
+            <ul class="mb-0">
+              <li><strong>Pessimistic</strong> — prevent conflicts up front (2PL, quorums, distributed locks). Slower but simpler correctness.</li>
+              <li><strong>Optimistic</strong> — allow conflicts, detect and resolve later (vector clocks, CRDTs, sagas). Faster under low contention, complex under high contention.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- ===== PRACTICAL LABS SUMMARY ===== -->
+        <article class="note-card">
+          <h3 style="border-bottom-color: var(--accent-blue);">
+            <i class="fas fa-flask me-2" style="color: var(--accent-blue);" aria-hidden="true"></i>Practical Labs for Module 8
+          </h3>
+          <p>Apply the concepts from this module with hands-on labs:</p>
+          <ul>
+            <li><strong>Lab 8.1:</strong> Setting Up a Simple Distributed Database (e.g., 3-node CockroachDB cluster).</li>
+            <li><strong>Lab 8.2:</strong> Implementing Data Replication (PostgreSQL streaming replication or MySQL master/slave).</li>
+            <li><strong>Lab 8.3:</strong> Simulating Distributed Query Processing (Citus or CockroachDB + EXPLAIN).</li>
+          </ul>
+          <p class="mb-0"><a href="IT507_Practical_Module_8_Distributed_Database_Systems_CPP.pdf" target="_blank" rel="noopener" class="notes-link"><i class="fas fa-file-pdf" aria-hidden="true"></i> Download Module 8 Practical Lab Guide (PDF)</a></p>
+        </article>
+
+        <!-- ===== QUICK REVISION ===== -->
+        <article class="note-card">
+          <h3 style="border-bottom-color: var(--accent-green);">
+            <i class="fas fa-list-check me-2" style="color: var(--accent-green);" aria-hidden="true"></i>Quick Revision — Module 8 in One Glance
+          </h3>
+          <table class="notes-table">
+            <thead>
+              <tr><th>Topic</th><th>Key Takeaway</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>8.1 Concepts</td><td>Distributed DB = data spread across nodes, appears as one. Types: homogeneous/heterogeneous, replicated/sharded.</td></tr>
+              <tr><td>8.2 Architecture</td><td>Client-server, peer-to-peer, shared-nothing. Modern default = shared-nothing (CockroachDB, Cassandra).</td></tr>
+              <tr><td>8.3 Fragmentation &amp; Replication</td><td>Horizontal = split rows; vertical = split columns. Replication = copies for availability; allocation = where fragments live.</td></tr>
+              <tr><td>8.4 Query Processing</td><td>Parse → decompose → localize → optimize → execute in parallel → merge. Network cost dominates.</td></tr>
+              <tr><td>8.5 Transactions</td><td>2PC = classic protocol (prepare + commit). Saga = microservices alternative. Spanner uses TrueTime.</td></tr>
+              <tr><td>8.6 CAP</td><td>Pick CP (consistent, may refuse) or AP (available, eventual). P is mandatory. BASE = alternative to ACID.</td></tr>
+              <tr><td>8.7 Concurrency</td><td>2PL / timestamps / vector clocks / quorums. R + W &gt; N = strong. CRDTs solve conflict-free merges.</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <!-- ===== NAVIGATION ===== -->
+        <div class="note-card" style="text-align: center;">
+          <a href="index.html" class="notes-link" style="font-size: 1rem;"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to IT-507 Course Index</a>
+          <span class="mx-3 text-muted">·</span>
+          <a href="it507-module-7.html" class="notes-link" style="font-size: 1rem;"><i class="fas fa-arrow-left" aria-hidden="true"></i> Previous: Module 7</a>
+          <span class="mx-3 text-muted">·</span>
+          <a href="it507-module-9.html" class="notes-link" style="font-size: 1rem;">Next: Module 9 — Emerging Trends in Database Systems <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-10 col-xl-8 text-center">
+        <p class="mb-2">
+          <i class="fas fa-crown me-2" style="color:var(--accent-yellow);" aria-hidden="true"></i>
+          <strong>Notes compiled by Sir Ali Raza</strong>
+        </p>
+        <p class="mb-2">
+          <i class="fas fa-globe me-1" aria-hidden="true"></i>
+          <a href="https://ali-raza-muhammad-iqbal.github.io" target="_blank" rel="noopener noreferrer">
+            ali-raza-muhammad-iqbal.github.io
+          </a>
+          <span class="mx-2">·</span>
+          <i class="fas fa-envelope me-1" aria-hidden="true"></i>
+          <a href="mailto:Mr_Ali_Raza@yahoo.com">Mr_Ali_Raza@yahoo.com</a>
+        </p>
+
+        <div class="footer-social mb-2" aria-label="Social media links">
+          <a href="https://github.com/Ali-Raza-Muhammad-Iqbal" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+          <a href="https://www.linkedin.com/in/ali-raza-muhammad-iqbal" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+          <a href="https://www.tiktok.com/@ali_raza_muhammad_iqbal" target="_blank" rel="noopener noreferrer" title="TikTok" aria-label="TikTok"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
+          <a href="https://www.facebook.com/AliRazaMuhammadIqbal1" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/ali_raza_muhammad_iqbal" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="https://x.com/Ali_Raza_Iqbal" target="_blank" rel="noopener noreferrer" title="X (Twitter)" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+          <a href="https://www.youtube.com/@Ali_Raza_Muhammad_Iqbal" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="mailto:Mr_Ali_Raza@yahoo.com" title="Email" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+
+        <p class="small mb-0" style="color:#b8c8f0;">
+          © 2025 · IT-507 Database Administration and Management · Module 8 · All credits to Sir Ali Raza.
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+(function() {
+  'use strict';
+
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+  const root = document.documentElement;
+
+  function applyTheme(theme) {
+    if (theme === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeIcon.classList.remove('fa-moon');
+      themeIcon.classList.add('fa-sun');
+      themeToggle.setAttribute('aria-label', 'Switch to light mode');
+    } else {
+      root.removeAttribute('data-theme');
+      themeIcon.classList.remove('fa-sun');
+      themeIcon.classList.add('fa-moon');
+      themeToggle.setAttribute('aria-label', 'Switch to dark mode');
+    }
+  }
+
+  const savedTheme = localStorage.getItem('it507-theme');
+  if (savedTheme) {
+    applyTheme(savedTheme);
+  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    applyTheme('dark');
+  }
+
+  themeToggle.addEventListener('click', function() {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    const newTheme = isDark ? 'light' : 'dark';
+    applyTheme(newTheme);
+    localStorage.setItem('it507-theme', newTheme);
+  });
+
+  const progressBar = document.getElementById('progressBar');
+  function updateProgress() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = percent + '%';
+    progressBar.setAttribute('aria-valuenow', Math.round(percent));
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
+
+  const backToTop = document.getElementById('backToTop');
+  function toggleBackToTop() {
+    if (window.scrollY > 400) {
+      backToTop.classList.add('visible');
+    } else {
+      backToTop.classList.remove('visible');
+    }
+  }
+  window.addEventListener('scroll', toggleBackToTop, { passive: true });
+  backToTop.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  document.querySelectorAll('.code-copy-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      const codeBlock = btn.closest('.code-block');
+      const code = codeBlock.querySelector('pre code') || codeBlock.querySelector('pre');
+      const text = code ? code.textContent : '';
+      const originalHTML = btn.innerHTML;
+
+      function showCopied() {
+        btn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Copied!';
+        btn.classList.add('copied');
+        setTimeout(function() {
+          btn.innerHTML = originalHTML;
+          btn.classList.remove('copied');
+        }, 1500);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showCopied).catch(function() {
+          fallbackCopy(text, showCopied);
+        });
+      } else {
+        fallbackCopy(text, showCopied);
+      }
+    });
+  });
+
+  function fallbackCopy(text, callback) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      if (callback) callback();
+    } catch (err) {
+      console.warn('Copy failed', err);
+    }
+    document.body.removeChild(ta);
+  }
+
+  function highlightHash() {
+    const hash = window.location.hash;
+    if (!hash) return;
+    const target = document.querySelector(hash);
+    if (!target) return;
+    target.style.transition = 'background 0.4s ease';
+    target.style.background = 'rgba(255, 193, 7, 0.15)';
+    setTimeout(function() {
+      target.style.background = '';
+    }, 2000);
+    setTimeout(function() {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  }
+  window.addEventListener('load', highlightHash);
+  window.addEventListener('hashchange', highlightHash);
+
+  updateProgress();
+  toggleBackToTop();
+
+})();
+</script>
+</body>
+</html>
