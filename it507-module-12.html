@@ -1,0 +1,2343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <!-- ===== PRIMARY SEO META ===== -->
+  <title>IT-507 Module 12: Backup, Recovery & Data Migration — Notes | Sir Ali Raza</title>
+  <meta name="description" content="Complete study notes for IT-507 Module 12: Backup, Recovery & Data Migration. Covers backup types (full, incremental, differential), backup strategies and scheduling, recovery techniques, point-in-time recovery, database restart and crash recovery, export/import and ETL basics, data migration techniques and best practices, and high availability and disaster recovery — with definitions, types, real-life examples, diagrams, syntax, and simple examples by Sir Ali Raza.">
+  <meta name="keywords" content="IT-507 Module 12, Backup, Recovery, Data Migration, Full Backup, Incremental Backup, Differential Backup, Backup Strategies, Backup Scheduling, Point-in-Time Recovery, PITR, Crash Recovery, Database Restart, Export Import, ETL, Data Migration, Best Practices, High Availability, HA, Disaster Recovery, DR, RTO, RPO, Replication, Failover, database notes, IT-507 notes, IT-507 PDF, database administration notes, Sir Ali Raza, pg_dump, mysqldump, RMAN, SQL Server Backup">
+  <meta name="author" content="Sir Ali Raza">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#1e2b4f">
+  <link rel="canonical" href="https://ali-raza-muhammad-iqbal.github.io/it507-module-12.html">
+
+  <!-- ===== OPEN GRAPH ===== -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="IT-507 · Database Administration and Management">
+  <meta property="og:title" content="IT-507 Module 12: Backup, Recovery & Data Migration — Notes">
+  <meta property="og:description" content="Complete notes on backup types, strategies, recovery techniques, PITR, crash recovery, export/import, ETL, data migration, and high availability and disaster recovery — with definitions, types, real-life examples, diagrams, syntax, and simple examples.">
+  <meta property="og:url" content="https://ali-raza-muhammad-iqbal.github.io/it507-module-12.html">
+  <meta property="og:image" content="https://ali-raza-muhammad-iqbal.github.io/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="IT-507 Module 12 Backup Recovery and Data Migration Notes cover">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:email" content="Mr_Ali_Raza@yahoo.com">
+  <meta property="article:author" content="Sir Ali Raza">
+  <meta property="article:section" content="Database Administration">
+  <meta property="article:tag" content="Backup">
+  <meta property="article:tag" content="Recovery">
+  <meta property="article:tag" content="Data Migration">
+
+  <!-- ===== TWITTER CARD ===== -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="IT-507 Module 12: Backup, Recovery & Data Migration — Notes">
+  <meta name="twitter:description" content="Full notes for IT-507 Module 12 — backup types, strategies, recovery, PITR, crash recovery, export/import, ETL, migration, HA and DR. Definitions, types, examples, diagrams, syntax.">
+  <meta name="twitter:image" content="https://ali-raza-muhammad-iqbal.github.io/preview.png">
+  <meta name="twitter:image:alt" content="IT-507 Module 12 Backup Recovery and Data Migration Notes cover">
+  <meta name="twitter:creator" content="@Ali_Raza_Iqbal">
+  <meta name="twitter:site" content="@Ali_Raza_Iqbal">
+
+  <!-- ===== ADDITIONAL SEO ===== -->
+  <meta name="rating" content="general">
+  <meta name="language" content="English">
+  <meta name="revisit-after" content="7 days">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" type="image/x-icon" href="https://ali-raza-muhammad-iqbal.github.io/favicon.ico">
+  <link rel="apple-touch-icon" href="https://ali-raza-muhammad-iqbal.github.io/apple-touch-icon.png">
+
+  <!-- ===== STRUCTURED DATA ===== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    "name": "IT-507 Module 12: Backup, Recovery & Data Migration",
+    "description": "Complete study notes for IT-507 Module 12 covering backup types (full, incremental, differential), backup strategies and scheduling, recovery types and techniques, point-in-time recovery, database restart and crash recovery, export/import and ETL basics, data migration techniques and best practices, and high availability and disaster recovery — with definitions, types, real-life examples, diagrams, syntax, and simple examples.",
+    "url": "https://ali-raza-muhammad-iqbal.github.io/it507-module-12.html",
+    "image": "https://ali-raza-muhammad-iqbal.github.io/preview.png",
+    "inLanguage": "en",
+    "educationalLevel": "Undergraduate",
+    "learningResourceType": "Notes",
+    "isPartOf": {
+      "@type": "Course",
+      "name": "IT-507 Database Administration and Management",
+      "url": "https://ali-raza-muhammad-iqbal.github.io/index.html"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Sir Ali Raza",
+      "url": "https://ali-raza-muhammad-iqbal.github.io",
+      "email": "mailto:Mr_Ali_Raza@yahoo.com",
+      "sameAs": [
+        "https://github.com/Ali-Raza-Muhammad-Iqbal",
+        "https://www.linkedin.com/in/ali-raza-muhammad-iqbal",
+        "https://ali-raza-muhammad-iqbal.github.io",
+        "https://www.tiktok.com/@ali_raza_muhammad_iqbal",
+        "https://www.facebook.com/AliRazaMuhammadIqbal1",
+        "https://www.instagram.com/ali_raza_muhammad_iqbal",
+        "https://x.com/Ali_Raza_Iqbal",
+        "https://www.youtube.com/@Ali_Raza_Muhammad_Iqbal"
+      ]
+    },
+    "about": [
+      { "@type": "Thing", "name": "Backup" },
+      { "@type": "Thing", "name": "Recovery" },
+      { "@type": "Thing", "name": "Data Migration" },
+      { "@type": "Thing", "name": "High Availability" },
+      { "@type": "Thing", "name": "Disaster Recovery" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ali-raza-muhammad-iqbal.github.io" },
+      { "@type": "ListItem", "position": 2, "name": "IT-507 Database Administration and Management", "item": "https://ali-raza-muhammad-iqbal.github.io/index.html" },
+      { "@type": "ListItem", "position": 3, "name": "Module 12: Backup, Recovery & Data Migration", "item": "https://ali-raza-muhammad-iqbal.github.io/it507-module-12.html" }
+    ]
+  }
+  </script>
+
+  <!-- ===== BOOTSTRAP + FONTAWESOME ===== -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-body: #f8faff;
+      --bg-card: #ffffff;
+      --bg-subtle: #eef3fc;
+      --bg-code: #1e2b4f;
+      --bg-code-inline: #eef3fc;
+      --text-primary: #1e2b4f;
+      --text-secondary: #4a5a78;
+      --text-muted: #7a8bab;
+      --text-code: #e6edf9;
+      --border-color: #e0e8f5;
+      --border-strong: #bac8e0;
+      --accent-yellow: #ffc107;
+      --accent-blue: #0d6efd;
+      --accent-red: #d9534f;
+      --accent-green: #198754;
+      --accent-gold: #b07d00;
+      --header-from: #1e2b4f;
+      --header-to: #2a3f6e;
+      --footer-bg: #1e2b4f;
+      --footer-text: #cddcff;
+      --shadow-sm: 0 2px 8px rgba(30, 43, 79, 0.05);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 10px 25px rgba(0, 20, 40, 0.2);
+    }
+    [data-theme="dark"] {
+      --bg-body: #0f1729;
+      --bg-card: #1a2338;
+      --bg-subtle: #243155;
+      --bg-code: #0a1120;
+      --bg-code-inline: #243155;
+      --text-primary: #e6edf9;
+      --text-secondary: #b6c4e0;
+      --text-muted: #8a9bbb;
+      --text-code: #e6edf9;
+      --border-color: #2f3f63;
+      --border-strong: #3d4f7a;
+      --header-from: #0d1526;
+      --header-to: #1a2846;
+      --footer-bg: #0d1526;
+      --footer-text: #b8c8f0;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+    [data-theme="dark"] body { background-color: var(--bg-body); color: var(--text-primary); }
+    [data-theme="dark"] .note-card { background: var(--bg-card); border-color: var(--border-color); }
+    [data-theme="dark"] .topic-section h3 { color: var(--text-primary); }
+    [data-theme="dark"] .topic-section h4 { color: var(--accent-yellow); }
+    [data-theme="dark"] code.inline { background: var(--bg-code-inline); color: #6b9eff; }
+    [data-theme="dark"] .example-box { background: var(--bg-subtle); border-left-color: var(--accent-blue); }
+    [data-theme="dark"] .real-life-box { background: rgba(25, 135, 84, 0.12); border-left-color: var(--accent-green); }
+    [data-theme="dark"] .warning-box { background: rgba(217, 83, 79, 0.12); border-left-color: var(--accent-red); }
+    [data-theme="dark"] .info-box { background: rgba(255, 193, 7, 0.1); border-left-color: var(--accent-yellow); }
+    [data-theme="dark"] .diagram-box { background: var(--bg-subtle); border-color: var(--border-color); }
+    [data-theme="dark"] .toc-card { background: var(--bg-card); border-color: var(--border-color); }
+    [data-theme="dark"] .toc-card a { color: var(--text-secondary); }
+    [data-theme="dark"] .toc-card a:hover { color: var(--accent-yellow); }
+    [data-theme="dark"] .theme-toggle { background: var(--bg-card); color: var(--text-primary); border-color: var(--border-color); }
+    [data-theme="dark"] table.notes-table th { background: var(--bg-subtle); color: var(--text-primary); }
+    [data-theme="dark"] table.notes-table td { border-color: var(--border-color); }
+    [data-theme="dark"] .notes-link { color: var(--text-primary); border-bottom-color: #4a5f85; }
+    [data-theme="dark"] .notes-link:hover { color: #6b9eff; border-bottom-color: #6b9eff; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      background-color: var(--bg-body);
+      font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.65;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      color: var(--text-primary);
+    }
+    img, svg { max-width: 100%; height: auto; }
+
+    .progress-bar-top {
+      position: fixed; top: 0; left: 0; height: 3px;
+      background: linear-gradient(90deg, #ffc107, #0d6efd);
+      width: 0%; z-index: 9999; transition: width 0.1s linear;
+      box-shadow: 0 0 8px rgba(255, 193, 7, 0.5);
+    }
+
+    .theme-toggle {
+      position: fixed; top: 14px; right: 14px; z-index: 1000;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      color: var(--text-primary); font-size: 1.1rem; cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.2s ease, background 0.2s ease;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .theme-toggle:hover { transform: scale(1.1) rotate(15deg); background: var(--accent-yellow); color: #1e2b4f; }
+    .theme-toggle:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+    .back-to-top {
+      position: fixed; bottom: 24px; right: 24px; z-index: 1000;
+      width: 46px; height: 46px; border-radius: 50%;
+      background: var(--accent-yellow); color: #1e2b4f; border: none;
+      font-size: 1.1rem; cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 193, 7, 0.5);
+      opacity: 0; visibility: hidden; transform: translateY(20px);
+      transition: all 0.3s ease;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    .back-to-top:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(255, 193, 7, 0.7); }
+
+    .header-card {
+      background: linear-gradient(135deg, var(--header-from) 0%, var(--header-to) 100%);
+      color: white; border-radius: 0 0 2rem 2rem;
+      padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1rem, 3vw, 2rem);
+      box-shadow: var(--shadow-lg);
+    }
+    .header-card h1 { font-weight: 700; letter-spacing: -0.5px; font-size: clamp(1.4rem, 4.5vw, 2.6rem); }
+    .header-card .lead { font-weight: 300; color: #d4e2ff; font-size: clamp(0.9rem, 2vw, 1.1rem); }
+    .badge-code {
+      background-color: var(--accent-yellow); color: #1e2b4f;
+      font-weight: 600; font-size: clamp(0.95rem, 2.5vw, 1.3rem);
+      padding: 0.3rem 1rem; border-radius: 3rem; display: inline-block;
+      margin-bottom: 0.75rem; box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .prepared-by {
+      font-size: clamp(0.85rem, 1.8vw, 1.05rem);
+      background: rgba(255,255,255,0.12); display: inline-block;
+      padding: 0.45rem 1.3rem; border-radius: 3rem;
+      backdrop-filter: blur(4px); margin-top: 0.5rem;
+    }
+
+    .social-wrap { margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid rgba(255, 255, 255, 0.15); }
+    .social-title {
+      font-size: clamp(0.68rem, 1.8vw, 0.78rem);
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: #b9cdf5; font-weight: 600; margin-bottom: 0.85rem;
+    }
+    .social-title i { margin-right: 6px; }
+    .social-links { display: flex; flex-wrap: wrap; gap: clamp(0.4rem, 1.5vw, 0.6rem); justify-content: center; list-style: none; padding-left: 0; margin-bottom: 0; }
+    .social-links a {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: clamp(38px, 8vw, 44px); height: clamp(38px, 8vw, 44px);
+      border-radius: 50%; background: rgba(255, 255, 255, 0.1);
+      color: #ffffff; font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+      text-decoration: none;
+      transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .social-links a:hover, .social-links a:focus-visible { transform: translateY(-4px); background: #ffffff; color: #1e2b4f; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28); outline: none; }
+    .social-links a.gh:hover  { background: #24292e; color: #fff; }
+    .social-links a.li:hover  { background: #0a66c2; color: #fff; }
+    .social-links a.gl:hover  { background: var(--accent-yellow); color: #1e2b4f; }
+    .social-links a.tt:hover  { background: #000000; color: #fff; }
+    .social-links a.fb:hover  { background: #1877f2; color: #fff; }
+    .social-links a.ig:hover  { background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color: #fff; }
+    .social-links a.x:hover   { background: #000000; color: #fff; }
+    .social-links a.yt:hover  { background: #ff0000; color: #fff; }
+    .social-links a.mail:hover{ background: #eab308; color: #1e2b4f; }
+
+    .toc-card {
+      background: var(--bg-card); border-radius: 1.25rem;
+      padding: clamp(1rem, 2.5vw, 1.5rem);
+      margin-top: 1.5rem; margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+      position: sticky; top: 20px;
+    }
+    .toc-card h5 {
+      color: var(--text-primary); font-weight: 700; font-size: 0.95rem;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      margin-bottom: 0.85rem; padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--accent-yellow);
+    }
+    .toc-card ol { padding-left: 1.2rem; margin-bottom: 0; }
+    .toc-card li { margin-bottom: 0.45rem; font-size: 0.88rem; }
+    .toc-card a { color: var(--text-secondary); text-decoration: none; transition: color 0.15s; }
+    .toc-card a:hover { color: var(--accent-blue); }
+
+    .note-card {
+      background: var(--bg-card); border-radius: 1.25rem;
+      padding: clamp(1rem, 3vw, 2rem);
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-color);
+      transition: background 0.3s ease;
+    }
+    .topic-section { scroll-margin-top: 90px; }
+    .topic-section h3 {
+      color: var(--text-primary); font-weight: 700;
+      font-size: clamp(1.15rem, 3vw, 1.5rem);
+      margin-bottom: 1rem; padding-bottom: 0.6rem;
+      border-bottom: 3px solid var(--accent-yellow);
+      display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+    }
+    .topic-number {
+      background: var(--accent-yellow); color: #1e2b4f;
+      font-weight: 700; font-size: 0.85em;
+      padding: 0.15rem 0.7rem; border-radius: 0.5rem;
+      display: inline-block; flex-shrink: 0;
+    }
+    .topic-section h4 {
+      color: var(--accent-blue); font-weight: 700;
+      font-size: clamp(0.98rem, 2.3vw, 1.1rem);
+      margin-top: 1.5rem; margin-bottom: 0.65rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .topic-section h4 i { color: var(--accent-yellow); }
+    .topic-section p {
+      color: var(--text-secondary); margin-bottom: 0.85rem;
+      font-size: clamp(0.9rem, 2vw, 0.98rem);
+    }
+    .topic-section ul, .topic-section ol {
+      color: var(--text-secondary);
+      font-size: clamp(0.9rem, 2vw, 0.98rem);
+      margin-bottom: 0.85rem; padding-left: 1.4rem;
+    }
+    .topic-section li { margin-bottom: 0.4rem; }
+    .topic-section strong { color: var(--text-primary); }
+
+    code.inline {
+      background: var(--bg-code-inline); color: var(--accent-blue);
+      padding: 0.12rem 0.45rem; border-radius: 0.3rem;
+      font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+      font-size: 0.88em; font-weight: 600; word-break: break-word;
+    }
+
+    .code-block {
+      position: relative; background: var(--bg-code);
+      border-radius: 0.75rem; margin: 1rem 0; overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .code-block-header {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 0.5rem 0.85rem;
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .code-block-lang {
+      color: #b9cdf5; font-size: 0.72rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .code-copy-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #e6edf9; font-size: 0.72rem;
+      padding: 0.3rem 0.7rem; border-radius: 0.35rem;
+      cursor: pointer; transition: 0.18s;
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 500;
+    }
+    .code-copy-btn:hover { background: var(--accent-yellow); color: #1e2b4f; border-color: var(--accent-yellow); }
+    .code-copy-btn.copied { background: var(--accent-green); color: #fff; border-color: var(--accent-green); }
+    .code-block pre {
+      margin: 0; padding: 1rem 1.1rem; color: var(--text-code);
+      font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+      font-size: clamp(0.78rem, 1.9vw, 0.88rem);
+      line-height: 1.55; overflow-x: auto; white-space: pre;
+      scrollbar-width: thin;
+    }
+    .code-block pre::-webkit-scrollbar { height: 6px; }
+    .code-block pre::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 3px; }
+    .code-block pre code { color: inherit; background: none; padding: 0; font-size: inherit; }
+
+    .example-box, .real-life-box, .info-box, .warning-box {
+      padding: 0.85rem 1rem; border-radius: 0.6rem;
+      margin: 0.85rem 0; border-left: 4px solid;
+      font-size: clamp(0.88rem, 2vw, 0.95rem);
+    }
+    .example-box { background: var(--bg-subtle); border-left-color: var(--accent-blue); color: var(--text-secondary); }
+    .real-life-box { background: rgba(25, 135, 84, 0.08); border-left-color: var(--accent-green); color: var(--text-secondary); }
+    .info-box { background: rgba(255, 193, 7, 0.08); border-left-color: var(--accent-yellow); color: var(--text-secondary); }
+    .warning-box { background: rgba(217, 83, 79, 0.08); border-left-color: var(--accent-red); color: var(--text-secondary); }
+    .example-box strong, .real-life-box strong, .info-box strong, .warning-box strong {
+      color: var(--text-primary); display: block; margin-bottom: 0.35rem;
+      font-size: 0.88em; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .example-box strong i, .real-life-box strong i, .info-box strong i, .warning-box strong i { margin-right: 0.35rem; }
+
+    .diagram-box {
+      background: var(--bg-subtle);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 0.75rem; padding: 1.2rem 0.85rem;
+      margin: 1rem 0; text-align: center; overflow-x: auto;
+    }
+    .diagram-box svg { max-width: 100%; height: auto; display: inline-block; }
+    .diagram-caption { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.6rem; font-style: italic; }
+
+    .notes-table {
+      width: 100%; border-collapse: separate; border-spacing: 0;
+      margin: 1rem 0; font-size: clamp(0.82rem, 1.9vw, 0.92rem);
+      border-radius: 0.6rem; overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .notes-table th {
+      background: var(--bg-subtle); color: var(--text-primary);
+      font-weight: 700; padding: 0.7rem 0.85rem;
+      text-align: left; border-bottom: 2px solid var(--border-strong);
+      font-size: 0.82em; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .notes-table td {
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-secondary); vertical-align: top;
+    }
+    .notes-table tr:last-child td { border-bottom: none; }
+    .notes-table tr:hover td { background: var(--bg-subtle); }
+
+    .notes-link {
+      color: var(--text-primary); text-decoration: none; font-weight: 600;
+      border-bottom: 1px dashed #8aa3cc; font-size: 0.9rem;
+      transition: 0.15s; display: inline-flex;
+      align-items: center; gap: 0.35rem; padding: 0.15rem 0;
+    }
+    .notes-link i { color: var(--accent-red); font-size: 0.85rem; }
+    .notes-link:hover { color: var(--accent-blue); border-bottom-color: var(--accent-blue); }
+
+    .footer {
+      background-color: var(--footer-bg); color: var(--footer-text);
+      border-radius: 2rem 2rem 0 0;
+      padding: clamp(1.5rem, 4vw, 2rem) clamp(1rem, 3vw, 1.8rem);
+      margin-top: 2rem; font-size: clamp(0.85rem, 2vw, 0.95rem);
+      transition: background 0.3s ease;
+    }
+    .footer a { color: var(--accent-yellow); text-decoration: none; font-weight: 500; word-break: break-word; }
+    .footer a:hover { text-decoration: underline; color: #ffe08a; }
+    .footer .footer-social { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+    .footer .footer-social a {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: clamp(30px, 7vw, 36px); height: clamp(30px, 7vw, 36px);
+      border-radius: 50%; background: rgba(255, 255, 255, 0.1);
+      color: var(--footer-text); font-size: clamp(0.75rem, 1.8vw, 0.88rem);
+      transition: 0.18s;
+    }
+    .footer .footer-social a:hover { background: var(--accent-yellow); color: #1e2b4f; text-decoration: none; transform: translateY(-2px); }
+
+    @media (max-width: 992px) {
+      .toc-card { position: static; margin-bottom: 1rem; }
+      .toc-card ol { columns: 2; column-gap: 1rem; }
+    }
+    @media (max-width: 768px) {
+      .header-card { border-radius: 0 0 1.25rem 1.25rem; }
+      .note-card { border-radius: 1rem; }
+      .theme-toggle { width: 40px; height: 40px; top: 10px; right: 10px; font-size: 1rem; }
+      .back-to-top { width: 42px; height: 42px; bottom: 18px; right: 18px; font-size: 1rem; }
+      .toc-card ol { columns: 1; }
+      .code-block pre { font-size: 0.78rem; padding: 0.85rem; }
+    }
+    @media (max-width: 400px) {
+      .badge-code { font-size: 0.85rem; padding: 0.28rem 0.8rem; }
+      .prepared-by { font-size: 0.8rem; padding: 0.35rem 1rem; }
+      .social-links a { width: 36px; height: 36px; font-size: 0.9rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+    }
+    @media print {
+      .social-wrap, .footer-social, .badge-code, .theme-toggle, .back-to-top,
+      .progress-bar-top, .toc-card, .code-copy-btn { display: none !important; }
+      .header-card { background: #1e2b4f !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .note-card { box-shadow: none; page-break-inside: avoid; }
+      .code-block { background: #f4f4f4 !important; }
+      .code-block pre { color: #000 !important; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="progress-bar-top" id="progressBar" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+  <i class="fas fa-moon" id="themeIcon" aria-hidden="true"></i>
+</button>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
+  <i class="fas fa-arrow-up" aria-hidden="true"></i>
+</button>
+
+<a href="#module-content" class="visually-hidden-focusable">Skip to module content</a>
+
+<header role="banner" aria-label="Module header">
+  <div class="header-card text-center">
+    <div class="badge-code">
+      <i class="fas fa-database me-2" aria-hidden="true"></i>IT-507 · Module 12
+    </div>
+    <h1 class="display-6 fw-bold mt-2">Backup, Recovery &amp; Data Migration</h1>
+    <p class="lead mt-2 mb-3">Complete study notes · definitions, types, real-life examples, diagrams &amp; syntax</p>
+    <div class="prepared-by">
+      <i class="fas fa-chalkboard-teacher me-2" aria-hidden="true"></i>Prepared by <strong>Sir Ali Raza</strong>
+    </div>
+
+    <div class="social-wrap">
+      <p class="social-title"><i class="fas fa-share-nodes" aria-hidden="true"></i>Connect with Sir Ali Raza</p>
+      <ul class="social-links" aria-label="Social media and contact links">
+        <li><a class="gh" href="https://github.com/Ali-Raza-Muhammad-Iqbal" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub profile"><i class="fab fa-github" aria-hidden="true"></i></a></li>
+        <li><a class="li" href="https://www.linkedin.com/in/ali-raza-muhammad-iqbal" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn profile"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a></li>
+        <li><a class="gl" href="https://ali-raza-muhammad-iqbal.github.io" target="_blank" rel="noopener noreferrer" title="Portfolio / Website" aria-label="Personal website"><i class="fas fa-globe" aria-hidden="true"></i></a></li>
+        <li><a class="tt" href="https://www.tiktok.com/@ali_raza_muhammad_iqbal" target="_blank" rel="noopener noreferrer" title="TikTok" aria-label="TikTok profile"><i class="fab fa-tiktok" aria-hidden="true"></i></a></li>
+        <li><a class="fb" href="https://www.facebook.com/AliRazaMuhammadIqbal1" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook profile"><i class="fab fa-facebook-f" aria-hidden="true"></i></a></li>
+        <li><a class="ig" href="https://www.instagram.com/ali_raza_muhammad_iqbal" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram profile"><i class="fab fa-instagram" aria-hidden="true"></i></a></li>
+        <li><a class="x" href="https://x.com/Ali_Raza_Iqbal" target="_blank" rel="noopener noreferrer" title="X (Twitter)" aria-label="X (Twitter) profile"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+        <li><a class="yt" href="https://www.youtube.com/@Ali_Raza_Muhammad_Iqbal" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube channel"><i class="fab fa-youtube" aria-hidden="true"></i></a></li>
+        <li><a class="mail" href="mailto:Mr_Ali_Raza@yahoo.com" title="Email" aria-label="Send email"><i class="fas fa-envelope" aria-hidden="true"></i></a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main role="main" id="module-content">
+  <div class="container-fluid px-2 px-sm-3 px-md-4" style="max-width: 1280px; margin: 0 auto;">
+    <div class="row g-3 mt-2">
+
+      <div class="col-lg-3 col-xl-3 order-lg-1 order-2">
+        <nav class="toc-card" aria-label="Table of contents">
+          <h5><i class="fas fa-list-ul me-2" aria-hidden="true"></i>Module Contents</h5>
+          <ol>
+            <li><a href="#topic-12-1">Backup Types</a></li>
+            <li><a href="#topic-12-2">Backup Strategies &amp; Scheduling</a></li>
+            <li><a href="#topic-12-3">Recovery — Types &amp; Techniques</a></li>
+            <li><a href="#topic-12-4">Point-in-Time Recovery</a></li>
+            <li><a href="#topic-12-5">Restart &amp; Crash Recovery</a></li>
+            <li><a href="#topic-12-6">Export/Import &amp; ETL Basics</a></li>
+            <li><a href="#topic-12-7">Data Migration</a></li>
+            <li><a href="#topic-12-8">HA &amp; Disaster Recovery</a></li>
+          </ol>
+        </nav>
+      </div>
+
+      <div class="col-lg-9 col-xl-9 order-lg-2 order-1">
+
+        <!-- ============ TOPIC 12.1 ============ -->
+        <article class="note-card topic-section" id="topic-12-1">
+          <h3><span class="topic-number">12.1</span> Backup — Types (Full, Incremental, Differential)</h3>
+
+          <h4><i class="fas fa-book" aria-hidden="true"></i>Definition</h4>
+          <p>A <strong>backup</strong> is a copy of the database (and its log files) stored separately so it can be restored if the original is lost, corrupted, or compromised. Backups are the last line of defence — everything else (RAID, replication) is about <em>availability</em>; backups are about <em>recoverability</em>.</p>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>Types of Backups</h4>
+
+          <p><strong>1. Full Backup</strong></p>
+          <ul>
+            <li>Copies the entire database.</li>
+            <li>Baseline for all other backup types.</li>
+            <li>Slowest to run, largest in size, fastest to restore.</li>
+            <li>Typically weekly or monthly.</li>
+          </ul>
+
+          <p><strong>2. Incremental Backup</strong></p>
+          <ul>
+            <li>Copies only data changed since the <strong>last backup of any type</strong>.</li>
+            <li>Small and fast to create; slow to restore (need full + all incrementals in order).</li>
+            <li>Typically daily.</li>
+          </ul>
+
+          <p><strong>3. Differential Backup</strong></p>
+          <ul>
+            <li>Copies only data changed since the <strong>last full backup</strong>.</li>
+            <li>Larger than incremental (grows daily), but restore is faster (full + latest differential).</li>
+            <li>Typically daily.</li>
+          </ul>
+
+          <p><strong>4. Transaction Log Backup</strong></p>
+          <ul>
+            <li>Copies the transaction log records since the last log backup.</li>
+            <li>Enables point-in-time recovery (see Topic 12.4).</li>
+            <li>Essential for any database that must support zero-data-loss recovery.</li>
+          </ul>
+
+          <p><strong>5. Snapshot / Storage-Level Backup</strong></p>
+          <ul>
+            <li>Instant, storage-array-level copy (EBS snapshots, ZFS snapshots).</li>
+            <li>Very fast, but only as good as the underlying storage's consistency guarantees.</li>
+          </ul>
+
+          <h4><i class="fas fa-diagram-project" aria-hidden="true"></i>Diagram — Full, Incremental, Differential Over Time</h4>
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Backup types over a week: full, incremental, and differential">
+              <!-- Timeline -->
+              <line x1="40" y1="60" x2="660" y2="60" stroke="#1e2b4f" stroke-width="2"/>
+
+              <!-- Days -->
+              <text x="100" y="42" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">SUN</text>
+              <text x="180" y="42" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">MON</text>
+              <text x="260" y="42" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">TUE</text>
+              <text x="340" y="42" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">WED</text>
+              <text x="420" y="42" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">THU</text>
+              <text x="500" y="42" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">FRI</text>
+              <text x="580" y="42" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">SAT</text>
+
+              <!-- INCREMENTAL row -->
+              <text x="30" y="95" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#0d6efd">INCREMENTAL</text>
+              <rect x="60" y="75" width="80" height="35" rx="4" fill="#0d6efd" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="100" y="97" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">FULL</text>
+
+              <rect x="150" y="75" width="60" height="35" rx="4" fill="#198754" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="180" y="97" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">INC</text>
+
+              <rect x="230" y="75" width="60" height="35" rx="4" fill="#198754" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="260" y="97" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">INC</text>
+
+              <rect x="310" y="75" width="60" height="35" rx="4" fill="#198754" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="340" y="97" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">INC</text>
+
+              <rect x="390" y="75" width="60" height="35" rx="4" fill="#198754" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="420" y="97" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">INC</text>
+
+              <rect x="470" y="75" width="60" height="35" rx="4" fill="#198754" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="500" y="97" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">INC</text>
+
+              <rect x="550" y="75" width="60" height="35" rx="4" fill="#198754" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="580" y="97" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">INC</text>
+
+              <text x="350" y="130" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">Restore needs: SUN full + every INC in order (up to 7 files)</text>
+
+              <!-- DIFFERENTIAL row -->
+              <text x="30" y="185" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#b07d00">DIFFERENTIAL</text>
+              <rect x="60" y="165" width="80" height="35" rx="4" fill="#0d6efd" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="100" y="187" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">FULL</text>
+
+              <rect x="150" y="165" width="60" height="35" rx="4" fill="#ffc107" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="180" y="187" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">DIFF</text>
+
+              <rect x="230" y="165" width="60" height="35" rx="4" fill="#ffc107" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="260" y="187" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">DIFF</text>
+
+              <rect x="310" y="165" width="60" height="35" rx="4" fill="#ffc107" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="340" y="187" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">DIFF</text>
+
+              <rect x="390" y="165" width="60" height="35" rx="4" fill="#ffc107" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="420" y="187" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">DIFF</text>
+
+              <rect x="470" y="165" width="60" height="35" rx="4" fill="#ffc107" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="500" y="187" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">DIFF</text>
+
+              <rect x="550" y="165" width="60" height="35" rx="4" fill="#ffc107" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="580" y="187" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">DIFF</text>
+
+              <text x="350" y="220" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">Restore needs: SUN full + latest DIFF only (2 files)</text>
+
+              <!-- Comparison bottom -->
+              <rect x="40" y="245" width="620" height="60" rx="8" fill="#eef3fc" stroke="#1e2b4f" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="60" y="270" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78"><tspan font-weight="700">Incremental:</tspan> fast backup, slow restore — good when storage is tight.</text>
+              <text x="60" y="288" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78"><tspan font-weight="700">Differential:</tspan> slower backup, faster restore — good when restore speed matters.</text>
+            </svg>
+            <div class="diagram-caption">Figure 12.1 — Incremental vs differential: which changes each backup contains</div>
+          </div>
+
+          <h4><i class="fas fa-code" aria-hidden="true"></i>Syntax — All three backup types (PostgreSQL)</h4>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-terminal" aria-hidden="true"></i> Bash — pg_dump / pg_basebackup</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy bash code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code># ---------- FULL backup (logical, per database) ----------
+pg_dump -h localhost -U postgres -Fc companydb &gt; /backups/full_2025_01_15.dump
+
+# FULL backup (physical, whole cluster — needed for PITR)
+pg_basebackup -h localhost -U repl -D /backups/base -Ft -z -P
+
+# ---------- INCREMENTAL backup (only changed WAL segments) ----------
+# PostgreSQL: incremental backups are done via WAL archiving
+# 1. Enable WAL archiving (postgresql.conf):
+#   wal_level = replica
+#   archive_mode = on
+#   archive_command = 'cp %p /backups/wal/%f'
+# 2. WAL segments are continuously shipped to /backups/wal/
+
+# 3. To back up INCREMENTALLY, take a periodic WAL-archive-only backup
+#    after the last basebackup — the WAL archive IS the incremental set
+
+# ---------- DIFFERENTIAL backup ----------
+# PostgreSQL doesn't have a "differential" mode like SQL Server.
+# Approximations:
+#   · pg_dump --format=d --jobs=4 (parallel dump)
+#   · WAL-based PITR covers everything since the last basebackup (like diff)
+#   · pgBackRest supports incremental and differential (recommended tool)
+pgbackrest --stanza=company --type=diff backup</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-terminal" aria-hidden="true"></i> Bash — MySQL (mysqldump / xtrabackup)</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy bash code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code># ---------- FULL backup ----------
+mysqldump --single-transaction --routines --triggers --events \
+    -u root -p companydb &gt; /backups/full_2025_01_15.sql
+
+# FULL physical backup with Percona XtraBackup (hot backup)
+xtrabackup --backup --target-dir=/backups/full --user=root --password=...
+
+# ---------- INCREMENTAL backup (XtraBackup) ----------
+xtrabackup --backup --target-dir=/backups/inc1 \
+    --incremental-basedir=/backups/full \
+    --user=root --password=...
+
+# ---------- DIFFERENTIAL backup ----------
+# XtraBackup's "incremental from last full" is effectively a differential
+xtrabackup --backup --target-dir=/backups/diff \
+    --incremental-basedir=/backups/full \
+    --user=root --password=...
+
+# ---------- Prepare (apply logs) before restore ----------
+xtrabackup --prepare --target-dir=/backups/full
+xtrabackup --prepare --apply-log-only --target-dir=/backups/full
+xtrabackup --prepare --target-dir=/backups/full \
+    --incremental-dir=/backups/inc1
+
+# ---------- Restore ----------
+xtrabackup --copy-back --target-dir=/backups/full</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-database" aria-hidden="true"></i> SQL — SQL Server (all three types)</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy SQL code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code>-- Set full recovery model (needed for differential + log backups)
+ALTER DATABASE CompanyDB SET RECOVERY FULL;
+
+-- FULL backup
+BACKUP DATABASE CompanyDB
+    TO DISK = 'D:\Backups\CompanyDB_full.bak'
+    WITH INIT, COMPRESSION, CHECKSUM;
+
+-- DIFFERENTIAL backup
+BACKUP DATABASE CompanyDB
+    TO DISK = 'D:\Backups\CompanyDB_diff.bak'
+    WITH DIFFERENTIAL, INIT, COMPRESSION;
+
+-- INCREMENTAL via LOG backup (SQL Server has no "incremental" type;
+-- transaction log backups provide the same effect for PITR)
+BACKUP LOG CompanyDB
+    TO DISK = 'D:\Backups\CompanyDB_log.trn'
+    WITH INIT, COMPRESSION;</code></pre>
+          </div>
+
+          <div class="example-box">
+            <strong><i class="fas fa-lightbulb" aria-hidden="true"></i>Simple Example</strong>
+            <p class="mb-1">Sunday: full backup (100 GB).</p>
+            <p class="mb-1">Monday: 5 GB changed. Incremental = 5 GB. Differential = 5 GB.</p>
+            <p class="mb-1">Tuesday: another 5 GB changed. Incremental = 5 GB. Differential = 10 GB (Mon + Tue).</p>
+            <p class="mb-0">Wednesday: 20 GB changed total since Sunday. Incremental = 5 GB (only Wed's changes). Differential = 20 GB.</p>
+          </div>
+
+          <div class="real-life-box">
+            <strong><i class="fas fa-briefcase" aria-hidden="true"></i>Real-Life Use Case</strong>
+            <p class="mb-0">An e-commerce company takes a <strong>full backup every Sunday</strong>, <strong>differential backups daily</strong>, and <strong>log backups every 15 minutes</strong>. If a server crashes on Wednesday at 2:47 PM, they restore the Sunday full + Tuesday's differential + Wednesday's log backups up to 2:45 PM — losing only 2 minutes of data (RPO = 2 min).</p>
+          </div>
+
+          <div class="warning-box">
+            <strong><i class="fas fa-exclamation-triangle" aria-hidden="true"></i>Backups on the same server aren't backups</strong>
+            <p class="mb-0">If your backup sits on the same disk as the database, a disk failure destroys both. Always store backups on <strong>separate storage</strong> and replicate them <strong>offsite or to another region</strong>. Follow the 3-2-1 rule: <em>3 copies, on 2 different media, with 1 offsite</em>.</p>
+          </div>
+        </article>
+
+        <!-- ============ TOPIC 12.2 ============ -->
+        <article class="note-card topic-section" id="topic-12-2">
+          <h3><span class="topic-number">12.2</span> Backup Strategies and Scheduling</h3>
+
+          <h4><i class="fas fa-book" aria-hidden="true"></i>Definition</h4>
+          <p>A <strong>backup strategy</strong> is the overall plan for what to back up, how often, where to store it, and how to verify and restore it. A strategy that only exists on paper (not automated and not tested) is worse than nothing, because it gives false confidence.</p>
+
+          <h4><i class="fas fa-star" aria-hidden="true"></i>Key Metrics — RPO and RTO</h4>
+          <ul>
+            <li><strong>RPO (Recovery Point Objective)</strong> — how much data can you afford to lose? (e.g., "at most 15 minutes of transactions").</li>
+            <li><strong>RTO (Recovery Time Objective)</strong> — how long can the restore take? (e.g., "back online within 1 hour").</li>
+            <li>These two numbers drive everything else: frequency, storage tier, HA topology.</li>
+          </ul>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>Common Backup Strategies</h4>
+
+          <p><strong>1. Weekly Full + Daily Differential + 15-min Logs</strong></p>
+          <ul>
+            <li>Classic balanced strategy.</li>
+            <li>RPO: 15 min. RTO: ~1 hour.</li>
+            <li>Best for: OLTP systems with moderate size.</li>
+          </ul>
+
+          <p><strong>2. Weekly Full + Daily Incremental + Hourly Logs</strong></p>
+          <ul>
+            <li>Less storage (incrementals are small) but slower restore.</li>
+            <li>RPO: 1 hour. RTO: ~2–4 hours.</li>
+            <li>Best for: large DBs where storage cost dominates.</li>
+          </ul>
+
+          <p><strong>3. Continuous WAL Archiving + Base Backup</strong></p>
+          <ul>
+            <li>PostgreSQL-style: continuous shipping of WAL; base backups taken periodically.</li>
+            <li>RPO: seconds. RTO: minutes to hours depending on DB size.</li>
+            <li>Best for: high-criticality systems (banking, healthcare).</li>
+          </ul>
+
+          <p><strong>4. Snapshot-Based</strong></p>
+          <ul>
+            <li>Storage-array snapshots every hour (or even minutes).</li>
+            <li>Very fast backup; instant restore.</li>
+            <li>Best for: large data warehouses, dev/test environments.</li>
+          </ul>
+
+          <p><strong>5. Continuous Data Protection (CDP)</strong></p>
+          <ul>
+            <li>Capture every write and replay to any point in time.</li>
+            <li>Expensive; used in financial trading systems.</li>
+          </ul>
+
+          <h4><i class="fas fa-star" aria-hidden="true"></i>Best-Practice Checklist</h4>
+          <ul>
+            <li>✅ <strong>3-2-1 rule</strong> — 3 copies, on 2 media types, at least 1 offsite.</li>
+            <li>✅ <strong>Encryption at rest</strong> — backups contain sensitive data too.</li>
+            <li>✅ <strong>Integrity checks</strong> — verify checksums after every backup.</li>
+            <li>✅ <strong>Tested restores</strong> — restore a sample every week to a scratch environment.</li>
+            <li>✅ <strong>Retention policy</strong> — keep daily, weekly, monthly, and yearly (per compliance).</li>
+            <li>✅ <strong>Automation + alerting</strong> — never rely on manual backups.</li>
+            <li>✅ <strong>Immutability</strong> — S3 Object Lock, WORM tape, to defend against ransomware.</li>
+            <li>✅ <strong>Documented runbook</strong> — every step to restore, updated quarterly.</li>
+          </ul>
+
+          <h4><i class="fas fa-diagram-project" aria-hidden="true"></i>Diagram — 3-2-1 Backup Architecture</h4>
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3-2-1 backup rule: 3 copies, 2 media, 1 offsite">
+              <!-- Production -->
+              <text x="175" y="25" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#1e2b4f">PRIMARY (Production DB)</text>
+
+              <rect x="40" y="45" width="270" height="60" rx="6" fill="#1e2b4f" stroke="#ffc107" stroke-width="2"/>
+              <text x="175" y="75" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#fff">Production Server</text>
+              <text x="175" y="93" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#ffc107">Live database</text>
+
+              <!-- Arrow to local backup -->
+              <line x1="175" y1="105" x2="175" y2="135" stroke="#0d6efd" stroke-width="2"/>
+              <text x="200" y="125" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#0d6efd">nightly copy</text>
+
+              <!-- Copy 1: local on-prem -->
+              <rect x="40" y="135" width="270" height="55" rx="6" fill="#0d6efd" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="175" y="158" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#fff">Copy 1 — On-Prem Server</text>
+              <text x="175" y="176" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">Media: local disk</text>
+
+              <!-- Arrow to remote backup -->
+              <line x1="175" y1="190" x2="175" y2="220" stroke="#0d6efd" stroke-width="2"/>
+
+              <!-- Copy 2: offsite -->
+              <rect x="40" y="220" width="270" height="55" rx="6" fill="#198754" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="175" y="243" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#fff">Copy 2 — Offsite Region</text>
+              <text x="175" y="261" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">Media: S3 (different region)</text>
+
+              <text x="175" y="295" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-style="italic" fill="#7a8bab">Survives: disk failure, fire, ransomware</text>
+
+              <!-- Copy 3: archive -->
+              <text x="525" y="25" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#1e2b4f">LONG-TERM ARCHIVE</text>
+
+              <rect x="380" y="45" width="290" height="60" rx="6" fill="#ffc107" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="525" y="68" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1e2b4f">Copy 3 — Cold Storage</text>
+              <text x="525" y="86" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">Media: Glacier / tape</text>
+              <text x="525" y="100" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">Immutable (WORM)</text>
+
+              <rect x="380" y="130" width="290" height="145" rx="6" fill="#eef3fc" stroke="#1e2b4f" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="525" y="155" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1e2b4f">Retention (typical)</text>
+              <text x="405" y="178" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">· Daily: 30 days</text>
+              <text x="405" y="198" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">· Weekly: 3 months</text>
+              <text x="405" y="218" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">· Monthly: 1 year</text>
+              <text x="405" y="238" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">· Yearly: 7 years (compliance)</text>
+
+              <text x="525" y="295" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-style="italic" fill="#7a8bab">3 copies · 2 media · 1 offsite</text>
+            </svg>
+            <div class="diagram-caption">Figure 12.2 — 3-2-1 backup: 3 copies, on 2 media types, 1 offsite</div>
+          </div>
+
+          <h4><i class="fas fa-code" aria-hidden="true"></i>Syntax — Automating a full backup strategy</h4>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-terminal" aria-hidden="true"></i> Bash — PostgreSQL full backup script</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy bash code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code>#!/bin/bash
+# /usr/local/bin/pg_full_backup.sh
+set -euo pipefail
+
+DATE=$(date +%Y_%m_%d)
+BACKUP_DIR="/backups/postgres"
+S3_BUCKET="s3://company-db-backups/postgres/$DATE"
+LOG="/var/log/pg_full_backup.log"
+
+echo "[$(date)] Starting full backup" &gt;&gt; "$LOG"
+
+# 1. Full logical backup
+pg_dump -h localhost -U postgres -Fc -Z 9 companydb \
+    &gt; "$BACKUP_DIR/full_$DATE.dump"
+
+# 2. Verify the file is valid (fast check — pg_restore --list)
+pg_restore --list "$BACKUP_DIR/full_$DATE.dump" &gt; /dev/null || {
+    echo "[$(date)] Backup VERIFICATION FAILED" | tee -a "$LOG"
+    exit 1
+}
+
+# 3. Compute checksum
+sha256sum "$BACKUP_DIR/full_$DATE.dump" &gt; "$BACKUP_DIR/full_$DATE.sha256"
+
+# 4. Upload to S3 (different region, encrypted)
+aws s3 cp "$BACKUP_DIR/full_$DATE.dump"   "$S3_BUCKET/" --sse AES256
+aws s3 cp "$BACKUP_DIR/full_$DATE.sha256" "$S3_BUCKET/"
+
+# 5. Prune local copies older than 7 days
+find "$BACKUP_DIR" -type f -mtime +7 -delete
+
+echo "[$(date)] Full backup DONE — uploaded to $S3_BUCKET" &gt;&gt; "$LOG"</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-terminal" aria-hidden="true"></i> Bash — WAL archiving (continuous incremental)</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy bash code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code># postgresql.conf — enable continuous WAL archiving
+wal_level = replica
+archive_mode = on
+archive_command = 'test ! -f /backups/wal/%f &amp;&amp; cp %p /backups/wal/%f'
+archive_timeout = 300         # force a WAL switch every 5 minutes if idle
+
+# After editing, restart PostgreSQL
+# sudo systemctl restart postgresql
+
+# Ship WAL segments to S3 every hour
+0 * * * *   aws s3 sync /backups/wal/ s3://company-db-wal/ --sse AES256 &gt;&gt; /var/log/wal_sync.log 2>&1
+
+# Verify a WAL segment uploaded successfully
+aws s3 ls s3://company-db-wal/ | tail -5</code></pre>
+          </div>
+
+          <div class="example-box">
+            <strong><i class="fas fa-lightbulb" aria-hidden="true"></i>Simple Example</strong>
+            <p class="mb-0"><strong>Strategy for a mid-sized SaaS:</strong> full backup every Sunday at 2 AM; differential backups daily at 2 AM; WAL archiving every 5 minutes to S3. RPO = 5 min. RTO = 45 min. Retention: 30 daily, 12 monthly, 7 yearly. Tested restores every month to a scratch instance.</p>
+          </div>
+
+          <div class="real-life-box">
+            <strong><i class="fas fa-briefcase" aria-hidden="true"></i>Real-Life Use Case</strong>
+            <p class="mb-0"><strong>Banks</strong> require RPO near zero — they use continuous WAL archiving plus synchronous replication to a standby DB. <strong>E-commerce</strong> can tolerate 5–15 min RPO — daily diff + WAL works. <strong>Analytics</strong> warehouses often accept 24 hr RPO — nightly snapshots suffice. Every industry has its own balance of cost vs. data loss tolerance.</p>
+          </div>
+
+          <div class="warning-box">
+            <strong><i class="fas fa-exclamation-triangle" aria-hidden="true"></i>Untested backups are not backups</strong>
+            <p class="mb-0">A backup that has never been restored is a hypothesis, not a fact. Test restores at least monthly. Many organizations have discovered — during an outage — that their backups were corrupted or contained only partial data. Don't be one of them.</p>
+          </div>
+        </article>
+
+        <!-- ============ TOPIC 12.3 ============ -->
+        <article class="note-card topic-section" id="topic-12-3">
+          <h3><span class="topic-number">12.3</span> Recovery — Types and Techniques</h3>
+
+          <h4><i class="fas fa-book" aria-hidden="true"></i>Definition</h4>
+          <p><strong>Recovery</strong> is the process of bringing the database back to a correct state after a failure — restoring the data, replaying logs, and verifying integrity. There are multiple recovery scenarios, each with its own technique.</p>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>Types of Recovery</h4>
+
+          <p><strong>1. Complete Recovery</strong></p>
+          <ul>
+            <li>Restore the most recent full backup + all subsequent logs up to the current point.</li>
+            <li>The database returns to the state it was in <em>just before</em> the failure.</li>
+            <li>Used for: hardware failure, accidental deletion of rows, DB corruption.</li>
+          </ul>
+
+          <p><strong>2. Point-in-Time Recovery (PITR)</strong></p>
+          <ul>
+            <li>Restore to a specific timestamp, not to "now."</li>
+            <li>Used to: undo an accidental mass delete, recover from a bad deploy, restore a specific transaction state. (More in Topic 12.4.)</li>
+          </ul>
+
+          <p><strong>3. Crash Recovery</strong></p>
+          <ul>
+            <li>Automatic on DBMS restart after a crash.</li>
+            <li>Replays the WAL: redo committed transactions, undo uncommitted. (More in Topic 12.5.)</li>
+          </ul>
+
+          <p><strong>4. Media Recovery</strong></p>
+          <ul>
+            <li>Restore from backup because a disk is destroyed.</li>
+            <li>Combines restore + log replay (like complete recovery, but from a media failure).</li>
+          </ul>
+
+          <p><strong>5. Logical Recovery</strong></p>
+          <ul>
+            <li>Restore a subset of data — a single table, a single database, a single tenant.</li>
+            <li>Used when only part of the data was damaged.</li>
+            <li>Technique: restore to a scratch instance, then <code class="inline">INSERT INTO main SELECT ... FROM scratch</code>.</li>
+          </ul>
+
+          <h4><i class="fas fa-diagram-project" aria-hidden="true"></i>Diagram — Recovery Scenarios</h4>
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four recovery scenarios: full, PITR, crash, logical">
+              <!-- Timeline -->
+              <line x1="40" y1="200" x2="660" y2="200" stroke="#1e2b4f" stroke-width="2"/>
+
+              <!-- Markers -->
+              <line x1="100" y1="190" x2="100" y2="215" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="100" y="230" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#1e2b4f">Sun (full)</text>
+
+              <line x1="240" y1="190" x2="240" y2="215" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="240" y="230" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#1e2b4f">Mon (diff)</text>
+
+              <line x1="380" y1="190" x2="380" y2="215" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="380" y="230" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#1e2b4f">Tue (diff)</text>
+
+              <line x1="480" y1="190" x2="480" y2="215" stroke="#d9534f" stroke-width="2"/>
+              <text x="480" y="230" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#d9534f" font-weight="700">Bad deploy</text>
+
+              <line x1="600" y1="190" x2="600" y2="215" stroke="#d9534f" stroke-width="2"/>
+              <text x="600" y="230" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#d9534f" font-weight="700">Crash</text>
+
+              <!-- Scenario 1 -->
+              <text x="120" y="30" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#0d6efd">1. COMPLETE RECOVERY</text>
+              <text x="120" y="50" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">· Restore full + latest diff + logs</text>
+              <text x="120" y="68" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">· DB back to state at crash point</text>
+              <rect x="100" y="80" width="490" height="15" rx="3" fill="#0d6efd" opacity="0.3"/>
+              <text x="345" y="92" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#fff" font-weight="700">Replay all the way to now</text>
+
+              <!-- Scenario 2 -->
+              <text x="120" y="115" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#b07d00">2. POINT-IN-TIME RECOVERY (PITR)</text>
+              <text x="120" y="135" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">· Restore full + diff + logs up to a specific moment</text>
+              <text x="120" y="153" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">· Useful when you know exactly when the bad thing happened</text>
+              <rect x="100" y="165" width="365" height="15" rx="3" fill="#ffc107" opacity="0.5"/>
+              <text x="282" y="177" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#1e2b4f" font-weight="700">Restore up to (bad deploy − 1 second)</text>
+
+              <!-- Scenario 3 -->
+              <text x="120" y="260" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#d9534f">3. CRASH RECOVERY</text>
+              <text x="120" y="280" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">· Automatic after restart — DBMS replays WAL (redo/undo)</text>
+              <text x="120" y="298" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">· No manual action needed; the DB is self-healing</text>
+
+              <!-- Scenario 4 -->
+              <text x="120" y="320" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#198754">4. LOGICAL RECOVERY</text>
+              <text x="120" y="338" font-family="Segoe UI, sans-serif" font-size="10" fill="#4a5a78">· Restore to a scratch instance, then copy specific rows back</text>
+            </svg>
+            <div class="diagram-caption">Figure 12.3 — Four recovery scenarios mapped onto the same backup timeline</div>
+          </div>
+
+          <h4><i class="fas fa-code" aria-hidden="true"></i>Syntax — Recovery commands</h4>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-terminal" aria-hidden="true"></i> Bash — PostgreSQL complete recovery</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy bash code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code># Complete recovery scenario: server crashed, need to restore to latest state.
+
+# 1. Stop the DBMS
+sudo systemctl stop postgresql
+
+# 2. Wipe the current data directory (or move it aside)
+sudo mv /var/lib/postgresql/15/main /var/lib/postgresql/15/main_old
+
+# 3. Restore the latest full backup
+sudo -u postgres pg_basebackup -D /var/lib/postgresql/15/main \
+    -h backup-host -U repl -Ft -z -P
+
+# 4. Configure WAL replay
+echo "restore_command = 'aws s3 cp s3://company-db-wal/%f %p'" \
+    &gt;&gt; /var/lib/postgresql/15/main/postgresql.auto.conf
+
+touch /var/lib/postgresql/15/main/recovery.signal
+
+# 5. Start the DBMS — recovery runs automatically
+sudo systemctl start postgresql
+
+# 6. Verify recovery completed
+sudo -u postgres psql -c "SELECT pg_is_in_recovery();"
+# → f (false) means the DB is out of recovery, accepting writes
+
+# 7. Verify data integrity
+sudo -u postgres psql -d companydb -c "SELECT COUNT(*) FROM orders;"
+sudo -u postgres psql -d companydb -c "SELECT SUM(balance) FROM accounts;"</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-terminal" aria-hidden="true"></i> Bash — Logical recovery (single table)</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy bash code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code># Scenario: someone deleted all rows from `products` at 3:15 PM.
+# Only that table needs to be recovered; the rest of the DB is fine.
+
+# 1. Spin up a scratch instance from the most recent full backup
+createdb scratch_companydb
+pg_restore -d scratch_companydb /backups/full_2025_01_15.dump
+
+# 2. Roll the scratch forward to 3:14:59 PM (just before the delete)
+#    using PITR — see Topic 12.4 for the exact recovery.conf
+#    (or replay WAL to that point in the scratch instance)
+
+# 3. Dump just the products table from the scratch instance
+pg_dump -h scratch-host -U postgres -t products scratch_companydb \
+    &gt; /tmp/products_recovered.sql
+
+# 4. Restore the dump into the live DB
+psql -h prod-host -U postgres -d companydb &lt; /tmp/products_recovered.sql
+
+# 5. Verify
+psql -h prod-host -U postgres -d companydb -c "SELECT COUNT(*) FROM products;"
+# → matches the count from before 3:15 PM
+
+# 6. Clean up the scratch instance
+dropdb scratch_companydb</code></pre>
+          </div>
+
+          <div class="example-box">
+            <strong><i class="fas fa-lightbulb" aria-hidden="true"></i>Simple Example</strong>
+            <p class="mb-0">A developer accidentally runs <code class="inline">DELETE FROM orders</code> at 3:15 PM without a WHERE clause. The DBA: (1) determines the exact time of the delete; (2) restores a scratch copy of the DB and replays WAL to 3:14:59 PM; (3) dumps the <code class="inline">orders</code> table from the scratch copy; (4) loads it into production. Total downtime: 30 minutes. Data lost: only the 1 second between the restore point and the crash (plus the deleted rows if the DB is still running).</p>
+          </div>
+
+          <div class="real-life-box">
+            <strong><i class="fas fa-briefcase" aria-hidden="true"></i>Real-Life Use Case</strong>
+            <p class="mb-0"><strong>GitLab</strong> famously suffered a 2017 incident where a mistaken <code class="inline">rm -rf</code> wiped 6 hours of production data. Their backups (5 different mechanisms) were all broken or incomplete — they restored from a lucky staging snapshot taken 6 hours earlier. It took them 18 hours to fully recover. After that, GitLab invested heavily in tested recovery procedures. Every DBA learns the same lesson — often the hard way.</p>
+          </div>
+
+          <div class="warning-box">
+            <strong><i class="fas fa-exclamation-triangle" aria-hidden="true"></i>Recovery time is proportional to data size</strong>
+            <p class="mb-0">A 2 TB database takes hours to restore from backup, no matter how fast your disks. This is why RTOs are hard to meet for large DBs — you need HA (Topic 12.8) with hot standbys, not just backups, for fast recovery.</p>
+          </div>
+        </article>
+
+        <!-- ============ TOPIC 12.4 ============ -->
+        <article class="note-card topic-section" id="topic-12-4">
+          <h3><span class="topic-number">12.4</span> Point-in-Time Recovery</h3>
+
+          <h4><i class="fas fa-book" aria-hidden="true"></i>Definition</h4>
+          <p><strong>Point-in-Time Recovery (PITR)</strong> is a technique that restores a database to a specific timestamp in its history — not just "the most recent backup." PITR is how you undo a bad deploy or a mistaken <code class="inline">DELETE</code> without losing everything since the last full backup.</p>
+
+          <h4><i class="fas fa-star" aria-hidden="true"></i>How PITR Works</h4>
+          <ol>
+            <li>Restore the most recent full backup (or basebackup).</li>
+            <li>Replay the WAL (or redo) logs from the point of the backup to the target time.</li>
+            <li>Stop replay at the specified target — <strong>time</strong>, <strong>LSN</strong> (log sequence number), <strong>transaction ID</strong>, or <strong>named restore point</strong>.</li>
+            <li>Promote the database to primary, ready for use.</li>
+          </ol>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>Recovery Targets</h4>
+          <ul>
+            <li><strong>By timestamp:</strong> <code class="inline">2025-01-15 14:30:00</code> — most intuitive.</li>
+            <li><strong>By LSN:</strong> <code class="inline">0/3000000</code> — precise, tied to the log record.</li>
+            <li><strong>By transaction ID:</strong> <code class="inline">12345</code> — useful when you know the bad transaction's ID.</li>
+            <li><strong>Named restore point:</strong> created explicitly before a risky operation ("before_deploy_2025_01_15").</li>
+            <li><strong>By XID (transaction ID) exclusion:</strong> restore everything except a specific bad transaction.</li>
+          </ul>
+
+          <h4><i class="fas fa-diagram-project" aria-hidden="true"></i>Diagram — PITR Timeline</h4>
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PITR: restore to a target time before a bad delete">
+              <!-- Timeline -->
+              <line x1="60" y1="180" x2="660" y2="180" stroke="#1e2b4f" stroke-width="3"/>
+
+              <!-- Events -->
+              <circle cx="140" cy="180" r="10" fill="#0d6efd" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="140" y="155" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#0d6efd">Full Backup</text>
+              <text x="140" y="210" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">Mon 2 AM</text>
+
+              <circle cx="260" cy="180" r="8" fill="#198754" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="260" y="215" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">+ WAL</text>
+
+              <circle cx="380" cy="180" r="8" fill="#198754" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="380" y="215" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">+ WAL</text>
+
+              <circle cx="470" cy="180" r="10" fill="#ffc107" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="470" y="155" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#b07d00">TARGET</text>
+              <text x="470" y="210" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">Tue 14:59:59</text>
+
+              <circle cx="560" cy="180" r="10" fill="#d9534f" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="560" y="155" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#d9534f">Bad DELETE</text>
+              <text x="560" y="210" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">Tue 15:00:00</text>
+
+              <circle cx="650" cy="180" r="10" fill="#1e2b4f" stroke="#d9534f" stroke-width="2"/>
+              <text x="650" y="155" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">NOW</text>
+              <text x="650" y="210" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">Tue 15:05</text>
+
+              <!-- Restore range highlighted -->
+              <rect x="140" y="240" width="330" height="20" rx="4" fill="#0d6efd" opacity="0.3"/>
+              <text x="305" y="255" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#1e2b4f">Replay WAL from backup → TARGET</text>
+
+              <!-- Notes -->
+              <text x="380" y="290" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" fill="#4a5a78">DB is now in the state it was in <tspan font-weight="700">just before</tspan> the bad DELETE</text>
+              <text x="380" y="308" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-style="italic" fill="#7a8bab">The 1 second between TARGET and the DELETE is the trade-off — you lose only that</text>
+            </svg>
+            <div class="diagram-caption">Figure 12.4 — PITR: replay WAL from backup to a target moment</div>
+          </div>
+
+          <h4><i class="fas fa-code" aria-hidden="true"></i>Syntax — PITR in PostgreSQL</h4>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-terminal" aria-hidden="true"></i> Bash — PITR by timestamp</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy bash code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code># Scenario: bad DELETE at 15:00:00 on 2025-01-15. Restore to 14:59:59.
+
+# 1. Stop the DBMS
+sudo systemctl stop postgresql
+
+# 2. Wipe/move the data directory
+sudo mv /var/lib/postgresql/15/main /var/lib/postgresql/15/main_old
+
+# 3. Restore the latest basebackup
+sudo -u postgres pg_basebackup -D /var/lib/postgresql/15/main \
+    -h backup-host -U repl -Ft -z -P
+
+# 4. Configure recovery target in postgresql.auto.conf
+cat &gt;&gt; /var/lib/postgresql/15/main/postgresql.auto.conf &lt;&lt;EOF
+restore_command = 'aws s3 cp s3://company-db-wal/%f %p'
+recovery_target_time = '2025-01-15 14:59:59+00'
+recovery_target_action = 'promote'
+EOF
+
+# 5. Signal recovery
+touch /var/lib/postgresql/15/main/recovery.signal
+
+# 6. Start PostgreSQL
+sudo systemctl start postgresql
+
+# 7. Watch the log for progress
+sudo tail -f /var/log/postgresql/postgresql-15-main.log
+# → "recovery stopping before commit of transaction ..."
+# → "database system is ready to accept connections"
+
+# 8. Verify you're on the recovered state
+sudo -u postgres psql -c "SELECT COUNT(*) FROM orders;"
+# → orders that existed at 14:59:59 are back
+
+# 9. Take a NEW full backup immediately
+pg_basebackup -D /backups/base_recovered -h localhost -U repl -Ft -z -P</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-terminal" aria-hidden="true"></i> Bash — PITR by XID exclusion (skip one bad transaction)</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy bash code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code># Very advanced: exclude a specific bad transaction ID during recovery.
+# Useful when a single bad transaction caused damage but you want to keep
+# everything else including transactions that came AFTER the bad one.
+
+# Find the bad transaction's XID (from logs, monitoring, or pre-crash state)
+# E.g., the bad DELETE was xid 12345.
+
+# Configure recovery
+cat &gt;&gt; /var/lib/postgresql/15/main/postgresql.auto.conf &lt;&lt;EOF
+restore_command = 'aws s3 cp s3://company-db-wal/%f %p'
+recovery_target_xid = '999999999'         # replay almost to the end
+recovery_target_inclusive = 'true'
+recovery_target_timeline = 'latest'
+recovery_target_action = 'promote'
+EOF
+
+# Then, after recovery, manually undo the effect of xid 12345
+# (e.g., re-insert the deleted rows from a logical restore)
+
+# Simpler alternative: restore to just before the bad xid, then replay
+# the good transactions that came after it via SQL re-application
+# (this is why well-designed apps log critical operations to an append-only
+#  business-audit table — it doubles as the "undo log" for expensive mistakes).</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-terminal" aria-hidden="true"></i> Bash — MySQL PITR (binary log)</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy bash code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code># MySQL PITR uses binary logs (mysql-bin.*)
+
+# 1. Restore the most recent full backup
+mysql -u root -p &lt; /backups/full_2025_01_15.sql
+
+# 2. Find the point in the binary logs before the bad event
+# Use mysqlbinlog to inspect around the target time
+mysqlbinlog --start-datetime='2025-01-15 14:50:00' \
+            --stop-datetime='2025-01-15 15:01:00' \
+            /var/log/mysql/mysql-bin.000042 | less
+
+# 3. Replay binary logs up to the target time
+mysqlbinlog --stop-datetime='2025-01-15 14:59:59' \
+            /var/log/mysql/mysql-bin.000042 | mysql -u root -p
+
+# If the bad event is in a later binlog file, apply previous ones first:
+mysqlbinlog /var/log/mysql/mysql-bin.000040 \
+            /var/log/mysql/mysql-bin.000041 | mysql -u root -p
+mysqlbinlog --stop-datetime='2025-01-15 14:59:59' \
+            /var/log/mysql/mysql-bin.000042 | mysql -u root -p
+
+# 4. Verify the recovery
+mysql -u root -p companydb -e "SELECT COUNT(*) FROM orders;"
+
+# 5. Point MySQL at a NEW binlog (prevent reuse of the bad binlog)
+mysql -u root -p -e "FLUSH LOGS;"</code></pre>
+          </div>
+
+          <div class="example-box">
+            <strong><i class="fas fa-lightbulb" aria-hidden="true"></i>Simple Example</strong>
+            <p class="mb-0">It's 3:05 PM. A bad deploy at 3:00 PM corrupted data. PITR: restore base backup + replay WAL up to 2:59:59 PM. Result: database shows the state just before the deploy. Data lost: 1 second of writes (2:59:59 to 3:00:00). Time to recover: ~30 minutes. Without PITR, you'd have restored from last night's full backup and lost 15 hours of data.</p>
+          </div>
+
+          <div class="real-life-box">
+            <strong><i class="fas fa-briefcase" aria-hidden="true"></i>Real-Life Use Case</strong>
+            <p class="mb-0"><strong>Shopify, GitHub, Stripe</strong> — every mature engineering organization has a documented PITR runbook. When someone runs a destructive query, PITR is the difference between a 30-minute incident and a multi-day outage. Some teams even <em>practice</em> PITR drills quarterly to make sure it works when they need it.</p>
+          </div>
+
+          <div class="info-box">
+            <strong><i class="fas fa-info-circle" aria-hidden="true"></i>PITR Requires Three Things</strong>
+            <ol class="mb-0">
+              <li><strong>Base backups</strong> taken regularly (full backup).</li>
+              <li><strong>WAL archiving enabled</strong> (or binary logs for MySQL).</li>
+              <li><strong>WAL archive in a durable, accessible location</strong> — off the primary server.</li>
+            </ol>
+          </div>
+        </article>
+
+        <!-- ============ TOPIC 12.5 ============ -->
+        <article class="note-card topic-section" id="topic-12-5">
+          <h3><span class="topic-number">12.5</span> Database Restart and Crash Recovery</h3>
+
+          <h4><i class="fas fa-book" aria-hidden="true"></i>Definition</h4>
+          <p><strong>Crash recovery</strong> is the automatic process by which the DBMS brings itself back to a consistent state after an unexpected shutdown — power loss, kernel panic, process kill. It happens every time the server restarts after a crash, and is the reason your WAL log (Topic 10.6) exists.</p>
+
+          <h4><i class="fas fa-star" aria-hidden="true"></i>What Happens During Crash Recovery</h4>
+          <ol>
+            <li><strong>Analysis</strong> — scan the log from the last checkpoint; identify active transactions at the time of crash.</li>
+            <li><strong>Redo</strong> — reapply the changes of <em>committed</em> transactions to ensure their changes are in the data files.</li>
+            <li><strong>Undo</strong> — roll back the changes of <em>uncommitted</em> transactions.</li>
+            <li><strong>Ready</strong> — the database opens for new connections.</li>
+          </ol>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>Scenario: Clean vs Crash Restart</h4>
+
+          <table class="notes-table">
+            <thead>
+              <tr><th>Aspect</th><th>Clean Shutdown</th><th>Crash</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Trigger</strong></td><td>Admin runs STOP / systemctl stop</td><td>Power loss, kill -9, OOM, panic</td></tr>
+              <tr><td><strong>Buffers</strong></td><td>Flushed to disk before stopping</td><td>Lost (only WAL is durable)</td></tr>
+              <tr><td><strong>Restart time</strong></td><td>Instant (nothing to recover)</td><td>Proportional to WAL since last checkpoint</td></tr>
+              <tr><td><strong>Data at risk</strong></td><td>None (flushed)</td><td>Uncommitted transactions (rolled back automatically)</td></tr>
+              <tr><td><strong>User impact</strong></td><td>Planned downtime</td><td>Unplanned — recovery adds to outage</td></tr>
+            </tbody>
+          </table>
+
+          <h4><i class="fas fa-diagram-project" aria-hidden="true"></i>Diagram — Crash Recovery Timeline</h4>
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crash recovery timeline: last checkpoint, crash, analysis, redo, undo, ready">
+              <!-- Timeline -->
+              <line x1="40" y1="80" x2="660" y2="80" stroke="#1e2b4f" stroke-width="2"/>
+
+              <!-- Markers -->
+              <circle cx="120" cy="80" r="8" fill="#0d6efd" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="120" y="62" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#0d6efd">Last checkpoint</text>
+              <text x="120" y="100" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">T1 running</text>
+
+              <circle cx="280" cy="80" r="8" fill="#198754" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="280" y="62" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#198754">T1 commit</text>
+
+              <circle cx="400" cy="80" r="8" fill="#b07d00" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="400" y="62" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#b07d00">T2 starts</text>
+
+              <circle cx="520" cy="80" r="10" fill="#d9534f" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="520" y="62" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#d9534f">CRASH</text>
+              <text x="520" y="100" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">T2 not committed</text>
+
+              <!-- Recovery phases below -->
+              <rect x="60" y="140" width="180" height="70" rx="6" fill="#ffc107" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="150" y="162" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1e2b4f">1. ANALYSIS</text>
+              <text x="150" y="180" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">Read log from checkpoint</text>
+              <text x="150" y="196" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">Identify active txns</text>
+              <text x="150" y="210" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" font-style="italic" fill="#b07d00">Active: T2</text>
+
+              <rect x="255" y="140" width="180" height="70" rx="6" fill="#198754" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="345" y="162" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#fff">2. REDO</text>
+              <text x="345" y="180" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">Reapply committed changes</text>
+              <text x="345" y="196" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">From last checkpoint to crash</text>
+              <text x="345" y="210" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" font-style="italic" fill="#b9cdf5">T1's changes persist</text>
+
+              <rect x="450" y="140" width="180" height="70" rx="6" fill="#d9534f" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="540" y="162" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#fff">3. UNDO</text>
+              <text x="540" y="180" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#fff">Roll back uncommitted txns</text>
+              <text x="540" y="196" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#fff">Using before-images</text>
+              <text x="540" y="210" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" font-style="italic" fill="#ffd5cf">T2 rolled back</text>
+
+              <!-- Final state -->
+              <rect x="120" y="245" width="460" height="60" rx="8" fill="#1e2b4f" stroke="#ffc107" stroke-width="2"/>
+              <text x="350" y="270" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#fff">4. READY — Database accepts connections</text>
+              <text x="350" y="290" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#b9cdf5">State = last committed transaction (T1's commit)</text>
+            </svg>
+            <div class="diagram-caption">Figure 12.5 — Crash recovery: Analysis → Redo → Undo → Ready</div>
+          </div>
+
+          <h4><i class="fas fa-code" aria-hidden="true"></i>Syntax — Triggering and observing crash recovery</h4>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-terminal" aria-hidden="true"></i> Bash — Simulate crash and observe recovery</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy bash code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code># ---------- Simulate a crash (in a TEST environment) ----------
+# Start a transaction, insert data, then kill -9 the DB process.
+
+# Session 1: start a transaction and insert
+psql -c "BEGIN; INSERT INTO accounts VALUES (999, 'ghost', 99999);"
+
+# Session 2 (root): simulate power loss
+sudo pkill -9 postgres
+# (This is CRASH — not a clean shutdown)
+
+# ---------- Observe recovery on restart ----------
+sudo systemctl start postgresql
+sudo tail -f /var/log/postgresql/postgresql-15-main.log
+
+# Expect to see:
+#   LOG: database system was interrupted; last known up at ...
+#   LOG: database system was not properly shut down; automatic recovery in progress
+#   LOG: redo starts at 0/3000000
+#   LOG: consistent recovery state reached at 0/300ABCD
+#   LOG: database system is ready to accept connections
+
+# ---------- Verify recovery worked ----------
+psql -c "SELECT * FROM accounts WHERE id = 999;"
+# → 0 rows (the uncommitted transaction was rolled back — ACID atomicity)
+
+psql -c "SELECT pg_is_in_recovery();"
+# → f (false) — recovered, accepting writes
+
+# ---------- Checkpoints and recovery tuning ----------
+# In postgresql.conf:
+#   checkpoint_timeout = 15min
+#   max_wal_size = 4GB
+
+# If a checkpoint happened 15 min before the crash, recovery replays ~15 min
+# of WAL — fast. If checkpoints are infrequent, recovery could take longer.
+
+# Force a checkpoint right before risky operations:
+psql -c "CHECKPOINT;"</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-terminal" aria-hidden="true"></i> Bash — MySQL crash recovery</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy bash code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code># MySQL (InnoDB) also does crash recovery via its redo log.
+# Same workflow:
+
+# 1. Crash
+sudo kill -9 $(pgrep mysqld)
+
+# 2. Restart
+sudo systemctl start mysql
+
+# 3. Watch recovery
+sudo tail -f /var/log/mysql/error.log
+
+# Expect:
+#   [Note] InnoDB: Starting crash recovery.
+#   [Note] InnoDB: Applying a batch of redo log records ...
+#   [Note] InnoDB: Rollback of non-prepared transactions completed.
+#   [Note] MySQL: ready for connections.
+
+# 4. Verify
+mysql -u root -p -e "SELECT * FROM companydb.accounts WHERE id = 999;"
+# → 0 rows (uncommitted rolled back)
+
+# 5. Check recovery time
+mysql -u root -p -e "SHOW ENGINE INNODB STATUS\G" | grep -A5 "Log sequence number"
+# Look at "Log sequence number" vs "Pages flushed up to" — the gap is how much WAL remains
+
+# ---------- Tuning crash recovery speed ----------
+# MySQL: innodb_flush_log_at_trx_commit = 1 (safest, slowest)
+#        innodb_log_file_size = 2G (larger = fewer checkpoints = faster recovery)
+#        innodb_checkpoint_freq = 100 (checkpoint every 100 dirty pages)</code></pre>
+          </div>
+
+          <div class="example-box">
+            <strong><i class="fas fa-lightbulb" aria-hidden="true"></i>Simple Example</strong>
+            <p class="mb-0">A server loses power at 3:15 AM. At that moment: T1 (a $100 transfer) had committed at 3:14:55. T2 (a $50 withdrawal) was in progress but not committed. After power restores, the DBMS starts: T1's changes are redone (money is at the transferred state), T2's changes are undone (money is as if the withdrawal never happened). Users see a consistent database, matching the last confirmed operation.</p>
+          </div>
+
+          <div class="real-life-box">
+            <strong><i class="fas fa-briefcase" aria-hidden="true"></i>Real-Life Use Case</strong>
+            <p class="mb-0"><strong>Every production database</strong> experiences crashes — power failures, kernel panics, cloud instance restarts. Crash recovery is what makes this a non-event: the DBMS auto-heals in seconds-to-minutes, and users see no data loss or inconsistency. Without crash recovery, every power blip would require manual restore from backup — a multi-hour outage.</p>
+          </div>
+
+          <div class="info-box">
+            <strong><i class="fas fa-info-circle" aria-hidden="true"></i>Recovery Time = WAL Since Last Checkpoint</strong>
+            <p class="mb-0">Frequent checkpoints → fast crash recovery (small WAL to replay). Infrequent checkpoints → slower recovery. The trade-off is I/O during normal operation. Tune <code class="inline">checkpoint_timeout</code> and <code class="inline">max_wal_size</code> based on your RTO (recovery time objective).</p>
+          </div>
+        </article>
+
+        <!-- ============ TOPIC 12.6 ============ -->
+        <article class="note-card topic-section" id="topic-12-6">
+          <h3><span class="topic-number">12.6</span> Moving Data — Export/Import, ETL Basics</h3>
+
+          <h4><i class="fas fa-book" aria-hidden="true"></i>Definition</h4>
+          <p><strong>Moving data</strong> is the process of extracting data from one place and loading it into another — for backup, migration, reporting, analytics, or integration. The two most common approaches are <strong>export/import</strong> (bulk dump/load) and <strong>ETL</strong> (Extract-Transform-Load).</p>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>Export/Import</h4>
+          <ul>
+            <li><strong>Logical export</strong> — SQL statements or CSV/JSON files that reconstruct the data.</li>
+            <li><strong>Physical export</strong> — copies of the binary data files (like a full backup).</li>
+            <li><strong>Use cases:</strong> backups, moving between DBMS versions, sharing data with external systems.</li>
+          </ul>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>ETL — Extract, Transform, Load</h4>
+          <ol>
+            <li><strong>Extract</strong> — pull data from source systems (databases, APIs, files).</li>
+            <li><strong>Transform</strong> — clean, deduplicate, normalize, enrich, aggregate.</li>
+            <li><strong>Load</strong> — write to the target (data warehouse, analytics DB).</li>
+          </ol>
+
+          <p>Modern variants:</p>
+          <ul>
+            <li><strong>ELT</strong> — load raw data first, transform later (common in cloud data warehouses like BigQuery, Snowflake).</li>
+            <li><strong>ETL vs ELT trade-off:</strong> ETL for strict schema, ELT for flexibility.</li>
+          </ul>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>Tools</h4>
+          <ul>
+            <li><strong>Database-native:</strong> pg_dump/pg_restore, mysqldump, expdp/impdp (Oracle), bcp (SQL Server).</li>
+            <li><strong>ETL frameworks:</strong> Apache Airflow, dbt, Talend, Informatica, AWS Glue, Fivetran, Airbyte.</li>
+            <li><strong>Streaming:</strong> Debezium (CDC), Kafka Connect, Maxwell.</li>
+            <li><strong>File formats:</strong> CSV, JSON, Parquet, Avro, ORC.</li>
+          </ul>
+
+          <h4><i class="fas fa-diagram-project" aria-hidden="true"></i>Diagram — ETL Pipeline</h4>
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ETL pipeline: sources → extract → transform → load → destination">
+              <!-- Sources -->
+              <rect x="20" y="80" width="130" height="55" rx="6" fill="#0d6efd" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="85" y="102" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">Production DB</text>
+              <text x="85" y="120" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">MySQL</text>
+
+              <rect x="20" y="150" width="130" height="55" rx="6" fill="#0d6efd" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="85" y="172" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">REST APIs</text>
+              <text x="85" y="190" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">Salesforce, Stripe</text>
+
+              <rect x="20" y="220" width="130" height="55" rx="6" fill="#0d6efd" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="85" y="242" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">Files</text>
+              <text x="85" y="260" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">CSV, S3, FTP</text>
+
+              <!-- Extract -->
+              <line x1="150" y1="108" x2="200" y2="150" stroke="#0d6efd" stroke-width="2"/>
+              <line x1="150" y1="178" x2="200" y2="170" stroke="#0d6efd" stroke-width="2"/>
+              <line x1="150" y1="248" x2="200" y2="190" stroke="#0d6efd" stroke-width="2"/>
+
+              <rect x="205" y="140" width="140" height="60" rx="8" fill="#ffc107" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="275" y="165" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1e2b4f">EXTRACT</text>
+              <text x="275" y="185" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">incremental · CDC</text>
+
+              <line x1="345" y1="170" x2="395" y2="170" stroke="#0d6efd" stroke-width="2"/>
+
+              <rect x="400" y="140" width="140" height="60" rx="8" fill="#198754" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="470" y="165" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#fff">TRANSFORM</text>
+              <text x="470" y="185" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">clean · dedupe · join</text>
+
+              <line x1="540" y1="170" x2="580" y2="170" stroke="#0d6efd" stroke-width="2"/>
+
+              <rect x="585" y="140" width="100" height="60" rx="8" fill="#d9534f" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="635" y="165" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#fff">LOAD</text>
+              <text x="635" y="185" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#fff">bulk insert</text>
+
+              <!-- Destination -->
+              <line x1="635" y1="200" x2="635" y2="240" stroke="#0d6efd" stroke-width="2"/>
+
+              <rect x="560" y="240" width="125" height="55" rx="6" fill="#1e2b4f" stroke="#ffc107" stroke-width="2"/>
+              <text x="622" y="262" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#fff">Data Warehouse</text>
+              <text x="622" y="280" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#ffc107">Snowflake, BigQuery</text>
+
+              <!-- Step numbers -->
+              <text x="275" y="130" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#0d6efd">1</text>
+              <text x="470" y="130" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#0d6efd">2</text>
+              <text x="635" y="130" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#0d6efd">3</text>
+
+              <!-- Bottom notes -->
+              <text x="350" y="320" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-style="italic" fill="#7a8bab">Typical ETL runs nightly; modern pipelines run continuously via CDC</text>
+            </svg>
+            <div class="diagram-caption">Figure 12.6 — ETL: extract from sources, transform, load into warehouse</div>
+          </div>
+
+          <h4><i class="fas fa-code" aria-hidden="true"></i>Syntax — Export and import</h4>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-terminal" aria-hidden="true"></i> Bash — PostgreSQL export/import</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy bash code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code># ---------- Export (dump) formats ----------
+
+# 1. Logical SQL dump (human-readable, portable)
+pg_dump companydb &gt; /tmp/companydb.sql
+
+# 2. Custom format (compressed, fastest restore, pg_restore)
+pg_dump -Fc companydb &gt; /tmp/companydb.dump
+
+# 3. Directory format (parallel restore)
+pg_dump -Fd -j 4 companydb -f /tmp/companydb_dir
+
+# 4. CSV export for a specific table (great for BI tools)
+psql -c "\copy (SELECT id, name, email FROM users) TO '/tmp/users.csv' CSV HEADER"
+
+# 5. Export with WHERE clause (subset)
+pg_dump -t orders --where="order_date >= '2025-01-01'" companydb &gt; /tmp/recent_orders.sql
+
+# ---------- Import (restore) ----------
+
+# 1. From a plain SQL file
+psql -d companydb -f /tmp/companydb.sql
+
+# 2. From custom format
+pg_restore -d companydb -j 4 /tmp/companydb.dump
+
+# 3. From directory format
+pg_restore -d companydb -j 4 /tmp/companydb_dir
+
+# 4. Import a CSV into a table
+psql -c "\copy users FROM '/tmp/users.csv' CSV HEADER"
+
+# ---------- Data transfer between databases ----------
+# Copy directly between two databases using dblink or postgres_fdw
+CREATE EXTENSION postgres_fdw;
+CREATE SERVER remote_db FOREIGN DATA WRAPPER postgres_fdw
+    OPTIONS (host 'remote-host', dbname 'companydb');
+CREATE FOREIGN TABLE remote_users (
+    id INT, name VARCHAR, email VARCHAR
+) SERVER remote_db OPTIONS (table_name 'users');
+INSERT INTO users SELECT * FROM remote_users WHERE NOT EXISTS (
+    SELECT 1 FROM users WHERE id = remote_users.id
+);</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-database" aria-hidden="true"></i> SQL — ETL transformations</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy SQL code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code>-- ---------- ETL example: clean + load customer data ----------
+
+-- Source: a staging table with messy CSV imports
+CREATE TABLE staging_customers (
+    raw_name  VARCHAR(200),
+    raw_email VARCHAR(200),
+    raw_phone VARCHAR(50),
+    raw_city  VARCHAR(100)
+);
+
+-- Destination: a clean, normalized target
+CREATE TABLE clean_customers (
+    customer_id  BIGSERIAL PRIMARY KEY,
+    name         VARCHAR(100) NOT NULL,
+    email        VARCHAR(150) UNIQUE,
+    phone        VARCHAR(20),
+    city         VARCHAR(50),
+    created_at   TIMESTAMP DEFAULT NOW()
+);
+
+-- Transform + Load in one SQL statement
+INSERT INTO clean_customers (name, email, phone, city)
+SELECT
+    TRIM(raw_name)                                           AS name,
+    LOWER(TRIM(raw_email))                                   AS email,
+    REGEXP_REPLACE(raw_phone, '[^0-9+]', '', 'g')            AS phone,
+    INITCAP(TRIM(raw_city))                                  AS city
+FROM staging_customers
+WHERE raw_email IS NOT NULL
+  AND raw_email ~ '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'  -- valid email
+ON CONFLICT (email) DO NOTHING;    -- skip duplicates
+
+-- ---------- Incremental load (delta) ----------
+-- Only load rows that don't already exist (compare by email)
+INSERT INTO clean_customers (name, email, phone, city)
+SELECT
+    TRIM(raw_name), LOWER(TRIM(raw_email)), raw_phone, INITCAP(TRIM(raw_city))
+FROM staging_customers s
+WHERE s.raw_email IS NOT NULL
+  AND NOT EXISTS (
+      SELECT 1 FROM clean_customers c WHERE c.email = LOWER(TRIM(s.raw_email))
+  );
+
+-- ---------- Aggregation (for analytics table) ----------
+CREATE TABLE daily_sales AS
+SELECT
+    DATE(order_date) AS sale_date,
+    COUNT(*)         AS order_count,
+    SUM(total)       AS total_revenue,
+    AVG(total)       AS avg_order_value
+FROM orders
+GROUP BY DATE(order_date);
+
+-- Refresh daily (schedule via cron / pg_cron)
+REFRESH MATERIALIZED VIEW CONCURRENTLY mv_daily_sales;</code></pre>
+          </div>
+
+          <div class="example-box">
+            <strong><i class="fas fa-lightbulb" aria-hidden="true"></i>Simple Example</strong>
+            <p class="mb-0">Every night at 2 AM, a cron job: (1) exports the day's new orders from production to CSV; (2) uploads to S3; (3) a data warehouse (BigQuery) ingests the CSV; (4) a dbt model aggregates revenue by product category. Business users see yesterday's sales in a dashboard by 6 AM. That's ETL in action.</p>
+          </div>
+
+          <div class="real-life-box">
+            <strong><i class="fas fa-briefcase" aria-hidden="true"></i>Real-Life Use Case</strong>
+            <p class="mb-0"><strong>Every modern data platform</strong> uses ETL/ELT. <strong>Stripe</strong> uses a combination of CDC (Debezium) for real-time plus nightly batch ETL. <strong>Netflix</strong> uses Kafka + Flink for streaming transformations into their warehouse. <strong>Retail analytics</strong> (sales reporting, inventory forecasting) relies entirely on ETL pipelines. The field of "data engineering" exists primarily to build these pipelines.</p>
+          </div>
+
+          <div class="warning-box">
+            <strong><i class="fas fa-exclamation-triangle" aria-hidden="true"></i>Validate before you load</strong>
+            <p class="mb-0">Always validate extracted data before loading it. Bad data — duplicate rows, wrong types, missing required fields — can corrupt the target and take hours to clean up. Use constraints, unique indexes, and staging tables to validate before committing.</p>
+          </div>
+        </article>
+
+        <!-- ============ TOPIC 12.7 ============ -->
+        <article class="note-card topic-section" id="topic-12-7">
+          <h3><span class="topic-number">12.7</span> Data Migration — Techniques and Best Practices</h3>
+
+          <h4><i class="fas fa-book" aria-hidden="true"></i>Definition</h4>
+          <p><strong>Data migration</strong> is the planned, one-time movement of data from a source system to a new target system — for example, upgrading a DBMS version, moving from on-prem to cloud, switching applications, or consolidating multiple databases into one.</p>
+
+          <h4><i class="fas fa-star" aria-hidden="true"></i>Types of Migration</h4>
+          <ul>
+            <li><strong>Database version upgrade</strong> — same DBMS, newer version (PostgreSQL 14 → 16).</li>
+            <li><strong>Cross-platform migration</strong> — Oracle → PostgreSQL, MySQL → Aurora, SQL Server → Azure SQL.</li>
+            <li><strong>On-prem → cloud</strong> — lift-and-shift, re-platform, or re-architect.</li>
+            <li><strong>Consolidation</strong> — many small DBs → one large DB.</li>
+            <li><strong>Application change</strong> — the app changes; the schema must follow.</li>
+            <li><strong>Decommission</strong> — old system retired, data archived.</li>
+          </ul>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>Migration Strategies (the "6 R's")</h4>
+          <ul>
+            <li><strong>Rehost</strong> — move as-is (lift-and-shift); fastest, minimal benefit.</li>
+            <li><strong>Replatform</strong> — move with minor changes (e.g., self-managed → managed DB).</li>
+            <li><strong>Repurchase</strong> — switch to a different product (SaaS).</li>
+            <li><strong>Refactor / Re-architect</strong> — redesign for the new platform; most work, biggest benefit.</li>
+            <li><strong>Retire</strong> — decommission what's no longer needed.</li>
+            <li><strong>Retain</strong> — keep as-is for now.</li>
+          </ul>
+
+          <h4><i class="fas fa-star" aria-hidden="true"></i>Migration Best Practices</h4>
+          <ol>
+            <li><strong>Plan thoroughly</strong> — inventory data, dependencies, edge cases.</li>
+            <li><strong>Test in staging</strong> — never migrate directly to prod without a dry run.</li>
+            <li><strong>Minimize downtime</strong> — use replication or CDC for near-zero-downtime cutover.</li>
+            <li><strong>Validate every step</strong> — row counts, checksums, spot-check queries.</li>
+            <li><strong>Have a rollback plan</strong> — keep the old system running until the new one is proven.</li>
+            <li><strong>Communicate</strong> — notify stakeholders of the schedule and risk.</li>
+            <li><strong>Cut over incrementally</strong> — migrate small tenants first, then larger ones.</li>
+            <li><strong>Monitor post-migration</strong> — verify performance, correctness, and user feedback.</li>
+            <li><strong>Decommission carefully</strong> — archive the old system before deleting.</li>
+          </ol>
+
+          <h4><i class="fas fa-diagram-project" aria-hidden="true"></i>Diagram — Migration Phases</h4>
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Data migration phases with rollback safety">
+              <!-- Phase 1 -->
+              <rect x="30" y="30" width="130" height="80" rx="8" fill="#0d6efd" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="95" y="55" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#fff">1. Assess</text>
+              <text x="95" y="75" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">Inventory · map</text>
+              <text x="95" y="92" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">dependencies</text>
+
+              <line x1="160" y1="70" x2="180" y2="70" stroke="#0d6efd" stroke-width="2"/>
+
+              <!-- Phase 2 -->
+              <rect x="185" y="30" width="130" height="80" rx="8" fill="#ffc107" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="250" y="55" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1e2b4f">2. Design</text>
+              <text x="250" y="75" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">Schema mapping</text>
+              <text x="250" y="92" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">ETL design</text>
+
+              <line x1="315" y1="70" x2="335" y2="70" stroke="#0d6efd" stroke-width="2"/>
+
+              <!-- Phase 3 -->
+              <rect x="340" y="30" width="130" height="80" rx="8" fill="#198754" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="405" y="55" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#fff">3. Test</text>
+              <text x="405" y="75" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">Dry run in staging</text>
+              <text x="405" y="92" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e6edf9">Validate</text>
+
+              <line x1="470" y1="70" x2="490" y2="70" stroke="#0d6efd" stroke-width="2"/>
+
+              <!-- Phase 4 -->
+              <rect x="495" y="30" width="130" height="80" rx="8" fill="#d9534f" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="560" y="55" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#fff">4. Migrate</text>
+              <text x="560" y="75" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#fff">Run in prod</text>
+              <text x="560" y="92" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#fff">Dual-write / cutover</text>
+
+              <!-- Timeline -->
+              <line x1="95" y1="130" x2="640" y2="130" stroke="#1e2b4f" stroke-width="2"/>
+
+              <!-- Phase 5 -->
+              <rect x="185" y="170" width="130" height="80" rx="8" fill="#b07d00" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="250" y="195" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#fff">5. Verify</text>
+              <text x="250" y="215" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#fff">Row counts, checksums</text>
+              <text x="250" y="232" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#fff">Spot checks</text>
+
+              <line x1="315" y1="210" x2="335" y2="210" stroke="#0d6efd" stroke-width="2"/>
+
+              <!-- Phase 6 -->
+              <rect x="340" y="170" width="130" height="80" rx="8" fill="#8a2be2" stroke="#1e2b4f" stroke-width="2"/>
+              <text x="405" y="195" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#fff">6. Cut over</text>
+              <text x="405" y="215" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#fff">Flip traffic</text>
+              <text x="405" y="232" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#fff">Keep old as rollback</text>
+
+              <line x1="470" y1="210" x2="490" y2="210" stroke="#0d6efd" stroke-width="2"/>
+
+              <!-- Phase 7 -->
+              <rect x="495" y="170" width="130" height="80" rx="8" fill="#1e2b4f" stroke="#ffc107" stroke-width="2"/>
+              <text x="560" y="195" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#fff">7. Decommission</text>
+              <text x="560" y="215" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#b9cdf5">Archive old system</text>
+              <text x="560" y="232" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#b9cdf5">after 30+ days</text>
+
+              <text x="350" y="290" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-style="italic" fill="#7a8bab">Rollback plan at every step: old system stays live until new system is proven</text>
+            </svg>
+            <div class="diagram-caption">Figure 12.7 — Migration phases: Assess → Design → Test → Migrate → Verify → Cutover → Decommission</div>
+          </div>
+
+          <h4><i class="fas fa-code" aria-hidden="true"></i>Syntax — Zero-downtime migration with CDC</h4>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-terminal" aria-hidden="true"></i> Bash — Postgres → Postgres with replication</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy bash code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code># ---------- Zero-downtime migration via logical replication ----------
+
+# 1. On source: enable logical replication
+# postgresql.conf:
+#   wal_level = logical
+#   max_replication_slots = 4
+#   max_wal_senders = 4
+# restart source PostgreSQL
+
+# 2. On source: create replication slot and publication
+psql -c "SELECT pg_create_logical_replication_slot('migration_slot', 'pgoutput');"
+psql -d companydb -c "CREATE PUBLICATION migration_pub FOR ALL TABLES;"
+
+# 3. On target: create subscription
+psql -d companydb_target -c "
+    CREATE SUBSCRIPTION migration_sub
+    CONNECTION 'host=source-host dbname=companydb user=repl password=...'
+    PUBLICATION migration_pub
+    WITH (create_slot = false, slot_name = 'migration_slot');
+"
+
+# 4. Wait for initial sync + check lag
+psql -d companydb_target -c "
+    SELECT * FROM pg_stat_subscription;
+"
+
+# 5. Once caught up, switch application to target
+# (update connection string, restart app)
+
+# 6. Verify no writes are lost during cutover
+# (may need to briefly pause the app to drain last rows)
+
+# 7. Drop the subscription on target, remove the publication/slot on source
+
+# ---------- Alternative: AWS DMS (cross-platform) ----------
+# · source: any DB (Oracle, MySQL, SQL Server)
+# · target: any DB (Aurora, PostgreSQL, S3, Redshift)
+# · supports continuous replication (CDC) → near-zero downtime
+# · handles schema conversion with Schema Conversion Tool (SCT)</code></pre>
+          </div>
+
+          <div class="example-box">
+            <strong><i class="fas fa-lightbulb" aria-hidden="true"></i>Simple Example</strong>
+            <p class="mb-0">A company migrating from Oracle to PostgreSQL: (1) schema converted with AWS SCT (auto-translates most DDL/DML); (2) initial data copy via pgLoader; (3) continuous replication via Oracle GoldenGate or AWS DMS until cutover; (4) at cutover, redirect apps; (5) keep Oracle running read-only for 30 days as rollback; (6) decommission.</p>
+          </div>
+
+          <div class="real-life-box">
+            <strong><i class="fas fa-briefcase" aria-hidden="true"></i>Real-Life Use Case</strong>
+            <p class="mb-0"><strong>Many enterprises</strong> migrate their on-prem Oracle databases to AWS Aurora or PostgreSQL to escape expensive licensing. <strong>Netflix</strong> migrated from Oracle to MySQL/Aurora. <strong>Amazon itself</strong> migrated its consumer business off Oracle to Aurora and DynamoDB — a multi-year project that saved them hundreds of millions in licensing fees.</p>
+          </div>
+
+          <div class="warning-box">
+            <strong><i class="fas fa-exclamation-triangle" aria-hidden="true"></i>Test restores obsessively</strong>
+            <p class="mb-0">Data migrations fail more often than they succeed. The most common cause: not testing edge cases (NULL handling, unicode, timezone offsets, LOB fields, empty strings vs NULLs). Test every type, every constraint, every query pattern in staging before touching production. Give yourself at least 2 dry runs.</p>
+          </div>
+        </article>
+
+        <!-- ============ TOPIC 12.8 ============ -->
+        <article class="note-card topic-section" id="topic-12-8">
+          <h3><span class="topic-number">12.8</span> High Availability and Disaster Recovery</h3>
+
+          <h4><i class="fas fa-book" aria-hidden="true"></i>Definition</h4>
+          <p><strong>High Availability (HA)</strong> ensures a database stays available with minimal downtime, even when components fail. <strong>Disaster Recovery (DR)</strong> ensures the data survives a catastrophic event (data center fire, region outage, ransomware) that destroys the primary site entirely.</p>
+          <p>HA is about <em>minimizing downtime</em>; DR is about <em>surviving catastrophic loss</em>. Both are needed for production systems.</p>
+
+          <h4><i class="fas fa-star" aria-hidden="true"></i>HA vs DR Comparison</h4>
+          <table class="notes-table">
+            <thead>
+              <tr><th>Aspect</th><th>High Availability (HA)</th><th>Disaster Recovery (DR)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Scope</strong></td><td>Single component failure (disk, server, AZ)</td><td>Total site/region loss</td></tr>
+              <tr><td><strong>Distance</strong></td><td>Same datacenter or metro (low latency)</td><td>Different region or continent</td></tr>
+              <tr><td><strong>RTO</strong></td><td>Seconds to minutes (automatic failover)</td><td>Hours to days (manual or semi-automatic)</td></tr>
+              <tr><td><strong>RPO</strong></td><td>Near zero (sync replication)</td><td>Minutes to hours (async replication)</td></tr>
+              <tr><td><strong>Technique</strong></td><td>Standby replica, load balancer, automatic failover</td><td>Offsite backups, cross-region replication, DR site</td></tr>
+              <tr><td><strong>Cost</strong></td><td>Moderate (standby always running)</td><td>Higher if warm standby, cheaper if backup-only</td></tr>
+            </tbody>
+          </table>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>HA Patterns</h4>
+          <ul>
+            <li><strong>Active-Passive (Primary-Standby)</strong> — one primary handles all traffic; standby is ready to take over.</li>
+            <li><strong>Active-Active</strong> — both nodes serve traffic (read-write split or sharded). More complex.</li>
+            <li><strong>Multi-AZ</strong> (cloud) — standby in a different Availability Zone; automatic failover within minutes.</li>
+            <li><strong>Read Replicas</strong> — replicas serve read traffic; primary serves writes.</li>
+            <li><strong>Cluster</strong> — multiple nodes cooperating (CockroachDB, Galera, Patroni).</li>
+          </ul>
+
+          <h4><i class="fas fa-layer-group" aria-hidden="true"></i>DR Strategies (Cost/Complexity Increasing)</h4>
+          <ul>
+            <li><strong>Backup and Restore</strong> — cheapest; hours-to-days to recover; RPO = last backup.</li>
+            <li><strong>Pilot Light</strong> — minimal DR environment always ready; scale up on disaster.</li>
+            <li><strong>Warm Standby</strong> — full-size DR replica running continuously; minutes to failover.</li>
+            <li><strong>Multi-Site Active-Active</strong> — full production in multiple regions; near-zero RTO/RPO; most expensive.</li>
+          </ul>
+
+          <h4><i class="fas fa-diagram-project" aria-hidden="true"></i>Diagram — HA and DR Together</h4>
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="High availability within a region and disaster recovery across regions">
+              <!-- Region A -->
+              <rect x="30" y="30" width="320" height="280" rx="10" fill="#eef3fc" stroke="#0d6efd" stroke-width="2" stroke-dasharray="6 4"/>
+              <text x="190" y="55" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#0d6efd">REGION A (Primary)</text>
+
+              <!-- AZ1 -->
+              <rect x="50" y="80" width="130" height="100" rx="6" fill="#fff" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="115" y="105" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1e2b4f">AZ-1</text>
+              <text x="115" y="125" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">Primary DB</text>
+              <text x="115" y="145" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">Active</text>
+              <text x="115" y="165" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" font-style="italic" fill="#198754">reads + writes</text>
+
+              <!-- AZ2 -->
+              <rect x="200" y="80" width="130" height="100" rx="6" fill="#fff" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="265" y="105" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1e2b4f">AZ-2</text>
+              <text x="265" y="125" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">Standby DB</text>
+              <text x="265" y="145" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">Hot standby</text>
+              <text x="265" y="165" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" font-style="italic" fill="#b07d00">sync replica</text>
+
+              <!-- Sync replication arrow -->
+              <line x1="180" y1="130" x2="200" y2="130" stroke="#0d6efd" stroke-width="2"/>
+              <text x="190" y="205" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#0d6efd">sync replication</text>
+
+              <rect x="50" y="220" width="280" height="60" rx="6" fill="#ffc107" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="190" y="245" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1e2b4f">HA: automatic failover in &lt; 60 seconds</text>
+              <text x="190" y="265" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">AZ-1 failure → traffic routes to AZ-2</text>
+
+              <!-- Arrow to region B -->
+              <line x1="350" y1="170" x2="420" y2="170" stroke="#d9534f" stroke-width="2.5" stroke-dasharray="6 4"/>
+              <text x="385" y="160" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#d9534f">async replication</text>
+              <text x="385" y="185" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#d9534f">(~seconds lag)</text>
+
+              <!-- Region B -->
+              <rect x="430" y="30" width="250" height="280" rx="10" fill="#eef3fc" stroke="#d9534f" stroke-width="2" stroke-dasharray="6 4"/>
+              <text x="555" y="55" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#d9534f">REGION B (DR)</text>
+
+              <rect x="450" y="80" width="210" height="100" rx="6" fill="#fff" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="555" y="105" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1e2b4f">Standby Region</text>
+              <text x="555" y="125" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">Warm standby DB</text>
+              <text x="555" y="145" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#4a5a78">Ready for promotion</text>
+              <text x="555" y="165" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" font-style="italic" fill="#d9534f">Not serving traffic</text>
+
+              <rect x="450" y="220" width="210" height="60" rx="6" fill="#d9534f" stroke="#1e2b4f" stroke-width="1.5"/>
+              <text x="555" y="245" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#fff">DR: manual failover</text>
+              <text x="555" y="265" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#fff">Region A loss → promote Region B</text>
+            </svg>
+            <div class="diagram-caption">Figure 12.8 — HA within a region (multi-AZ) and DR across regions</div>
+          </div>
+
+          <h4><i class="fas fa-code" aria-hidden="true"></i>Syntax — Setting up HA and DR</h4>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-terminal" aria-hidden="true"></i> Bash — PostgreSQL streaming replication (HA)</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy bash code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code># ---------- HA: streaming replication primary → standby ----------
+
+# On PRIMARY (postgresql.conf):
+wal_level = replica
+max_wal_senders = 4
+synchronous_standby_names = 'standby1'    # sync (near-zero RPO) — or omit for async
+
+# On PRIMARY: create replication user
+psql -c "CREATE USER repl WITH REPLICATION PASSWORD 'strong_pass';"
+
+# Allow the standby to connect (pg_hba.conf):
+# host replication repl 10.0.0.0/24 md5
+
+# On STANDBY: take a basebackup from primary
+sudo -u postgres pg_basebackup -h primary-host -D /var/lib/postgresql/15/main \
+    -U repl -Fp -Xs -P -R
+# -R writes the standby.signal and primary_conninfo automatically
+
+# On STANDBY: start PostgreSQL
+sudo systemctl start postgresql
+
+# Verify streaming replication
+psql -h primary-host -c "SELECT client_addr, state, sync_state FROM pg_stat_replication;"
+# → client_addr = standby IP, state = streaming, sync_state = sync or async
+
+# ---------- Failover with Patroni (recommended) ----------
+# Patroni manages automatic failover using etcd/Consul as the consensus store.
+# Install Patroni on all DB nodes. Config (simplified):
+#   scope: postgres
+#   name: pg-node1
+#   etcd:
+#     host: 10.0.0.5:2379
+#   postgresql:
+#     listen: 0.0.0.0:5432
+#     parameters:
+#       wal_level: replica
+#       max_wal_senders: 10
+#   restapi:
+#     listen: 0.0.0.0:8008
+#   bootstrap:
+#     dcs:
+#       ttl: 30
+#       loop_wait: 10
+#       retry_timeout: 10
+
+# Patroni checks: if primary fails, it promotes a replica and reconfigures
+# clients via HAProxy / VIP.
+
+# ---------- DR: cross-region async replica ----------
+# On DR REGION server (same steps as a standby, but async):
+#   Remove synchronous_standby_names on the primary
+#   Point the DR server's primary_conninfo at the primary
+#   (network latency makes sync replication impractical across regions)
+
+# RPO for cross-region async = replication lag (typically 1–10 seconds)
+
+# Test the DR plan regularly:
+# · Quarterly DR drill: promote the DR replica, verify the app works,
+#   then demote back to standby
+# · Measure RTO (how long until app is healthy?)
+# · Measure RPO (how many seconds of data lost?)</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-lang"><i class="fas fa-terminal" aria-hidden="true"></i> Bash — AWS RDS Multi-AZ + Read Replica</span>
+              <button class="code-copy-btn" type="button" aria-label="Copy bash code"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre><code># ---------- HA: enable Multi-AZ on RDS ----------
+aws rds modify-db-instance \
+    --db-instance-identifier company-db \
+    --multi-az \
+    --apply-immediately
+# → AWS creates a synchronous standby in another AZ
+# → Failover is automatic, typically 60–120 seconds
+
+# ---------- DR: cross-region read replica ----------
+aws rds create-db-instance-read-replica \
+    --db-instance-identifier company-db-dr \
+    --source-db-instance-identifier arn:aws:rds:us-east-1:123:db:company-db \
+    --db-instance-class db.t3.medium \
+    --region eu-west-1
+# → async replica in eu-west-1 (DR region)
+
+# ---------- Promote DR replica on disaster ----------
+aws rds promote-read-replica \
+    --db-instance-identifier company-db-dr \
+    --region eu-west-1
+# → becomes a standalone primary; app switches its connection string
+
+# ---------- Automated snapshots (backup line of defense) ----------
+aws rds modify-db-instance \
+    --db-instance-identifier company-db \
+    --backup-retention-period 30 \
+    --preferred-backup-window "03:00-04:00"
+
+# Copy snapshot to DR region for extra safety
+aws rds copy-db-snapshot \
+    --source-db-snapshot-identifier arn:aws:rds:us-east-1:123:snapshot:company-db-snap \
+    --target-db-snapshot-identifier company-db-snap-eu \
+    --region eu-west-1
+
+# ---------- Test the DR plan (scheduled drill) ----------
+# 1. Promote the DR replica in a scratch account
+# 2. Point a test app at it
+# 3. Verify functional correctness
+# 4. Measure how long it took — that's your real RTO
+# 5. Document any surprises in the runbook
+# 6. Demote or destroy the scratch primary</code></pre>
+          </div>
+
+          <div class="example-box">
+            <strong><i class="fas fa-lightbulb" aria-hidden="true"></i>Simple Example</strong>
+            <p class="mb-0">A SaaS uses AWS RDS Multi-AZ (primary in us-east-1a, standby in us-east-1b) for HA. It also runs a cross-region read replica in eu-west-1 for DR. When us-east-1 has a partial outage, Multi-AZ automatically fails over to us-east-1b in ~60 seconds — no data loss (sync). If the whole us-east-1 region goes down (rare), the DR runbook promotes the eu-west-1 replica in ~15 minutes — losing only the last few seconds of writes (async replication lag).</p>
+          </div>
+
+          <div class="real-life-box">
+            <strong><i class="fas fa-briefcase" aria-hidden="true"></i>Real-Life Use Case</strong>
+            <p class="mb-0"><strong>Every AWS production deployment</strong> uses Multi-AZ RDS. <strong>Netflix</strong> famously survived AWS us-east-1 outages by having a warm standby in us-west-2 — the system automatically failed over within minutes. <strong>Banks</strong> maintain dual data centers in different cities and rehearse DR failover quarterly. The "DR drill" is the difference between an organization that survives a disaster and one that doesn't.</p>
+          </div>
+
+          <div class="warning-box">
+            <strong><i class="fas fa-exclamation-triangle" aria-hidden="true"></i>Untested DR isn't DR</strong>
+            <p class="mb-0">A DR plan that has never been executed is a fantasy. <strong>Failover drills must be scheduled and mandatory</strong> — quarterly is typical for critical systems. Test that the standby actually works, that DNS/TLS certificates are valid, that the application reconnects, and that data integrity holds. Many DR failures come from things like expired certs, wrong DNS records, or firewalls blocking the DR site — issues that only surface in a real drill.</p>
+          </div>
+
+          <div class="info-box">
+            <strong><i class="fas fa-info-circle" aria-hidden="true"></i>HA vs DR vs Backup — All Three Needed</strong>
+            <ul class="mb-0">
+              <li><strong>HA</strong> — protects against component failure (disk, server, AZ). Fast, automatic, expensive.</li>
+              <li><strong>DR</strong> — protects against regional disaster (region outage, fire). Slower, semi-automatic.</li>
+              <li><strong>Backup</strong> — protects against everything, but slow to restore. Your last line of defence against ransomware and human error.</li>
+              <li><strong>You need all three.</strong> HA alone can't protect against ransomware (it spreads to the replica). Backups alone can't meet 15-minute RTO. DR alone doesn't help a single disk failure. Together, they form a complete resilience story.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- ===== PRACTICAL LABS SUMMARY ===== -->
+        <article class="note-card">
+          <h3 style="border-bottom-color: var(--accent-blue);">
+            <i class="fas fa-flask me-2" style="color: var(--accent-blue);" aria-hidden="true"></i>Practical Labs for Module 12
+          </h3>
+          <p>Apply the concepts from this module with hands-on labs:</p>
+          <ul>
+            <li><strong>Lab 12.1:</strong> Performing Full and Incremental Backups — pg_dump / pg_basebackup or mysqldump / xtrabackup.</li>
+            <li><strong>Lab 12.2:</strong> Restoring a Database from Backup — restore into a scratch instance and verify.</li>
+            <li><strong>Lab 12.3:</strong> Exporting and Importing Data — CSV export, load into another DB.</li>
+            <li><strong>Lab 12.4:</strong> Simulating a Data Migration Scenario — move a small DB from one platform to another.</li>
+            <li><strong>Lab 12.5:</strong> Database Restart and Crash Recovery — simulate crash, observe recovery in the log.</li>
+          </ul>
+          <p class="mb-0"><a href="IT507_Practical_Module_12_Backup_Recovery_and_Data_Migration_CPP.pdf" target="_blank" rel="noopener" class="notes-link"><i class="fas fa-file-pdf" aria-hidden="true"></i> Download Module 12 Practical Lab Guide (PDF)</a></p>
+        </article>
+
+        <!-- ===== QUICK REVISION ===== -->
+        <article class="note-card">
+          <h3 style="border-bottom-color: var(--accent-green);">
+            <i class="fas fa-list-check me-2" style="color: var(--accent-green);" aria-hidden="true"></i>Quick Revision — Module 12 in One Glance
+          </h3>
+          <table class="notes-table">
+            <thead>
+              <tr><th>Topic</th><th>Key Takeaway</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>12.1 Backup Types</td><td>Full (everything) · Incremental (since last backup of any type) · Differential (since last full) · Log (for PITR).</td></tr>
+              <tr><td>12.2 Strategies</td><td>RPO and RTO drive everything. 3-2-1 rule. Test restores monthly. Automate + alert.</td></tr>
+              <tr><td>12.3 Recovery</td><td>Complete · PITR · Crash (auto) · Media · Logical. Match the technique to the failure type.</td></tr>
+              <tr><td>12.4 PITR</td><td>Restore to a specific moment using base backup + WAL replay. Undoes bad deploys/deletes with minimal data loss.</td></tr>
+              <tr><td>12.5 Crash Recovery</td><td>Automatic. Analysis → Redo → Undo → Ready. Frequency of checkpoints controls recovery time.</td></tr>
+              <tr><td>12.6 Export/Import &amp; ETL</td><td>pg_dump, mysqldump, COPY. ETL = Extract, Transform, Load. ELT = load raw, transform later.</td></tr>
+              <tr><td>12.7 Data Migration</td><td>6 R's: Rehost, Replatform, Repurchase, Refactor, Retire, Retain. Test, cut over, roll back if needed.</td></tr>
+              <tr><td>12.8 HA &amp; DR</td><td>HA = component failure (Multi-AZ, seconds). DR = site failure (cross-region, minutes). Backup = last line of defence.</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <!-- ===== COURSE COMPLETION ===== -->
+        <article class="note-card" style="background: linear-gradient(135deg, #1e2b4f 0%, #2a3f6e 100%); color: white; text-align: center;">
+          <h3 style="color: white; border-bottom-color: var(--accent-yellow); justify-content: center;">
+            <i class="fas fa-trophy me-2" style="color: var(--accent-yellow);" aria-hidden="true"></i>
+            Course Complete!
+          </h3>
+          <p style="color: #d4e2ff; font-size: 1.05rem; margin: 1rem 0;">
+            You've covered all 12 modules of IT-507 Database Administration &amp; Management.
+            From fundamentals through advanced topics — auditing, maintenance, backup, recovery, migration, HA, and DR — you now have a complete DBA foundation.
+          </p>
+          <p style="color: var(--accent-yellow); font-weight: 600; font-size: 1.1rem;">
+            Keep practicing. Keep testing. Keep learning.
+          </p>
+        </article>
+
+        <!-- ===== NAVIGATION ===== -->
+        <div class="note-card" style="text-align: center;">
+          <a href="index.html" class="notes-link" style="font-size: 1rem;"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to IT-507 Course Index</a>
+          <span class="mx-3 text-muted">·</span>
+          <a href="it507-module-11.html" class="notes-link" style="font-size: 1rem;"><i class="fas fa-arrow-left" aria-hidden="true"></i> Previous: Module 11</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-10 col-xl-8 text-center">
+        <p class="mb-2">
+          <i class="fas fa-crown me-2" style="color:var(--accent-yellow);" aria-hidden="true"></i>
+          <strong>Notes compiled by Sir Ali Raza</strong>
+        </p>
+        <p class="mb-2">
+          <i class="fas fa-globe me-1" aria-hidden="true"></i>
+          <a href="https://ali-raza-muhammad-iqbal.github.io" target="_blank" rel="noopener noreferrer">
+            ali-raza-muhammad-iqbal.github.io
+          </a>
+          <span class="mx-2">·</span>
+          <i class="fas fa-envelope me-1" aria-hidden="true"></i>
+          <a href="mailto:Mr_Ali_Raza@yahoo.com">Mr_Ali_Raza@yahoo.com</a>
+        </p>
+
+        <div class="footer-social mb-2" aria-label="Social media links">
+          <a href="https://github.com/Ali-Raza-Muhammad-Iqbal" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+          <a href="https://www.linkedin.com/in/ali-raza-muhammad-iqbal" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+          <a href="https://www.tiktok.com/@ali_raza_muhammad_iqbal" target="_blank" rel="noopener noreferrer" title="TikTok" aria-label="TikTok"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
+          <a href="https://www.facebook.com/AliRazaMuhammadIqbal1" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/ali_raza_muhammad_iqbal" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="https://x.com/Ali_Raza_Iqbal" target="_blank" rel="noopener noreferrer" title="X (Twitter)" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+          <a href="https://www.youtube.com/@Ali_Raza_Muhammad_Iqbal" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="mailto:Mr_Ali_Raza@yahoo.com" title="Email" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+
+        <p class="small mb-0" style="color:#b8c8f0;">
+          © 2025 · IT-507 Database Administration and Management · Module 12 · All credits to Sir Ali Raza.
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+(function() {
+  'use strict';
+
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+  const root = document.documentElement;
+
+  function applyTheme(theme) {
+    if (theme === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeIcon.classList.remove('fa-moon');
+      themeIcon.classList.add('fa-sun');
+      themeToggle.setAttribute('aria-label', 'Switch to light mode');
+    } else {
+      root.removeAttribute('data-theme');
+      themeIcon.classList.remove('fa-sun');
+      themeIcon.classList.add('fa-moon');
+      themeToggle.setAttribute('aria-label', 'Switch to dark mode');
+    }
+  }
+
+  const savedTheme = localStorage.getItem('it507-theme');
+  if (savedTheme) {
+    applyTheme(savedTheme);
+  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    applyTheme('dark');
+  }
+
+  themeToggle.addEventListener('click', function() {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    const newTheme = isDark ? 'light' : 'dark';
+    applyTheme(newTheme);
+    localStorage.setItem('it507-theme', newTheme);
+  });
+
+  const progressBar = document.getElementById('progressBar');
+  function updateProgress() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = percent + '%';
+    progressBar.setAttribute('aria-valuenow', Math.round(percent));
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
+
+  const backToTop = document.getElementById('backToTop');
+  function toggleBackToTop() {
+    if (window.scrollY > 400) {
+      backToTop.classList.add('visible');
+    } else {
+      backToTop.classList.remove('visible');
+    }
+  }
+  window.addEventListener('scroll', toggleBackToTop, { passive: true });
+  backToTop.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  document.querySelectorAll('.code-copy-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      const codeBlock = btn.closest('.code-block');
+      const code = codeBlock.querySelector('pre code') || codeBlock.querySelector('pre');
+      const text = code ? code.textContent : '';
+      const originalHTML = btn.innerHTML;
+
+      function showCopied() {
+        btn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Copied!';
+        btn.classList.add('copied');
+        setTimeout(function() {
+          btn.innerHTML = originalHTML;
+          btn.classList.remove('copied');
+        }, 1500);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showCopied).catch(function() {
+          fallbackCopy(text, showCopied);
+        });
+      } else {
+        fallbackCopy(text, showCopied);
+      }
+    });
+  });
+
+  function fallbackCopy(text, callback) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      if (callback) callback();
+    } catch (err) {
+      console.warn('Copy failed', err);
+    }
+    document.body.removeChild(ta);
+  }
+
+  function highlightHash() {
+    const hash = window.location.hash;
+    if (!hash) return;
+    const target = document.querySelector(hash);
+    if (!target) return;
+    target.style.transition = 'background 0.4s ease';
+    target.style.background = 'rgba(255, 193, 7, 0.15)';
+    setTimeout(function() {
+      target.style.background = '';
+    }, 2000);
+    setTimeout(function() {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  }
+  window.addEventListener('load', highlightHash);
+  window.addEventListener('hashchange', highlightHash);
+
+  updateProgress();
+  toggleBackToTop();
+
+})();
+</script>
+</body>
+</html>
